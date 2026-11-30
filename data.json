@@ -1,7 +1,7 @@
 {
  "SNAPSHOT": {
-  "asOf": "30 Nov 2026, 12:00 IST",
-  "asOfIso": "2026-11-30T12:00+05:30",
+  "asOf": "30 Nov 2026, 13:00 IST",
+  "asOfIso": "2026-11-30T13:00+05:30",
   "campaignStart": "2026-11-23",
   "campaignEnd": "2026-12-31",
   "campaignDay": 8,
@@ -64,7 +64,7 @@
    4
   ],
   "sepToDate": 359,
-  "todaySoFar": 4,
+  "todaySoFar": 5,
   "monthName": "November",
   "monthShort": "Nov",
   "daysInMonth": 30
@@ -224,8 +224,8 @@
   {
    "week": "30 Nov",
    "period": "campaign",
-   "signups": 7,
-   "referrers": 7,
+   "signups": 10,
+   "referrers": 10,
    "perRef": 1.0
   }
  ],
@@ -267,7 +267,7 @@
    "id": "1.1",
    "label": "transacted this month",
    "indent": 1,
-   "base": 9180,
+   "base": 9185,
    "refNow": 176,
    "rateNow": 1.92,
    "refPrev": 238,
@@ -278,7 +278,7 @@
    "id": "1.2",
    "label": "recently dormant (txn in prev 3 mo)",
    "indent": 1,
-   "base": 5466,
+   "base": 5462,
    "refNow": 68,
    "rateNow": 1.24,
    "refPrev": 89,
@@ -289,7 +289,7 @@
    "id": "1.3",
    "label": "dormant (no txn 3+ mo)",
    "indent": 1,
-   "base": 7888,
+   "base": 7887,
    "refNow": 15,
    "rateNow": 0.19,
    "refPrev": 32,
@@ -300,18 +300,18 @@
    "id": "2",
    "label": "New activations this month (M0)",
    "indent": 0,
-   "base": 1093,
+   "base": 1101,
    "refNow": 47,
-   "rateNow": 4.3,
+   "rateNow": 4.27,
    "refPrev": 86,
-   "ratePrev": 4.08,
-   "delta": 5.4
+   "ratePrev": 4.07,
+   "delta": 4.9
   },
   {
    "id": "3",
    "label": "Not activated, onboarded this month",
    "indent": 0,
-   "base": 1969,
+   "base": 1967,
    "refNow": 20,
    "rateNow": 1.02,
    "refPrev": 21,
@@ -322,7 +322,7 @@
    "id": "4",
    "label": "Not activated, old onboarder",
    "indent": 0,
-   "base": 36884,
+   "base": 36878,
    "refNow": 44,
    "rateNow": 0.12,
    "refPrev": 41,
@@ -346,10 +346,10 @@
   },
   {
    "week": "30 Nov",
-   "signups": 7,
-   "ob1d": 42.9,
-   "ob7d": 42.9,
-   "obSoFar": 42.9,
+   "signups": 10,
+   "ob1d": 40.0,
+   "ob7d": 40.0,
+   "obSoFar": 40.0,
    "actOfOb": 0.0,
    "medianDays": 0
   }
@@ -691,6 +691,18 @@
    0,
    "",
    "FT"
+  ],
+  [
+   57807,
+   "Siddharth Naithani",
+   "SP",
+   "2025-01-23",
+   "2026-08-14",
+   1,
+   1,
+   0,
+   "",
+   "R3"
   ],
   [
    78284,
@@ -1365,18 +1377,6 @@
    "R1"
   ],
   [
-   57807,
-   "Siddharth Naithani",
-   "SP",
-   "2025-01-23",
-   "2026-08-14",
-   1,
-   0,
-   0,
-   "",
-   "R3"
-  ],
-  [
    78534,
    "Prateek Kumar Tiwari",
    "C",
@@ -1389,11 +1389,35 @@
    "RN"
   ],
   [
+   88944,
+   "Narender Hardeeyal Singh",
+   "C",
+   "2025-05-14",
+   "2025-05-28",
+   1,
+   0,
+   0,
+   "",
+   "FT"
+  ],
+  [
    102053,
    "Shubham Kumar",
    "C",
    "2025-07-01",
    "2025-12-04",
+   1,
+   0,
+   0,
+   "",
+   "FT"
+  ],
+  [
+   108624,
+   "Annu Anna Itty",
+   "SP",
+   "2026-01-19",
+   null,
    1,
    0,
    0,
@@ -1605,6 +1629,18 @@
    "R1"
   ],
   [
+   255280,
+   "Sunil H N",
+   "SP",
+   "2026-09-07",
+   "2026-09-29",
+   1,
+   0,
+   0,
+   "",
+   "FT"
+  ],
+  [
    260681,
    "Richa Prakash",
    "F",
@@ -1775,12 +1811,12 @@
  ],
  "qualityRefreshedOn": "2026-11-30",
  "notes": {
-  "pace": "No target is set for November, so this is a projection only. Referral onboardings stand at 359 for the month plus 4 counted so far today, across 29 full days. With one day left the month is all but locked: a straight line lands near 371, the last-seven-day run rate points to about 389, and the likely finish sits in the 384 to 393 band. The last seven days averaged about 14 onboardings a day. For context the last three months each closed at roughly 91 to 93 percent of their total by this day, so there is very little left to add before the month closes tomorrow.",
-  "daily": "Campaign signups week by week for the November ladder: 7 in the week of 16 Nov, then 133 in the week of 23 Nov from 106 referrers, about 1.25 each, and 7 so far in the short week of 30 Nov. The last full day, Sunday 29 Nov, was quiet as weekends tend to be: 3 signups from 2 referrers, 4 onboardings and no activations. No referrer sent more than 25 signups in the last 24 hours.",
-  "ladder": "The live ladder is the November campaign: a gold coin at 1 activated referral, a Marshall speaker at 4, and a Thailand trip at 10, one gift per referrer. It has 107 referrers in and 78 of their referees onboarded so far. Four have crossed the first rung with one activated referral each, and none has claimed the coin yet. 103 are a single activation away from the coin, and 74 already have a referee signed up and waiting to activate. The busiest referrer alone has 15 signups with 10 onboarded but none activated. No one is near the speaker at 4 or the Thailand trip at 10 yet.",
-  "cohorts": "Share rates are down across the board this month against October, which was a full month and November is a day from close. Repeat referrers who have referred before (cohort 1b) still carry the volume at 2.72 percent, 126 referrers, down from 4.1 percent. The one group holding up is people who activated for the first time this month (cohort 2) at 4.3 percent, just above October's 4.08 and the only cohort up. Never-referrers (cohort 1a) remain the hardest to move: 133 of 17,908 referred, a 0.74 percent share, down from 1.07 percent in October.",
-  "mix": "First-time referrers make up most of the live campaign: 66 of them brought 72 signups, about 1.09 each, with 54 percent onboarded. Nine returning-after-a-gap referrers and 22 single repeat referrers each brought close to one signup, onboarding at 67 and 73 percent. The 10 heaviest repeat referrers were the most productive, 2.7 signups each for 27 in total. Activations are thin across every group, two to the first-timers and one or none from each of the rest.",
-  "weeklyQuality": "Of the 126 campaign signups in the week of 23 Nov, 59.5 percent have onboarded, most within a median of 3 days, but only 5.3 percent of those onboarded have activated so far. The week of 30 Nov is just 7 signups at 42.9 percent onboarded, too few and too new to read.",
+  "pace": "No target is set for November, so this is a projection only. Referral onboardings stand at 359 for the month plus 5 counted so far today, across 29 full days. With one day left the month is all but locked: a straight line lands near 371, the last-seven-day run rate points to about 389, and the likely finish sits in the 384 to 393 band. The last seven days averaged about 14 onboardings a day. For context the last three months each closed at roughly 91 to 93 percent of their total by this day, so there is very little left to add before the month closes tomorrow.",
+  "daily": "Campaign signups week by week for the November ladder: 7 in the week of 16 Nov, then 133 in the week of 23 Nov from 106 referrers, about 1.25 each, and 10 so far in the short week of 30 Nov. The last full day, Sunday 29 Nov, was quiet as weekends tend to be: 3 signups from 2 referrers, 4 onboardings and no activations. No referrer sent more than 25 signups in the last 24 hours.",
+  "ladder": "The live ladder is the November campaign: a gold coin at 1 activated referral, a Marshall speaker at 4, and a Thailand trip at 10, one gift per referrer. It has 110 referrers in and 79 of their referees onboarded so far. Four have crossed the first rung with one activated referral each, and none has claimed the coin yet. 106 are a single activation away from the coin, and 75 already have a referee signed up and waiting to activate. The busiest referrer alone has 15 signups with 10 onboarded but none activated. No one is near the speaker at 4 or the Thailand trip at 10 yet.",
+  "cohorts": "Share rates are down across the board this month against October, which was a full month and November is a day from close. Repeat referrers who have referred before (cohort 1b) still carry the volume at 2.72 percent, 126 referrers, down from 4.1 percent. The one group holding up is people who activated for the first time this month (cohort 2) at 4.27 percent, just above October's 4.07 and the only cohort up. Never-referrers (cohort 1a) remain the hardest to move: 133 of 17,908 referred, a 0.74 percent share, down from 1.07 percent in October.",
+  "mix": "First-time referrers make up most of the live campaign: 69 of them brought 75 signups, about 1.09 each, with 52 percent onboarded. Nine returning-after-a-gap referrers and 22 single repeat referrers each brought close to one signup, onboarding at 67 and 73 percent. The 10 heaviest repeat referrers were the most productive, 2.7 signups each for 27 in total. Activations are thin across every group, two to the first-timers and one or none from each of the rest.",
+  "weeklyQuality": "Of the 126 campaign signups in the week of 23 Nov, 59.5 percent have onboarded, most within a median of 3 days, but only 5.3 percent of those onboarded have activated so far. The week of 30 Nov is just 10 signups at 40 percent onboarded, too few and too new to read.",
   "claims": "No gold coins have been claimed under the November ladder yet. The four referrers who reached the coin rung have each earned it but have not claimed, so claims should begin to appear as those are processed.",
   "popupHeader": "Referral widget popup, week of 23 to 29 Nov, refreshed this run.",
   "popup": [
@@ -1788,12 +1824,12 @@
    "10 of them clicked the claim button and all 10 confirmed a claim, while just 1 chose to keep referring instead."
   ],
   "referrers": [
-   "107 referrers drove the live campaign, bringing 133 signups, 78 of them onboarded and 4 activated so far.",
-   "96 of the 107 referred just one person, and 58 percent of those signups onboarded.",
+   "110 referrers drove the live campaign, bringing 136 signups, 79 of them onboarded and 4 activated so far.",
+   "99 of the 110 referred just one person, and 58 percent of those signups onboarded.",
    "The 11 referrers who brought more than one account sent 37 signups between them, 59 percent onboarded and none activated yet.",
    "The single biggest referrer, exporter 202727, brought 15 signups with 10 onboarded but none activated.",
-   "43 referrers have no onboarded referee yet, covering 47 signups still early in the funnel.",
-   "14 referrers have never activated an account of their own, yet brought 19 signups with 4 onboarded and 2 activated."
+   "45 referrers have no onboarded referee yet, covering 49 signups still early in the funnel.",
+   "15 referrers have never activated an account of their own, yet brought 20 signups with 4 onboarded and 2 activated."
   ],
   "refereeQuality": [
    "October referrals are the mature benchmark: 982 referees, 58 percent onboarded within seven days, and of the 625 now mature 22.2 percent have activated, with a first transaction around 1,630 US dollars.",
@@ -1806,23 +1842,23 @@
   "qualityWindow": "October referrals shown as the mature cohort against this month's two referrer types.",
   "excluded": "Excluded from every campaign number on this page: exporter 85276 (freelancer, onboarded May 2025, never transacted), who has sent 2,218 campaign signups since 23 Sep, 93 of them in the last seven days, with 31 onboarded and none activated. The first burst on 24 Sep came in at one signup every 56 seconds from distinct phone numbers, the pattern of a link posted into a large group rather than personal referrals. Flagged referrers like 85276 are left out of campaign metrics but their onboardings still count toward the monthly target. Exporter 272788 sent 1,067 signups between 18 and 24 Oct, 18 onboarded and none activated, and is flagged the same way: out of the campaign numbers, but its 18 October onboardings count toward the monthly target.",
   "overview": [
-   "November is still partial but nearly complete. Referral signups stand at 546 against 984 in October and 950 in September, and onboardings at 363 against 676 in October, both running well below the last two months. Activations are the bright spot at 364, already past August and September full-month totals and close to October's 423, helped by the gold coin push.",
-   "The referral share of all onboardings has slipped to 14.6 percent from 19.7 percent in October, and the share rate among transactors is down to 2.02 percent from 2.78 percent. Total company onboardings are also lower this month at 2,493.",
+   "November is still partial but nearly complete. Referral signups stand at 549 against 984 in October and 950 in September, and onboardings at 364 against 676 in October, both running well below the last two months. Activations are the bright spot at 365, already past August and September full-month totals and close to October's 423, helped by the gold coin push.",
+   "The referral share of all onboardings has slipped to 14.5 percent from 19.7 percent in October, and the share rate among transactors is down to 2.03 percent from 2.78 percent. Total company onboardings are also lower this month at 2,507.",
    "The one thing worth attention is the softer top of the funnel: fewer signups and first-time referrers than the last two months, even as activation quality holds up. The new ladder needs to pull more new referrers in to keep the share rate from drifting down."
   ],
   "gold": [
    "The gold coin campaign stopped tagging new referees on 23 Nov, when the coin became the first rung of the November ladder; referees already tagged still earn it. Over its run, drawing on the frozen 16 Oct pilot group of 10,060 never-referrers, it brought 378 referrers and 262 first-ever referrers, with 494 signups, 297 onboarded, 97 reaching the coin and 90 claimed.",
-   "The pilot group's weekly share rate rose from a 0.43 percent baseline across the nine weeks before the pin to roughly 1 to 2 percent in the weeks after, holding around 1.5 to 1.7 percent most recently. These are small numbers on a large base, so read the direction rather than any single week.",
+   "The pilot group's weekly share rate rose from a 0.43 percent baseline across the nine weeks before the pin to roughly 1 to 2 percent in the weeks after, holding around 1.5 to 1.8 percent most recently. These are small numbers on a large base, so read the direction rather than any single week.",
    "First referrals came slowly, mostly 5 to 20 days after the pin with a long tail past three weeks. On activation and claims, 97 referrers have reached the coin and 90 have claimed it, a 93 percent claim rate once earned."
   ],
   "campaigns": [
-   "The live November ladder is pulling 16.6 signups a day over its first 8 days, ahead of the gold coin campaign's 12.7 and in the range of past gift campaigns like the power bank at 11.6, though below the Tommy bag at 17.2 and the Moonshot ladder at 29.6. Onboarding is 58.6 percent, a touch below most past campaigns.",
+   "The live November ladder is pulling 17 signups a day over its first 8 days, ahead of the gold coin campaign's 12.7 and in the range of past gift campaigns like the power bank at 11.6, though below the Tommy bag at 17.2 and the Moonshot ladder at 29.6. Onboarding is 58.1 percent, a touch below most past campaigns.",
    "Activation and claims are still early for the ladder: only 5.1 percent of signups have activated and no gifts are claimed yet, against activation rates of 70 to 76 percent and claim rates above 90 percent on finished gift campaigns like the coffee machine, power bank and Tommy bag. The ladder needs its onboarded referees to start transacting."
   ],
   "month": [
-   "On 29 full days the projection has referral signups finishing near 580 (564 to 592), onboardings near 389 (384 to 393), activations near 390 (386 to 394) and gold coins near 103. Against the same days of the last three months, signups (539 to date) trail all three, onboardings (359) sit between August's 425 and the 572 to 621 of September and October, while activations at 362 to date already top August and September's same-day marks and near October's 389, and coins at 80 dwarf October's 7.",
-   "Now that the coin is open to everyone, referrers split fairly evenly between the frozen pilot group and the open base. The pilot group's never-referrers brought 99 first-ever referrers plus 9 repeat, while the open base brought 143 first-ever and 145 repeat referrers. The pilot group contributes 17 coins, 11 from its first-timers and 6 from repeats, with the larger share coming from the open base. By tag, the old gold coin campaign still accounts for the most signups this month at 402 from 298 referrers, with the November ladder adding 133 from 107.",
-   "The coin pipeline has 213 referrers with a referee waiting to pay, 274 referees in all. The model estimates about 316 eventual coins, assuming a 0.52 baseline activation rate on the 470 signups not yet earning a coin. The whole projection rests on 29 completed days, so it is close to the final month."
+   "On 29 full days the projection has referral signups finishing near 580 (564 to 592), onboardings near 389 (384 to 393), activations near 390 (386 to 394) and gold coins near 103. Against the same days of the last three months, signups (539 to date) land near August's 572 but trail September and October's 908, onboardings (359) trail all three same-day marks of 425 to 621, while activations at 362 to date already top August and September's same-day marks and near October's 389, and coins at 80 dwarf October's 7.",
+   "Now that the coin is open to everyone, referrers split fairly evenly between the frozen pilot group and the open base. The pilot group's never-referrers brought 101 first-ever referrers plus 9 repeat, while the open base brought 144 first-ever and 145 repeat referrers. The pilot group contributes 17 coins, 11 from its first-timers and 6 from repeats, with the larger share coming from the open base. By tag, the old gold coin campaign still accounts for the most signups this month at 402 from 298 referrers, with the November ladder adding 136 from 110.",
+   "The coin pipeline has 214 referrers with a referee waiting to pay, 275 referees in all. The model estimates about 317 eventual coins, assuming a 0.52 baseline activation rate on the 473 signups not yet earning a coin. The whole projection rests on 29 completed days, so it is close to the final month."
   ],
   "dailyRead": [
    "Yesterday, Sunday 29 Nov, was quiet as weekends tend to be: 3 signups from 2 referrers, both first-timers, 4 onboardings and no activations or coins, with 1,359 widget views. That is below the previous seven-day daily pace and lighter than the same Sunday last week, 22 Nov, which had 9 signups.",
@@ -1830,8 +1866,8 @@
   ],
   "cohortGrid": [
    "In October, the latest full month, never-referrers (1A) shared at 1.67 percent, 0.23 points below the prior three-month average, while new activations (2A) at 4.48 percent and repeat referrers (1B) at 5.84 percent both ran above trend, up 0.21 and 0.5 points.",
-   "Month to date in November, over the first 29 days, never-referrers are clearly below their usual pace at 1.1 percent against a 1.78 percent norm, with newer never-referrers at 1.44 against 2.18 and older ones at 0.71 against 1.12. Repeat referrers are also down, 4.2 against 5.27. The live offer is not yet moving never-referrers.",
-   "Total referrers month to date number 393, against 569 in the latest full month and a 532 three-month average, so the count is tracking below a normal month with one day left."
+   "Month to date in November, over the first 29 days, never-referrers are clearly below their usual pace at 1.1 percent against a 1.78 percent norm, with newer never-referrers at 1.44 against 2.18 and older ones at 0.7 against 1.12. Repeat referrers are also down, 4.2 against 5.27. The live offer is not yet moving never-referrers.",
+   "Total referrers month to date number 396, against 569 in the latest full month and a 532 three-month average, so the count is tracking below a normal month with one day left."
   ]
  },
  "TRENDS": [
@@ -2018,16 +2054,16 @@
   {
    "ym": "2026-11",
    "month": "Nov 26",
-   "signups": 546,
-   "referrers": 396,
-   "firstTimers": 242,
-   "refOnboardings": 363,
-   "refActivations": 364,
-   "allOnboardings": 2493,
-   "transactors": 11873,
-   "sharers": 240,
-   "shareRate": 2.02,
-   "refShare": 14.6,
+   "signups": 549,
+   "referrers": 399,
+   "firstTimers": 245,
+   "refOnboardings": 364,
+   "refActivations": 365,
+   "allOnboardings": 2507,
+   "transactors": 11947,
+   "sharers": 243,
+   "shareRate": 2.03,
+   "refShare": 14.5,
    "partial": true
   }
  ],
@@ -2046,7 +2082,7 @@
   "pinned": {
    "n": 10060,
    "date": "16 Oct",
-   "active90d": 10030,
+   "active90d": 9998,
    "referredBefore": 90
   },
   "funnel": {
@@ -2659,12 +2695,12 @@
     "ws": "2026-11-27",
     "post": true,
     "partial": true,
-    "referrers": 12,
-    "signups": 13,
+    "referrers": 14,
+    "signups": 15,
     "onboarded": 9,
     "achieved": 0,
-    "transactors": 698,
-    "shareRate": 1.72
+    "transactors": 793,
+    "shareRate": 1.77
    }
   ],
   "claims": [
@@ -3527,12 +3563,12 @@
    "signups": 1832,
    "referrers": 995,
    "onboarded": 1141,
-   "achieved": 664,
+   "achieved": 665,
    "claimed": 310,
    "perDay": 29.55,
    "obRate": 62.3,
-   "actRate": 58.2,
-   "claimRate": 46.7
+   "actRate": 58.3,
+   "claimRate": 46.6
   },
   {
    "id": 27,
@@ -3766,13 +3802,13 @@
    "endLabel": "live",
    "live": true,
    "days": 8,
-   "signups": 133,
-   "referrers": 107,
-   "onboarded": 78,
+   "signups": 136,
+   "referrers": 110,
+   "onboarded": 79,
    "achieved": 4,
    "claimed": 0,
-   "perDay": 16.62,
-   "obRate": 58.6,
+   "perDay": 17.0,
+   "obRate": 58.1,
    "actRate": 5.1,
    "claimRate": 0.0
   }
@@ -4192,12 +4228,12 @@
      "Zeeshan Munna Khan",
      "SP",
      "2026-11-30",
-     null,
+     "2026-11-30",
      null,
      "",
      0,
      0,
-     "SIGNUP_COMPLETE"
+     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -4301,6 +4337,31 @@
     ]
    ]
   ],
+  "88944": [
+   "Narender Hardeeyal Singh",
+   "C",
+   "2025-05-14",
+   "2025-05-28",
+   "",
+   46,
+   11258091,
+   "2025-05-28",
+   "2026-11-03",
+   [
+    [
+     290780,
+     "",
+     "",
+     "2026-11-30",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
   "91037": [
    "Ankit Agarwal",
    "C",
@@ -4373,6 +4434,31 @@
      0,
      0,
      "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "108624": [
+   "Annu Anna Itty",
+   "SP",
+   "2026-01-19",
+   null,
+   "",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     290775,
+     "Karna Dileep Vardhan Reddy",
+     "SP",
+     "2026-11-30",
+     "2026-11-30",
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
     ]
    ]
   ],
@@ -5207,7 +5293,7 @@
     [
      290298,
      "Arun Kumar",
-     "F",
+     "SP",
      "2026-11-28",
      null,
      null,
@@ -5905,6 +5991,31 @@
     ]
    ]
   ],
+  "255280": [
+   "Sunil H N",
+   "SP",
+   "2026-09-07",
+   "2026-09-29",
+   "",
+   4,
+   928777,
+   "2026-09-29",
+   "2026-11-30",
+   [
+    [
+     290766,
+     "Trushar Rameshbhai Prajapati",
+     "F",
+     "2026-11-30",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
   "258911": [
    "Anay Anand Ashirgade",
    "F",
@@ -6286,10 +6397,10 @@
    "2026-10-26",
    "2026-11-25",
    "",
-   1,
-   276360,
+   2,
+   491505,
    "2026-11-25",
-   "2026-11-25",
+   "2026-11-30",
    [
     [
      289382,
@@ -7159,13 +7270,13 @@
     "dom": 30,
     "day": "30 Nov",
     "date": "2026-11-30",
-    "signups": 7,
-    "referrers": 7,
-    "onboardings": 4,
-    "activations": 2,
+    "signups": 10,
+    "referrers": 10,
+    "onboardings": 5,
+    "activations": 3,
     "coins": 0,
-    "goldSignups": 7,
-    "firstTimers": 4,
+    "goldSignups": 10,
+    "firstTimers": 7,
     "partial": true
    }
   ],
@@ -7651,13 +7762,13 @@
     "day": "30 Nov",
     "date": "2026-11-30",
     "dow": "Mon",
-    "signups": 7,
-    "referrers": 7,
-    "onboardings": 4,
-    "activations": 2,
+    "signups": 10,
+    "referrers": 10,
+    "onboardings": 5,
+    "activations": 3,
     "coins": 0,
-    "goldSignups": 7,
-    "firstTimers": 4,
+    "goldSignups": 10,
+    "firstTimers": 7,
     "partial": true
    }
   ],
@@ -8220,7 +8331,7 @@
    "signups": {
     "label": "Referral signups",
     "toDate": 539,
-    "todaySoFar": 7,
+    "todaySoFar": 10,
     "avg7": 19.0,
     "cum": [
      15,
@@ -8252,7 +8363,7 @@
      529,
      536,
      539,
-     546
+     549
     ],
     "straight": 558,
     "run7": 558,
@@ -8277,7 +8388,7 @@
    "firstTimers": {
     "label": "First-time referrers",
     "toDate": 238,
-    "todaySoFar": 4,
+    "todaySoFar": 7,
     "avg7": 9.29,
     "cum": [
      8,
@@ -8309,7 +8420,7 @@
      234,
      236,
      238,
-     242
+     245
     ],
     "straight": 246,
     "run7": 247,
@@ -8334,7 +8445,7 @@
    "onboardings": {
     "label": "Referral onboardings",
     "toDate": 359,
-    "todaySoFar": 4,
+    "todaySoFar": 5,
     "avg7": 14.14,
     "cum": [
      10,
@@ -8366,7 +8477,7 @@
      349,
      355,
      359,
-     363
+     364
     ],
     "straight": 371,
     "run7": 373,
@@ -8391,7 +8502,7 @@
    "activations": {
     "label": "Referral activations",
     "toDate": 362,
-    "todaySoFar": 2,
+    "todaySoFar": 3,
     "avg7": 8.57,
     "cum": [
      1,
@@ -8423,7 +8534,7 @@
      362,
      362,
      362,
-     364
+     365
     ],
     "straight": 374,
     "run7": 371,
@@ -8507,8 +8618,8 @@
    {
     "key": "pinned_first",
     "label": "Pinned never-referrers, first referral ever",
-    "referrers": 99,
-    "signups": 113,
+    "referrers": 101,
+    "signups": 115,
     "onboarded": 73,
     "achieved": 11,
     "coins": 11
@@ -8525,8 +8636,8 @@
    {
     "key": "open_first",
     "label": "Everyone else, first referral ever",
-    "referrers": 143,
-    "signups": 182,
+    "referrers": 144,
+    "signups": 183,
     "onboarded": 107,
     "achieved": 24,
     "coins": 19
@@ -8536,7 +8647,7 @@
     "label": "Everyone else, repeat referrers",
     "referrers": 145,
     "signups": 239,
-    "onboarded": 130,
+    "onboarded": 131,
     "achieved": 28,
     "coins": 19
    }
@@ -8551,8 +8662,8 @@
    },
    {
     "id": 37,
-    "signups": 133,
-    "referrers": 107,
+    "signups": 136,
+    "referrers": 110,
     "name": "moonshot_november_2026",
     "label": "November ladder (coin / speaker / Thailand)"
    },
@@ -8572,14 +8683,14 @@
    }
   ],
   "pipeline": {
-   "referrersWaiting": 213,
-   "refereesWaiting": 274,
-   "referrersNoOnboard": 164,
-   "signupsNoOnboard": 178,
+   "referrersWaiting": 214,
+   "refereesWaiting": 275,
+   "referrersNoOnboard": 166,
+   "signupsNoOnboard": 180,
    "coinsTotal": 89,
-   "referrersNoCoin": 380,
-   "signupsNoCoin": 470,
-   "eventualCoins": 316,
+   "referrersNoCoin": 383,
+   "signupsNoCoin": 473,
+   "eventualCoins": 317,
    "baseline": 0.52
   },
   "widgetDaily": {
@@ -8606,6 +8717,9 @@
    "2026-11-07": 1924,
    "2026-11-08": 1220,
    "2026-11-09": 2320,
+   "2026-11-28": 1747,
+   "2026-11-29": 1359,
+   "2026-11-30": 1829,
    "2026-11-19": 2469,
    "2026-11-20": 2608,
    "2026-11-21": 1630,
@@ -8614,10 +8728,7 @@
    "2026-11-24": 2594,
    "2026-11-25": 2833,
    "2026-11-26": 2513,
-   "2026-11-27": 2585,
-   "2026-11-28": 1747,
-   "2026-11-29": 1359,
-   "2026-11-30": 1532
+   "2026-11-27": 2585
   }
  },
  "GRID": {
@@ -8737,8 +8848,8 @@
      168
     ],
     "2026-11": [
-     10990,
-     123,
+     11000,
+     125,
      121
     ]
    },
@@ -8829,7 +8940,7 @@
      28
     ],
     "2026-11": [
-     2243,
+     2245,
      17,
      17
     ]
@@ -8921,8 +9032,8 @@
      111
     ],
     "2026-11": [
-     5769,
-     85,
+     5774,
+     86,
      83
     ]
    },
@@ -9013,8 +9124,8 @@
      29
     ],
     "2026-11": [
-     2978,
-     21,
+     2981,
+     22,
      21
     ]
    },
@@ -9105,7 +9216,7 @@
      103
     ],
     "2026-11": [
-     1818,
+     1819,
      81,
      79
     ]
@@ -9289,7 +9400,7 @@
      63
     ],
     "2026-11": [
-     1196,
+     1204,
      44,
      44
     ]
@@ -9565,7 +9676,7 @@
      12
     ],
     "2026-11": [
-     2173,
+     2166,
      11,
      11
     ]
@@ -9657,7 +9768,7 @@
      8
     ],
     "2026-11": [
-     315,
+     314,
      7,
      7
     ]
@@ -9841,7 +9952,7 @@
      14
     ],
     "2026-11": [
-     6923,
+     6920,
      7,
      7
     ]
@@ -10117,8 +10228,8 @@
      28
     ],
     "2026-11": [
-     35162,
-     26,
+     35158,
+     27,
      25
     ]
    },
@@ -10393,7 +10504,7 @@
      47
     ],
     "2026-11": [
-     4617,
+     4628,
      29,
      28
     ]
@@ -10669,7 +10780,7 @@
      158
     ],
     "2026-11": [
-     2859,
+     2860,
      122,
      120
     ]
@@ -10853,7 +10964,7 @@
      16
     ],
     "2026-11": [
-     495,
+     494,
      8,
      8
     ]
