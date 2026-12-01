@@ -8,7 +8,8 @@ The page has four main tabs and a Details section.
 - **Campaign** (`#campaign`): the live ladder (campaign 37): rules, totals, before and after the company offer, daily chart, where referrers sit on the ladder in points, who is closest to a gift, claims.
 - **Company referrals** (`#company`): company (Pvt Ltd, LLP, Partnership) onboardings through referrals against the month's target, day by day and month by month, who refers companies, how company referees convert, and every company referee on the ladder.
 - **Month** (`#month`): the current month against the last three, with month-end projections and the onboarding target.
-- **Details** (`#details`): Trends (`#trends`, thirteen months with campaign changes marked), Cohorts (`#cohorts`), Referrers (`#referrers`), Referee quality (`#quality`), Past campaigns (`#campaigns`), Gold coin pilot (`#gold`), Reads (`#reads`).
+- **Onboarding quality** (`#quality`): the guardrails. Signup-to-onboarded rate, onboarding speed by signup week, referral activations by month, company against individual referees, and referee business type and stated volume. Activations appear only here: they lag signups by weeks and are noise in the daily read.
+- **Details** (`#details`): Trends (`#trends`, thirteen months with campaign changes marked), Cohorts (`#cohorts`), Referrers (`#referrers`), Past campaigns (`#campaigns`), Gold coin pilot (`#gold`), Reads (`#reads`).
 
 Old links keep working: `#overview` opens Trends, `#daily` opens Yesterday, `#milestone` opens Campaign.
 

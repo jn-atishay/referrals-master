@@ -95,7 +95,7 @@ if not errors:
     if len(fu.get("baselines", [])) != len(cfg.get("funnel", {}).get("baselines", [])): errors.append("FUNNEL.baselines does not match config.json")
     if not cfg.get("show_customer_names") and any(r.get("name") for r in d["YESTERDAY"].get("referrers", [])): errors.append("YESTERDAY has names but show_customer_names is false")
     for k in ["pace", "daily", "ladder", "cohorts", "mix", "weeklyQuality", "claims", "popupHeader", "popup", "referrers", "refereeQuality",
-              "qualityHeader", "qualityWindow", "overview", "gold", "campaigns", "month", "cohortGrid", "dailyRead", "company"]:
+              "qualityHeader", "qualityWindow", "overview", "gold", "campaigns", "month", "cohortGrid", "dailyRead", "company", "guardrail"]:
         if k not in d["notes"]: errors.append(f"notes.{k} missing")
     if "—" in raw: errors.append("em dash found in notes; use plain punctuation")
 
