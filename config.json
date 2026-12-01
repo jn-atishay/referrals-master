@@ -89,8 +89,8 @@
     },
     {
       "id": 37,
-      "label": "November ladder (coin / speaker / Thailand)",
-      "gift": "Gold coin / Marshall speaker / Thailand trip"
+      "label": "Thailand ladder (suitcase / speaker / Thailand)",
+      "gift": "Gold coin till 30 Nov, then Mokobara suitcase / Marshall speaker / Thailand trip"
     }
   ],
   "events": [
@@ -168,20 +168,26 @@
     },
     {
       "date": "2026-11-23",
-      "title": "November ladder",
+      "title": "Thailand ladder",
       "note": "Gold coin at 1 activated referral, Marshall speaker at 4, Thailand trip at 10; one gift per referrer; gold coin pins removed and the coin campaign stops tagging",
+      "who": "All referrers"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Company referrals",
+      "note": "Gift 1 becomes a Mokobara cabin suitcase, a set of 3 if the first referral is a company; every company referral (Pvt Ltd, LLP, Partnership) counts as 2 towards the speaker and the Thailand trip",
       "who": "All referrers"
     }
   ],
   "milestone": {
-    "label": "November milestone ladder",
-    "short": "November ladder",
+    "label": "Thailand ladder",
+    "short": "Thailand ladder",
     "activation_deadline": "2027-03-31",
     "rungs": [
       {
         "at": 1,
-        "gift": "24K gold coin",
-        "short": "Gold coin"
+        "gift": "Mokobara cabin suitcase (set of 3 if the first referral is a company)",
+        "short": "Mokobara suitcase"
       },
       {
         "at": 4,
@@ -194,7 +200,7 @@
         "short": "Thailand trip"
       }
     ],
-    "rules": "One gift per referrer: claiming ends the climb and gives the highest gift reached."
+    "rules": "One gift per referrer: claiming ends the climb and gives the highest gift reached. A company referral counts as 2."
   },
   "coin_campaign_ids": [
     29,
@@ -237,5 +243,44 @@
       "id": 36,
       "label": "MJ community"
     }
-  ]
+  ],
+  "company": {
+    "launch": "2026-12-01",
+    "points": 2,
+    "types": "Pvt Ltd, LLP or Partnership",
+    "first_gift": "Mokobara set of 3 suitcases",
+    "targets": {
+      "2026-12": 100
+    }
+  },
+  "funnel": {
+    "mixpanel_excluded_user_ids": [
+      "38681",
+      "85288",
+      "273069"
+    ],
+    "baselines": [
+      {
+        "key": "milestone",
+        "label": "iPhone ladder",
+        "period": "Sep to Oct 2026",
+        "start": "2026-09-01",
+        "end": "2026-10-31"
+      },
+      {
+        "key": "gifts",
+        "label": "Single gifts",
+        "period": "Jul to Aug 2026",
+        "start": "2026-07-01",
+        "end": "2026-08-31"
+      },
+      {
+        "key": "none",
+        "label": "No gifts",
+        "period": "1 Jan to 8 Feb 2026",
+        "start": "2026-01-01",
+        "end": "2026-02-08"
+      }
+    ]
+  }
 }

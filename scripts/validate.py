@@ -11,7 +11,7 @@ except Exception as e:
     print("data.json is not valid JSON:", e); sys.exit(1)
 
 need = ["SNAPSHOT", "PACE", "DAILY", "POPUP", "CLAIMS", "WEEKLY", "COHORTS", "COHORT_LABELS", "QUALITY",
-        "FX", "Q_FUNNEL", "Q_BT", "Q_VOL", "REFERRERS_RAW", "REFERRER_DETAIL", "TRENDS", "GOLD", "CAMPAIGNS", "MONTH", "GRID", "EVENTS", "notes"]
+        "FX", "Q_FUNNEL", "Q_BT", "Q_VOL", "REFERRERS_RAW", "REFERRER_DETAIL", "TRENDS", "GOLD", "CAMPAIGNS", "MONTH", "GRID", "EVENTS", "COMPANY", "YESTERDAY", "FUNNEL", "notes"]
 for k in need:
     if k not in d: errors.append(f"missing key {k}")
 
@@ -80,8 +80,22 @@ if not errors:
         if code not in gr.get("cells", {}): errors.append(f"GRID.cells.{code} missing")
     if gr.get("cells", {}).get("1A", {}).get(gr.get("latestFull"), [0])[0] < 5000: errors.append("GRID 1A base looks wrong for the latest full month")
     if not d["EVENTS"]: errors.append("EVENTS is empty")
+    co = d["COMPANY"]
+    if len(co.get("recent", [])) != 35: errors.append("COMPANY.recent should hold 35 days")
+    if len(co.get("months", [])) != 13: errors.append("COMPANY.months should have 13 months")
+    if not isinstance(co.get("proj", {}).get("toDate"), int): errors.append("COMPANY.proj.toDate missing")
+    if not isinstance(co.get("refPoints"), dict) or not isinstance(co.get("list"), list): errors.append("COMPANY.refPoints / list malformed")
+    if any(len(x) != 9 for x in co.get("list", [])): errors.append("COMPANY.list rows should have 9 fields")
+    for m_ in co.get("months", []):
+        if m_["cOnboardings"] > m_["refOnboardings"]: errors.append(f"COMPANY.months {m_['ym']}: more company onboardings than referral onboardings"); break
+    for a_, b_ in zip(co.get("recent", []), mo.get("recent", [])):
+        if a_["date"] != b_["date"] or a_["cSignups"] > b_["signups"]: errors.append(f"COMPANY.recent does not line up with MONTH.recent on {a_['date']}"); break
+    fu = d["FUNNEL"]
+    if not fu.get("days"): errors.append("FUNNEL.days is empty")
+    if len(fu.get("baselines", [])) != len(cfg.get("funnel", {}).get("baselines", [])): errors.append("FUNNEL.baselines does not match config.json")
+    if not cfg.get("show_customer_names") and any(r.get("name") for r in d["YESTERDAY"].get("referrers", [])): errors.append("YESTERDAY has names but show_customer_names is false")
     for k in ["pace", "daily", "ladder", "cohorts", "mix", "weeklyQuality", "claims", "popupHeader", "popup", "referrers", "refereeQuality",
-              "qualityHeader", "qualityWindow", "overview", "gold", "campaigns", "month", "cohortGrid", "dailyRead"]:
+              "qualityHeader", "qualityWindow", "overview", "gold", "campaigns", "month", "cohortGrid", "dailyRead", "company"]:
         if k not in d["notes"]: errors.append(f"notes.{k} missing")
     if "—" in raw: errors.append("em dash found in notes; use plain punctuation")
 

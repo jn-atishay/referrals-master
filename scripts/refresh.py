@@ -98,10 +98,10 @@ class Sources:
             raise RuntimeError(f"Metabase: {r.get('error') or r}")
         return r["data"]["rows"]
 
-    def mixpanel_daily(self, event, where, frm, to):
-        """Unique users per day, {iso date: n}."""
+    def mixpanel_daily(self, event, where, frm, to, typ="unique"):
+        """Unique users (typ="unique") or total events (typ="general") per day, {iso date: n}."""
         q = urllib.parse.urlencode({"project_id": self.c["mp_project"], "event": event, "from_date": frm.isoformat(), "to_date": to.isoformat(),
-                                    "type": "unique", "unit": "day", "where": where})
+                                    "type": typ, "unit": "day", "where": where})
         auth = base64.b64encode(f"{self.c['mp_user']}:{self.c['mp_secret']}".encode()).decode()
         req = urllib.request.Request(f"https://mixpanel.com/api/query/segmentation?{q}", headers={"Authorization": "Basic " + auth, "Accept": "application/json"})
         r = self._get(req, 120)
@@ -163,7 +163,11 @@ def fill(sql, cfg):
         "{{PARTNER_IDS}}": ",".join(str(c["id"]) for c in cfg.get("partner_campaigns", [])) or "0",
         "{{COIN_CAMPAIGN_IDS}}": ",".join(str(x) for x in coin_ids),
         # A coin claim = any claim on the gold coin campaign, or the first rung of a later ladder that also gives the coin.
-        "{{COIN_CLAIM}}": f"(campaign_id = {cfg['gold_coin']['campaign_id']} OR milestone_id IN (SELECT id FROM referral_campaign_milestone WHERE campaign_id IN ({','.join(str(x) for x in coin_ids)}) AND threshold = 1 AND label ILIKE '%coin%'))",
+        # The first gift changed from a gold coin to a Mokobara suitcase on 1 Dec 2026, so any first-rung claim counts.
+        "{{COIN_CLAIM}}": f"(campaign_id = {cfg['gold_coin']['campaign_id']} OR milestone_id IN (SELECT id FROM referral_campaign_milestone WHERE campaign_id IN ({','.join(str(x) for x in coin_ids)}) AND threshold = 1))",
+        "{{COMPANY_LAUNCH}}": (cfg.get("company") or {}).get("launch", cfg["campaign_start"]),
+        "{{BASELINE_PERIODS}}": ", ".join(f"('{b['key']}', DATE '{b['start']}', DATE '{b['end']}')" for b in (cfg.get("funnel") or {}).get("baselines", []))
+                                or "('none', DATE '2026-01-01', DATE '2026-01-01')",
     }
     for k, v in reps.items():
         sql = sql.replace(k, v)
@@ -311,7 +315,7 @@ def build_campaigns(rows, cfg, today):
 
 
 MONTH_METRICS = [("signups", "Referral signups"), ("firstTimers", "First-time referrers"), ("onboardings", "Referral onboardings"),
-                 ("activations", "Referral activations"), ("coins", "Gold coins claimed")]
+                 ("activations", "Referral activations"), ("coins", "First gifts claimed")]
 
 
 def build_month(rows, cfg, today):
@@ -418,6 +422,158 @@ def build_grid(rows, today):
 
 
 # ----------------------------------------------------------------------------------------------------------------
+# Company referrals, yesterday's referrers and the pre-signup funnel
+# ----------------------------------------------------------------------------------------------------------------
+BT_NAMES = {"F": "Freelancer", "SP": "Sole prop", "C": "Pvt Ltd", "LLP": "LLP", "PT": "Partnership", "HUF": "HUF", "NA": "Not stated"}
+
+
+def build_company(rows, cfg, today):
+    """Company (Pvt Ltd, LLP, Partnership) referees: day by day, month by month, against the month's target, and on the live ladder."""
+    cc = cfg.get("company") or {}
+    launch = d(cc.get("launch", cfg["campaign_start"]))
+    g = lambda k: [r for r in rows if r[0] == k]
+    day = {r[1]: r for r in g("day")}
+    def vals(iso):
+        r = day.get(iso)
+        keys = ["cSignups", "iSignups", "uSignups", "cOnboardings", "cActivations", "cReferrers"]
+        return {k: num(r[i + 2]) if r else 0 for i, k in enumerate(keys)}
+    recent = []
+    for i in range(34, -1, -1):
+        x = today - dt.timedelta(days=i)
+        recent.append({"date": x.isoformat(), "day": lbl(x.isoformat()), "dow": x.strftime("%a"), **vals(x.isoformat()), "partial": x == today})
+    m0 = today.replace(day=1)
+    nxt = (today.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+    dim, full = (nxt - dt.timedelta(days=1)).day, today.day - 1
+    month_days = [{"dom": i, "date": m0.replace(day=i).isoformat(), "day": lbl(m0.replace(day=i).isoformat()), **vals(m0.replace(day=i).isoformat()), "partial": i == today.day}
+                  for i in range(1, today.day + 1)]
+    allco = {r[1]: num(r[2]) for r in g("allco")}
+    months = []
+    for r in sorted(g("month"), key=lambda r: r[1]):
+        ym = r[1]
+        y, m = int(ym[:4]), int(ym[5:7])
+        c_ob, ref_ob = num(r[2]), num(r[6])
+        months.append({"ym": ym, "month": f"{MONTHS[m - 1]} {str(y)[2:]}", "cOnboardings": c_ob, "pvt": num(r[3]), "llp": num(r[4]), "partnership": num(r[5]),
+                       "refOnboardings": ref_ob, "cActivations": num(r[7]), "cSignups": num(r[8]), "firstN": num(r[9]), "share": pct(c_ob, ref_ob),
+                       "allCompanyOnboardings": allco.get(ym, 0), "refShareOfCompany": pct(c_ob, allco.get(ym, 0)), "partial": ym == today.strftime("%Y-%m")})
+    prev3 = [x for x in months if not x["partial"]][-3:]
+    to_date = sum(x["cOnboardings"] for x in month_days if not x["partial"])
+    today_so_far = month_days[-1]["cOnboardings"] if month_days else 0
+    shares = [x["firstN"] / x["cOnboardings"] for x in prev3 if x["cOnboardings"] and x["firstN"]]
+    target = (cc.get("targets") or {}).get(today.strftime("%Y-%m"))
+    left = dim - full
+    last7 = [x["cOnboardings"] for x in recent if not x["partial"]][-7:]
+    proj = {"toDate": to_date, "todaySoFar": today_so_far, "fullDays": full, "daysInMonth": dim, "daysLeft": left, "target": target,
+            "projected": round(to_date / (sum(shares) / len(shares))) if shares and full else None,
+            "low": round(to_date / max(shares)) if shares and full else None, "high": round(to_date / min(shares)) if shares and full else None,
+            "straight": round(to_date / full * dim) if full else None, "avg7": round(sum(last7) / len(last7), 2) if last7 else None,
+            "neededPerDay": round((target - to_date - today_so_far) / max(1, left - 1), 1) if target and left > 1 else None,
+            "prev": [{"month": x["month"], "full": x["cOnboardings"], "firstN": x["firstN"]} for x in prev3]}
+    co = {r[1]: r for r in g("cohort")}
+    cohort = []
+    for k, label in (("C", "Company referees"), ("I", "Individual referees")):
+        r = co.get(k)
+        s_, o_, a_ = (num(r[2]), num(r[3]), num(r[4])) if r else (0, 0, 0)
+        cohort.append({"key": k, "label": label, "signups": s_, "onboarded": o_, "activated": a_, "obRate": pct(o_, s_), "actRate": pct(a_, o_), "signupToAct": pct(a_, s_)})
+    refbt = sorted([{"bt": BT_NAMES.get(r[1], r[1]), "code": r[1], "referrers": num(r[2]), "signups": num(r[3]), "cSignups": num(r[4]), "cReferrers": num(r[5]),
+                     "cShare": pct(num(r[4]), num(r[3]))} for r in g("refbt")], key=lambda x: -x["cSignups"])
+    cp = {r[1]: r for r in g("camp")}
+    start = d(cfg["campaign_start"])
+    def phase(k, days):
+        r = cp.get(k)
+        v = [num(x) for x in r[2:10]] if r else [0] * 8
+        return {"days": days, "signups": v[0], "cSignups": v[1], "referrers": v[2], "cReferrers": v[3], "onboarded": v[4], "cOnboarded": v[5],
+                "activated": v[6], "cActivated": v[7], "cShare": pct(v[1], v[0]), "cPerDay": round(v[1] / days, 2) if days else None,
+                "perDay": round(v[0] / days, 2) if days else None}
+    pts_row, list_row = g("refpts"), g("list")
+    return {
+        "launch": launch.isoformat(), "launchLabel": lbl(launch.isoformat()), "dayN": (today - launch).days + 1, "points": cc.get("points", 2),
+        "types": cc.get("types", "Pvt Ltd, LLP or Partnership"), "firstGift": cc.get("first_gift", ""), "monthName": MONTH_NAMES[today.month - 1], "monthShort": MONTHS[today.month - 1],
+        "recent": recent, "monthDays": month_days, "months": months, "proj": proj, "cohort": cohort,
+        "cohortWindow": f"{prev3[0]['month']} to {prev3[-1]['month']}" if prev3 else "", "refBt": refbt,
+        "camp": {"pre": phase("pre", max(0, (min(launch, today) - start).days)), "post": phase("post", max(0, (today - launch).days + 1) if today >= launch else 0)},
+        "refPoints": json.loads(pts_row[0][2]) if pts_row and pts_row[0][2] else {},
+        "list": json.loads(list_row[0][2]) if list_row and list_row[0][2] else [],
+    }
+
+
+def build_yesterday(rows, today):
+    y = today - dt.timedelta(days=1)
+    refs = sorted([{"id": int(r[1]), "signups": num(r[2]), "company": num(r[3]), "first": r[4] == "t", "bt": BT_NAMES.get(r[5], r[5] or ""),
+                    "name": r[6] or "", "campaignSignups": num(r[7])} for r in rows if r[0] == "yref"], key=lambda x: (-x["signups"], x["id"]))
+    return {"date": y.isoformat(), "day": lbl(y.isoformat()), "dow": y.strftime("%a"), "referrers": refs}
+
+
+FUNNEL_EVENTS = [("home", "Viewed /home", "unique"), ("refPage", "Viewed /referral", "unique"),
+                 ("copy", "referral_copy_link_click", "unique"), ("landed", "referee_landed", "general")]
+
+
+def build_funnel(src, cfg, today, old, base_rows):
+    """The pre-signup funnel from Mixpanel (the 'Referrals daily dashboard' board): people opening the home page and the referral page,
+    people copying their link, friends landing on it. Mass referrers are excluded by Mixpanel user id. Baselines are the average weekday
+    and weekend day of three past periods; the Mixpanel half is computed once and kept until the periods in config.json change."""
+    fc = cfg.get("funnel") or {}
+    ids = [str(i) for i in fc.get("mixpanel_excluded_user_ids", [])]
+    where = f'not (properties["$user_id"] in [{", ".join(json.dumps(i) for i in ids)}])' if ids else "1 == 1"
+    prev = old.get("FUNNEL") or {}
+    out = {"days": prev.get("days", {}), "stale": False, "events": {k: ev for k, ev, _t in FUNNEL_EVENTS}}
+    try:
+        frm = today - dt.timedelta(days=34)
+        series = {k: src.mixpanel_daily(ev, where, frm, today, typ) for k, ev, typ in FUNNEL_EVENTS}
+        out["days"] = {(frm + dt.timedelta(days=i)).isoformat(): {k: series[k].get((frm + dt.timedelta(days=i)).isoformat(), 0) for k, _e, _t in FUNNEL_EVENTS} for i in range(35)}
+    except Exception as e:  # noqa: BLE001
+        out["stale"], out["error"] = True, str(e)[:200]
+    periods = fc.get("baselines", [])
+    sig = json.dumps([periods, ids], sort_keys=True)
+    mp_base = prev.get("mpBaselines") if prev.get("baselineSig") == sig else None
+    if mp_base is None and periods and not out["stale"]:
+        try:
+            lo, hi = min(d(p["start"]) for p in periods), max(d(p["end"]) for p in periods)
+            series = {k: src.mixpanel_daily(ev, where, lo, hi, typ) for k, ev, typ in FUNNEL_EVENTS}
+            mp_base = {}
+            for p in periods:
+                acc = {"wd": {k: [] for k, _e, _t in FUNNEL_EVENTS}, "we": {k: [] for k, _e, _t in FUNNEL_EVENTS}}
+                x = d(p["start"])
+                while x <= d(p["end"]):
+                    for k, _e, _t in FUNNEL_EVENTS:
+                        acc["we" if x.isoweekday() >= 6 else "wd"][k].append(series[k].get(x.isoformat(), 0))
+                    x += dt.timedelta(days=1)
+                mp_base[p["key"]] = {t: {k: round(sum(v) / len(v), 1) if v else None for k, v in acc[t].items()} for t in ("wd", "we")}
+        except Exception as e:  # noqa: BLE001
+            out["baselineError"] = str(e)[:200]
+    db = {}
+    for r in base_rows:
+        if r[0] == "base":
+            db.setdefault(r[1], {})[r[2]] = {"days": num(r[3]), "signups": num(r[4]), "onboardings": num(r[5]), "cOnboardings": num(r[6])}
+    out["mpBaselines"], out["baselineSig"] = mp_base, sig if mp_base is not None else None
+    out["baselines"] = [{"key": p["key"], "label": p["label"], "period": p["period"],
+                         "wd": {**((mp_base or {}).get(p["key"], {}).get("wd") or {}), **db.get(p["key"], {}).get("wd", {})},
+                         "we": {**((mp_base or {}).get(p["key"], {}).get("we") or {}), **db.get(p["key"], {}).get("we", {})}} for p in periods]
+    return out
+
+
+def company_summary(C, Y, F, M):
+    """The slice of the new blocks the notes writer needs."""
+    rec = [r for r in C["recent"] if not r["partial"]]
+    y = rec[-1] if rec else None
+    fd = F.get("days", {})
+    def funnel_day(iso):
+        v = fd.get(iso)
+        return v if v else None
+    same_wd = [r for r in rec[:-1] if y and r["dow"] == y["dow"]][-4:]
+    return {
+        "launch": C["launchLabel"], "dayN": C["dayN"], "pointsPerCompany": C["points"], "types": C["types"], "firstGift": C["firstGift"],
+        "target": C["proj"], "yesterday": y, "last7": {k: sum(r[k] for r in rec[-7:]) for k in ("cSignups", "cOnboardings", "cActivations")},
+        "previous7": {k: sum(r[k] for r in rec[-14:-7]) for k in ("cSignups", "cOnboardings", "cActivations")},
+        "months": C["months"][-4:], "cohort": C["cohort"], "cohortWindow": C["cohortWindow"], "refBt": C["refBt"], "ladderPhases": C["camp"],
+        "companyRefereesOnLadder": len(C["list"]),
+        "referrersWithCompanyFirst": sum(1 for v in C["refPoints"].values() if v[3] == "C"),
+        "funnel": {"yesterday": funnel_day(Y["date"]) if Y else None, "sameWeekdayPrior4": [funnel_day(r["date"]) for r in same_wd],
+                   "baselines": F.get("baselines"), "stale": F.get("stale")},
+        "yesterdayReferrers": [{k: v for k, v in r.items() if k != "name"} for r in (Y or {}).get("referrers", [])],
+    }
+
+
+# ----------------------------------------------------------------------------------------------------------------
 # Summary for the notes writer
 # ----------------------------------------------------------------------------------------------------------------
 GRID_LABELS = {"1A": "Active, never referred", "2A": "New activations, never referred", "1B": "Active repeat referrers", "1Ba": "Active, referral achievers",
@@ -514,6 +670,7 @@ def summarise(data, top24h, cfg, today):
         "campaigns": data["CAMPAIGNS"],
         "cohortGrid": grid_summary(data["GRID"]),
         "dailyRead": daily_summary(data["MONTH"]),
+        "company": company_summary(data["COMPANY"], data.get("YESTERDAY"), data.get("FUNNEL") or {}, data["MONTH"]),
         "month": {k: v for k, v in data["MONTH"].items() if k not in ("daily", "prev", "recent", "widgetDaily")} | {
             "lastDays": [{k2: v2 for k2, v2 in x.items() if k2 != "date"} for x in data["MONTH"]["daily"][-8:]],
             "prevMonths": [{"month": m["month"], "full": m["full"], "firstN": m["firstN"]} for m in data["MONTH"]["prev"]]},
@@ -555,6 +712,7 @@ def main():
     detail_rows = query(src, cfg, "09_referrer_detail.sql")
     month_rows = query(src, cfg, "10_month.sql")
     grid_rows = query(src, cfg, "11_cohort_grid.sql")
+    company_rows = query(src, cfg, "12_company.sql")
 
     data = {k: v for k, v in old.items()}  # keep every key the current file has
     data["SNAPSHOT"] = {"asOf": f"{today.day} {MONTHS[today.month - 1]} {today.year}, {now:%H:%M} IST", "asOfIso": now.isoformat(timespec="minutes"),
@@ -573,6 +731,9 @@ def main():
     data["CAMPAIGNS"] = build_campaigns(hist_rows, cfg, today)
     data["MONTH"] = build_month(month_rows, cfg, today)
     data["GRID"] = build_grid(grid_rows, today)
+    data["COMPANY"] = build_company(company_rows, cfg, today)
+    data["YESTERDAY"] = build_yesterday(company_rows, today)
+    data["FUNNEL"] = build_funnel(src, cfg, today, old, company_rows)
     ms = cfg.get("milestone") or {}
     data["MILESTONE"] = {**ms, "campaignId": cfg["campaign_id"], "start": cfg["campaign_start"], "end": cfg["campaign_end"],
                          "startLabel": lbl(cfg["campaign_start"]), "endLabel": lbl(cfg["campaign_end"]),
@@ -609,6 +770,7 @@ def main():
     print(f"OK {data['SNAPSHOT']['asOf']}: {data['PACE']['monthName']} onboardings {data['PACE']['sepToDate']} + {data['PACE']['todaySoFar']} today; "
           f"{len(data['REFERRERS_RAW'])} campaign referrers; gold coin {g['signups']} signups / {g['achieved']} activated / {g['claimed']} claimed; "
           f"popup {'stale' if data['POPUP'].get('stale') else 'fresh'}; quality refreshed {data.get('qualityRefreshedOn')}; "
+          f"company onboardings {data['COMPANY']['proj']['toDate']} + {data['COMPANY']['proj']['todaySoFar']} today of {data['COMPANY']['proj']['target']}; funnel {'stale' if data['FUNNEL'].get('stale') else 'fresh'}; "
           f"{data['MONTH']['monthShort']} projection signups {data['MONTH']['proj']['signups']['projected']} / onboardings {data['MONTH']['proj']['onboardings']['projected']} / coins {data['MONTH']['proj']['coins']['projected']}")
     if top24h and top24h[0]["signups"] > 25:
         print(f"CHECK: referrer {top24h[0]['id']} has {top24h[0]['signups']} signups in the last 24 hours")
