@@ -396,29 +396,23 @@ def build_month(rows, cfg, today):
             "daily": daily, "recent": recent, "prev": prev, "proj": proj, "groups": groups, "tags": tags, "pipeline": pipeline}
 
 
-GRID_CODES = [f"{c}{r}" for r in ("A", "Ba", "Bb") for c in range(1, 7)]
+COHORT_IDS = ["1", "1a", "1b", "1.1", "1.2", "1.3", "2", "3", "4"]
+COHORT_LABELS = {"1": "Activated before month start", "1a": "never referred before", "1b": "referred in the past", "1.1": "paid this month",
+                 "1.2": "recently dormant (paid in prev 3 months)", "1.3": "dormant (no payment 3+ months)", "2": "New activations this month",
+                 "3": "Not activated, recent onboarder", "4": "Not activated, old onboarder"}
 
 
-def build_grid(rows, today):
-    """Cohort grid: cells[code][ym] = [base, referrers in the month, referrers in the first N days]. B rows are Ba + Bb."""
+def build_cohorts_m(rows, now):
+    """Monthly referral cohorts (queries/13_cohorts.sql): cells[id][ym] = [base, referrers in the full month, referrers month to date].
+    Month to date = referred within the same elapsed time of the month as now, so past months compare like for like."""
     months = sorted({r[0] for r in rows})
-    cells = {}
-    for ym, code, base, refs, refs_n in rows:
-        cells.setdefault(code, {})[ym] = [int(base), int(refs), int(refs_n or 0)]
-    for c in range(1, 7):
-        b = {}
-        for ym in months:
-            a, i = cells.get(f"{c}Ba", {}).get(ym, [0, 0, 0]), cells.get(f"{c}Bb", {}).get(ym, [0, 0, 0])
-            b[ym] = [a[0] + i[0], a[1] + i[1], a[2] + i[2]]
-        cells[f"{c}B"] = b
-    for code in GRID_CODES + ["1A:new", "1A:mid", "1A:old"]:
-        cells.setdefault(code, {})
-        for ym in months:
-            cells[code].setdefault(ym, [0, 0, 0])
-    cur = today.strftime("%Y-%m")
-    full_months = [m for m in months if m != cur]
-    return {"months": months, "current": cur, "latestFull": full_months[-1] if full_months else None, "compare": full_months[-4:-1],
-            "fullDays": today.day - 1, "cells": cells}
+    cells = {i: {} for i in COHORT_IDS}
+    for ym, cid, base, rf, rm in rows:
+        cells.setdefault(cid, {})[ym] = [int(base), int(rf), int(rm)]
+    cur = now.strftime("%Y-%m")
+    full = [m for m in months if m != cur]
+    return {"months": months, "current": cur, "latestFull": full[-1] if full else None, "compare": full[-4:-1], "mtdCompare": full[-3:],
+            "cutoff": f"day {now.day}, {now:%H:%M}", "labels": COHORT_LABELS, "cells": cells}
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -588,28 +582,22 @@ def company_summary(C, Y, F, M):
 # ----------------------------------------------------------------------------------------------------------------
 # Summary for the notes writer
 # ----------------------------------------------------------------------------------------------------------------
-GRID_LABELS = {"1A": "Active, never referred", "2A": "New activations, never referred", "1B": "Active repeat referrers", "1Ba": "Active, referral achievers",
-               "1Bb": "Active, referral intent only", "6A": "Not activated, new onboarders", "5A": "Not activated, old onboarders",
-               "1A:new": "Active never-referrers, first paid under 6 months ago", "1A:mid": "Active never-referrers, 6 to 12 months", "1A:old": "Active never-referrers, 12+ months"}
-
-
-def grid_summary(g):
+def cohort_summary(g):
+    """The cohort read for the notes: latest full month against the three before, and this month to date against the same point of those months."""
     cells, cur, lf, cmp_ = g["cells"], g["current"], g["latestFull"], g["compare"]
-    rate = lambda v: round(100.0 * v[1] / v[0], 2) if v[0] else None
-    rate_n = lambda v: round(100.0 * v[2] / v[0], 2) if v[0] else None
-    out = {"latestFull": lf, "compareMonths": cmp_, "current": cur, "fullDays": g["fullDays"], "fullMonth": {}, "monthToDate": {}}
-    for code, label in GRID_LABELS.items():
-        c = cells.get(code, {})
-        v = c.get(lf, [0, 0, 0]); prev = [rate(c.get(m, [0, 0, 0])) for m in cmp_ if c.get(m, [0, 0, 0])[0]]
-        avg_prev = round(sum(prev) / len(prev), 2) if prev else None
-        out["fullMonth"][code] = {"label": label, "users": v[0], "referrers": v[1], "shareRate": rate(v), "prior3AvgRate": avg_prev,
-                                  "deltaPts": round(rate(v) - avg_prev, 2) if rate(v) is not None and avg_prev is not None else None}
-        vc = c.get(cur, [0, 0, 0]); prev_n = [rate_n(c.get(m, [0, 0, 0])) for m in g["months"][-4:-1] if c.get(m, [0, 0, 0])[0]]
-        avg_n = round(sum(prev_n) / len(prev_n), 2) if prev_n else None
-        out["monthToDate"][code] = {"label": label, "users": vc[0], "referrersFirstNDays": vc[2], "shareRateFirstNDays": rate_n(vc), "prior3AvgFirstNDays": avg_n,
-                                    "deltaPts": round(rate_n(vc) - avg_n, 2) if rate_n(vc) is not None and avg_n is not None else None}
-    tot = lambda m: sum(cells[c].get(m, [0, 0, 0])[1] for c in GRID_CODES)
-    out["totalReferrers"] = {"latestFull": tot(lf), "prior3Avg": round(sum(tot(m) for m in cmp_) / len(cmp_), 1) if cmp_ else None, "currentMonthToDate": tot(cur)}
+    rate = lambda v, k: round(100.0 * v[k] / v[0], 2) if v and v[0] else None
+    avg = lambda xs: round(sum(xs) / len(xs), 2) if xs else None
+    out = {"latestFull": lf, "compareMonths": cmp_, "monthToDateCompareMonths": g["mtdCompare"], "current": cur, "monthToDateCutoff": g["cutoff"], "cohorts": {}}
+    for cid in COHORT_IDS:
+        c = cells.get(cid, {})
+        f, n = rate(c.get(lf), 1), rate(c.get(cur), 2)
+        pf = avg([x for x in (rate(c.get(m), 1) for m in cmp_) if x is not None])
+        pn = avg([x for x in (rate(c.get(m), 2) for m in g["mtdCompare"]) if x is not None])
+        out["cohorts"][cid] = {"label": COHORT_LABELS[cid], "base": (c.get(cur) or [0])[0],
+                               "fullMonth": {"shareRate": f, "prior3Avg": pf, "deltaPts": round(f - pf, 2) if f is not None and pf is not None else None,
+                                             "referrers": (c.get(lf) or [0, 0])[1]},
+                               "monthToDate": {"shareRate": n, "prior3SamePointAvg": pn, "deltaPts": round(n - pn, 2) if n is not None and pn is not None else None,
+                                               "referrers": (c.get(cur) or [0, 0, 0])[2]}}
     return out
 
 
@@ -680,7 +668,7 @@ def summarise(data, top24h, cfg, today):
                  "preWeeks": {"n": len(pre), "avgReferrers": round(sum(w["referrers"] for w in pre) / len(pre), 1) if pre else None, "avgShareRate": round(sum((w["shareRate"] or 0) for w in pre) / len(pre), 2) if pre else None},
                  "postWeeks": post},
         "campaigns": data["CAMPAIGNS"],
-        "cohortGrid": grid_summary(data["GRID"]),
+        "cohortGrid": cohort_summary(data["COHORTM"]),
         "dailyRead": daily_summary(data["MONTH"]),
         "company": company_summary(data["COMPANY"], data.get("YESTERDAY"), data.get("FUNNEL") or {}, data["MONTH"]),
         "month": {k: v for k, v in data["MONTH"].items() if k not in ("daily", "prev", "recent", "widgetDaily")} | {
@@ -723,7 +711,7 @@ def main():
     hist_rows = query(src, cfg, "08_campaigns.sql")
     detail_rows = query(src, cfg, "09_referrer_detail.sql")
     month_rows = query(src, cfg, "10_month.sql")
-    grid_rows = query(src, cfg, "11_cohort_grid.sql")
+    cohort_rows = query(src, cfg, "13_cohorts.sql")
     company_rows = query(src, cfg, "12_company.sql")
 
     data = {k: v for k, v in old.items()}  # keep every key the current file has
@@ -742,7 +730,8 @@ def main():
     data["GOLD"] = build_gold(gold_rows, cfg, today, src)
     data["CAMPAIGNS"] = build_campaigns(hist_rows, cfg, today)
     data["MONTH"] = build_month(month_rows, cfg, today)
-    data["GRID"] = build_grid(grid_rows, today)
+    data["COHORTM"] = build_cohorts_m(cohort_rows, now)
+    data.pop("GRID", None)
     data["COMPANY"] = build_company(company_rows, cfg, today)
     data["YESTERDAY"] = build_yesterday(company_rows, today)
     data["FUNNEL"] = build_funnel(src, cfg, today, old, company_rows)

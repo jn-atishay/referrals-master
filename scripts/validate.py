@@ -11,7 +11,7 @@ except Exception as e:
     print("data.json is not valid JSON:", e); sys.exit(1)
 
 need = ["SNAPSHOT", "PACE", "DAILY", "POPUP", "CLAIMS", "WEEKLY", "COHORTS", "COHORT_LABELS", "QUALITY",
-        "FX", "Q_FUNNEL", "Q_BT", "Q_VOL", "REFERRERS_RAW", "REFERRER_DETAIL", "TRENDS", "GOLD", "CAMPAIGNS", "MONTH", "GRID", "EVENTS", "COMPANY", "YESTERDAY", "FUNNEL", "notes"]
+        "FX", "Q_FUNNEL", "Q_BT", "Q_VOL", "REFERRERS_RAW", "REFERRER_DETAIL", "TRENDS", "GOLD", "CAMPAIGNS", "MONTH", "COHORTM", "EVENTS", "COMPANY", "YESTERDAY", "FUNNEL", "notes"]
 for k in need:
     if k not in d: errors.append(f"missing key {k}")
 
@@ -74,11 +74,11 @@ if not errors:
         if not pj or not isinstance(pj.get("toDate"), int): errors.append(f"MONTH.proj.{k} missing")
     if mo.get("fullDays") != d["SNAPSHOT"].get("fullDays"): errors.append("MONTH.fullDays does not match SNAPSHOT.fullDays")
     if len(mo.get("recent", [])) != 127: errors.append("MONTH.recent should hold 127 days")
-    gr = d["GRID"]
-    if len(gr.get("months", [])) < 13 or not gr.get("latestFull"): errors.append("GRID needs at least 13 months")
-    for code in ("1A", "2A", "1B", "1Ba", "1Bb", "6A", "1A:new", "1A:old"):
-        if code not in gr.get("cells", {}): errors.append(f"GRID.cells.{code} missing")
-    if gr.get("cells", {}).get("1A", {}).get(gr.get("latestFull"), [0])[0] < 5000: errors.append("GRID 1A base looks wrong for the latest full month")
+    cm = d["COHORTM"]
+    if len(cm.get("months", [])) < 12 or not cm.get("latestFull"): errors.append("COHORTM needs at least 12 months")
+    for cid in ("1", "1a", "1b", "1.1", "1.2", "1.3", "2", "3", "4"):
+        if not cm.get("cells", {}).get(cid): errors.append(f"COHORTM.cells.{cid} missing")
+    if (cm.get("cells", {}).get("1", {}).get(cm.get("latestFull")) or [0])[0] < 10000: errors.append("COHORTM cohort 1 base looks wrong for the latest full month")
     if not d["EVENTS"]: errors.append("EVENTS is empty")
     co = d["COMPANY"]
     if len(co.get("recent", [])) != 127: errors.append("COMPANY.recent should hold 127 days")

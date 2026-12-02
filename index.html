@@ -1583,7 +1583,6 @@ function MonthProjection({ T }) {
 // SHARED DATA FOR THE DAILY TABS
 // ============================================================================
 
-const GRID = D.GRID || null;
 const EVENTS = D.EVENTS || [];
 
 // ============================================================================
@@ -2055,274 +2054,123 @@ function Period({ T, go, kind }) {
 
 const GCOLS = { 1: "Active", 2: "New activations", 3: "Dormant", 4: "Churned", 5: "Not activated, old onboarder", 6: "Not activated, new onboarder" };
 const GROWS = { A: "Never referred", B: "Repeat referrers", Ba: "Referral achievers", Bb: "Referral intent" };
-const GORDER = ["A", "B", "Ba", "Bb"].flatMap((r) => [1, 2, 3, 4, 5, 6].map((c) => c + r));
 const gLabel = (ym) => { const [y, m] = ym.split("-"); return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m - 1]} ${y.slice(2)}`; };
 const gName = (ym) => ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+ym.split("-")[1] - 1];
 
+// Monthly referral cohorts (queries/13_cohorts.sql). cells[id][ym] = [base, referrers in the full month, referrers month to date].
+const CM = D.COHORTM || null;
+const CM_ROWS = [["1", 0], ["1a", 1], ["1b", 1], ["1.1", 1], ["1.2", 1], ["1.3", 1], ["2", 0], ["3", 0], ["4", 0]];
+const CM_NAME = { "1": "Activated before this month", "1a": "never referred before", "1b": "referred before", "1.1": "paid this month",
+  "1.2": "recently dormant", "1.3": "dormant 3+ months", "2": "New activations this month", "3": "Not activated, recent onboarder", "4": "Not activated, old onboarder" };
+const CM_TOP = ["1", "2", "3", "4"];   // these four cover everyone once
+
 function Cohorts({ T }) {
-  if (!GRID) return <section className="first"><p className="note">Cohort data appears after the next refresh.</p></section>;
-  const G = GRID, cells = G.cells, months = G.months, cur = G.current, lf = G.latestFull, cmp = G.compare;
-  const get = (c, m, k = 0) => (cells[c] && cells[c][m] ? cells[c][m][k] : 0);
-  const share = (c, m) => (get(c, m, 0) ? +((100 * get(c, m, 1)) / get(c, m, 0)).toFixed(2) : null);
-  const shareN = (c, m) => (get(c, m, 0) ? +((100 * get(c, m, 2)) / get(c, m, 0)).toFixed(2) : null);
+  const [metric, setMetric] = useState("mtd");
+  const [pick, setPick] = useState("1a");
+  if (!CM) return <section className="first"><p className="note">Cohort data appears after the next refresh.</p></section>;
+  const { cells, months, current: cur, latestFull: lf, compare: cmp, mtdCompare: mcmp, cutoff } = CM;
+  const cell = (id, m) => (cells[id] && cells[id][m]) || null;
+  const rate = (id, m, k) => { const x = cell(id, m); return x && x[0] ? (100 * x[k]) / x[0] : null; };
   const avg = (a) => { const v = a.filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
-  const leaf = (c) => ["A", "Ba", "Bb"].includes(c.slice(1));
-  const totRef = (m) => GORDER.filter(leaf).reduce((s, c) => s + get(c, m, 1), 0);
-  const cmpl = cmp.length ? `${gLabel(cmp[0]).slice(0, 3)} to ${gLabel(cmp[cmp.length - 1]).slice(0, 3)} avg` : "prior months";
-  const fullMonths = months.filter((m) => m !== cur);
-  const rows = (ms) => ms.map((m) => ({ ym: m, label: gLabel(m) + (m === cur ? "*" : ""), partial: m === cur,
-    r1A: share("1A", m), r2A: share("2A", m), r1B: share("1B", m), r6A: share("6A", m), r1Ba: share("1Ba", m), r1Bb: share("1Bb", m),
-    c1: [1].reduce((s, c) => s + ["A", "Ba", "Bb"].reduce((t, r) => t + get(c + r, m, 1), 0), 0),
-    c2: ["A", "Ba", "Bb"].reduce((t, r) => t + get("2" + r, m, 1), 0), c34: [3, 4].reduce((s, c) => s + ["A", "Ba", "Bb"].reduce((t, r) => t + get(c + r, m, 1), 0), 0),
-    c56: [5, 6].reduce((s, c) => s + ["A", "Ba", "Bb"].reduce((t, r) => t + get(c + r, m, 1), 0), 0),
-    A: [1, 2, 3, 4, 5, 6].reduce((s, c) => s + get(c + "A", m, 1), 0), Ba: [1, 2, 3, 4, 5, 6].reduce((s, c) => s + get(c + "Ba", m, 1), 0), Bb: [1, 2, 3, 4, 5, 6].reduce((s, c) => s + get(c + "Bb", m, 1), 0),
-    base1A: get("1A", m, 0), base1Ba: get("1Ba", m, 0), base1Bb: get("1Bb", m, 0),
-    tNew: share("1A:new", m), tMid: share("1A:mid", m), tOld: share("1A:old", m), bNew: get("1A:new", m, 0), bMid: get("1A:mid", m, 0), bOld: get("1A:old", m, 0) }));
-  const series = rows(months.filter((m) => m !== cur));
-  const [pick, setPick] = useState("1A");
-  const [metric, setMetric] = useState("share");
-  const rateCard = (c, label) => { const curv = share(c, lf), b = avg(cmp.map((m) => share(c, m))); const d = curv != null && b != null ? +(curv - b).toFixed(1) : null;
-    return <Stat T={T} label={label} value={curv == null ? "n/a" : `${curv.toFixed(1)}%`} delta={d} deltaSuffix=" pts" sub={`${fmt(get(c, lf, 1))} of ${fmt(get(c, lf, 0))} in ${gName(lf)}; ${cmpl} ${b == null ? "n/a" : b.toFixed(1) + "%"}`} />; };
-  const n = G.fullDays;
-  const likeCards = [["1A:new", "Active never-referrers, first paid under 6 months ago"], ["1A:old", "Active never-referrers, first paid 12+ months ago"], ["1B", "Active repeat referrers"], ["2A", "New activations this month"]].map(([c, label]) => {
-    const now = shareN(c, cur), prevs = fullMonths.slice(-3).map((m) => shareN(c, m)), b = avg(prevs), refs = get(c, cur, 2);
-    const rel = now != null && b ? (now - b) / b : null;
-    const verdict = refs < 10 && (b == null || b * get(c, cur, 0) / 100 < 10) ? ["gray", "Too few referrers to tell"] : rel == null ? ["gray", "No comparison"] : rel > 0.15 ? ["live", "Ahead of the last three months"] : rel < -0.15 ? ["warn", "Behind the last three months"] : ["gray", "About level"];
-    return { c, label, now, b, refs, base: get(c, cur, 0), prevs, verdict };
-  });
-  const pickRows = rows(months).map((r) => ({ label: r.label, referrers: get(pick, r.ym, 1), rate: r.partial ? null : share(pick, r.ym), base: get(pick, r.ym, 0) }));
-  const gridRows = GORDER.map((c) => ({ code: c, parent: c.slice(1) === "B", vals: months.map((m) => metric === "base" ? get(c, m, 0) : metric === "ref" ? get(c, m, 1) : share(c, m)),
-    cmpTxt: (() => { if (!lf || !cmp.length) return ""; if (metric === "share") { const a = share(c, lf), b = avg(cmp.map((m) => share(c, m))); return a == null || b == null ? "" : `${a - b >= 0 ? "+" : ""}${(a - b).toFixed(1)} pts`; } const k = metric === "base" ? 0 : 1; const a = get(c, lf, k), b = avg(cmp.map((m) => get(c, m, k))); return b ? `${a - b >= 0 ? "+" : ""}${Math.round((100 * (a - b)) / b)}%` : ""; })(), small: get(c, lf, 0) < 100 }));
-  const oldPct = (m) => (get("1A", m, 0) ? (100 * get("1A:old", m, 0)) / get("1A", m, 0) : null);
-  const ev = EVENTS.map((e, i) => ({ ...e, n: i + 1, label: gLabel(e.ym) + (e.ym === cur ? "*" : "") })).filter((e) => months.includes(e.ym));
-  const markers = (key) => ev.map((e) => <ReferenceLine key={e.date + key} x={e.label} stroke={T.muted} strokeDasharray="3 3" label={{ value: String(e.n), position: "top", fontSize: 10, fill: T.muted }} />);
+  const pc = (x) => (x == null ? "n/a" : `${x.toFixed(2)}%`);
+  const mon = (ym) => gLabel(ym).slice(0, 3);
+  const span = (ms) => (ms.length ? `${mon(ms[0])} to ${mon(ms[ms.length - 1])}` : "");
+  const total = (m, k) => CM_TOP.reduce((s, id) => s + ((cell(id, m) || [0, 0, 0])[k] || 0), 0);
+
+  // Tiles: this month so far against the same point of the last three months.
+  const tileIds = ["1a", "1b", "1.1", "2", "3"];
+  const totNow = total(cur, 2), totPrev = avg(mcmp.map((m) => total(m, 2)));
+
+  // The table: one row per cohort, one column per month.
+  const views = [["mtd", "Share rate, same point"], ["full", "Share rate, full month"], ["ref", "Referrers"], ["base", "Cohort size"]];
+  const val = (id, m) => metric === "mtd" ? rate(id, m, 2) : metric === "full" ? rate(id, m, 1) : metric === "ref" ? (cell(id, m) || [])[1] ?? null : (cell(id, m) || [])[0] ?? null;
+  const show = (x) => (x == null ? "" : metric === "mtd" || metric === "full" ? x.toFixed(2) : fmt(x));
+  const vsCol = (id) => {
+    if (metric === "mtd") { const a = rate(id, cur, 2), b = avg(mcmp.map((m) => rate(id, m, 2))); return a == null || !b ? null : chg(a, b); }
+    if (metric === "full") { const a = rate(id, lf, 1), b = avg(cmp.map((m) => rate(id, m, 1))); return a == null || !b ? null : chg(a, b); }
+    const k = metric === "ref" ? 1 : 0, a = (cell(id, lf) || [])[k], b = avg(cmp.map((m) => (cell(id, m) || [])[k]));
+    return a == null || !b ? null : (100 * (a - b)) / b;
+  };
+  const vsHead = metric === "mtd" ? `${mon(cur)} vs ${span(mcmp)}` : `${mon(lf)} vs ${span(cmp)}`;
+  const heat = (id, x) => {
+    if (x == null || metric === "base") return undefined;
+    const row = months.map((m) => val(id, m)).filter((y) => y != null), hi = Math.max(...row), lo = Math.min(...row);
+    const t = hi > lo ? (x - lo) / (hi - lo) : 0;
+    return { background: `color-mix(in srgb, var(--accent) ${Math.round(6 + 34 * t)}%, transparent)` };
+  };
+
+  // Chart for one cohort.
+  const series = months.map((m) => ({ label: mon(m) + (m === cur ? "*" : ""), full: m === cur || rate(pick, m, 1) == null ? null : +rate(pick, m, 1).toFixed(2),
+    mtd: rate(pick, m, 2) == null ? null : +rate(pick, m, 2).toFixed(2), refs: (cell(pick, m) || [])[1] ?? null }));
+
   return (
     <>
       <div className="pagehead">
         <div>
-          <h2 style={{ fontSize: 18 }}>Who refers, month by month</h2>
-          <p className="sub">Columns 1 to 6: product stage. Rows A, Ba, Bb: referral history. Share rate = referrers / cohort size. {gName(lf)} vs {cmpl}. {gName(cur)}: {n} full day{n === 1 ? "" : "s"} in, marked *.</p>
+          <h2 style={{ fontSize: 18 }}>Who refers, cohort by cohort</h2>
+          <p className="sub">Share rate = referrers / cohort size. Same point = referrals up to {cutoff} of each month, so months compare like for like.</p>
         </div>
       </div>
 
       <section className="first">
+        <div className="sechead"><h2>{gName(cur)} so far</h2><span className="note">vs the same point of {span(mcmp)}</span></div>
         <div className="stats">
-          <Stat T={T} label={`Referrers in ${gName(lf)}`} value={fmt(totRef(lf))} hero delta={avg(cmp.map(totRef)) ? (100 * (totRef(lf) - avg(cmp.map(totRef)))) / avg(cmp.map(totRef)) : null} sub={`${cmpl} ${avg(cmp.map(totRef)) == null ? "n/a" : Math.round(avg(cmp.map(totRef))).toLocaleString("en-IN")}; ${fmt(totRef(cur))} so far in ${gName(cur)}`} />
-          {rateCard("1A", "Share rate, active never referred (1A)")}
-          {rateCard("2A", "Share rate, new activations (2A)")}
-          {rateCard("1B", "Share rate, active repeat referrers (1B)")}
+          {tileIds.map((id, i) => {
+            const now = rate(id, cur, 2), b = avg(mcmp.map((m) => rate(id, m, 2))), x = cell(id, cur) || [0, 0, 0];
+            return <Stat key={id} T={T} hero={i === 0} label={`${id} ${CM_NAME[id]}`} value={pc(now)} delta={now == null || !b ? undefined : chg(now, b)} sub={`${fmt(x[2])} of ${fmt(x[0])}. Usual ${pc(b)}`} />;
+          })}
+          <Stat T={T} label="All referrers" value={fmt(totNow)} delta={totPrev ? (100 * (totNow - totPrev)) / totPrev : undefined} sub={`usual ${totPrev == null ? "n/a" : Math.round(totPrev)}`} />
         </div>
       </section>
 
       <section>
-        <div className="sechead"><h2>{gName(cur)} so far, like for like</h2><span className="note">First {n} day{n === 1 ? "" : "s"} vs the same days of the last 3 months.</span></div>
-        <div className="live">
-          {likeCards.map((k) => (
-            <div className="livecard" key={k.c} style={{ cursor: "default" }}>
-              <div><b>{k.label}</b><span>{k.now == null ? "n/a" : `${k.now.toFixed(2)}%`} now ({fmt(k.refs)} of {fmt(k.base)}) against {k.b == null ? "n/a" : `${k.b.toFixed(2)}%`} over the same days of {fullMonths.slice(-3).map(gLabel).join(", ")} ({k.prevs.map((p) => (p == null ? "n/a" : p.toFixed(2) + "%")).join(", ")}).</span></div>
-              <span className={`pill ${k.verdict[0]}`}>{k.verdict[1]}</span>
-            </div>
-          ))}
+        <div className="sechead"><h2>Month by month</h2>
+          <div className="seg" role="group" aria-label="Show">{views.map(([k, l]) => <button key={k} className={metric === k ? "on" : ""} aria-pressed={metric === k} onClick={() => setMetric(k)}>{l}</button>)}</div>
         </div>
-        <p className="note" style={{ marginTop: 8 }}>Ahead/behind = more than 15%. Under 10 referrers: too thin. Cohorts 2 and 6 fill through the month.</p>
+        <div className="tablewrap"><table className="projtable cohorttable" style={{ minWidth: 980 }}>
+          <thead><tr><th>Cohort</th>{months.map((m) => <th key={m} className="num">{mon(m)}{m === cur ? "*" : ""}</th>)}<th className="num">{vsHead}</th></tr></thead>
+          <tbody>
+            {CM_ROWS.map(([id, sub]) => (
+              <tr key={id} className={sub ? "" : "hl"} onClick={() => setPick(id)} style={{ cursor: "pointer" }}>
+                <td className={sub ? "indent" : ""} style={{ whiteSpace: "nowrap" }}><b style={{ fontWeight: sub ? 400 : 600 }}>{id}</b> {CM_NAME[id]}</td>
+                {months.map((m) => { const x = val(id, m); return <td key={m} className="num" style={heat(id, x)}>{show(x)}</td>; })}
+                <td className="num"><Delta v={vsCol(id)} /></td>
+              </tr>
+            ))}
+            {(metric === "ref" || metric === "base") && <tr className="hl"><td><b>All</b></td>{months.map((m) => <td key={m} className="num"><b>{fmt(total(m, metric === "ref" ? 1 : 0))}</b></td>)}<td /></tr>}
+          </tbody>
+        </table></div>
+        <p className="note" style={{ marginTop: 8 }}>* {gName(cur)} so far. Last column: change against the average. 1a and 1b split 1; so do 1.1 to 1.3. Click a row to chart it.</p>
       </section>
 
       <section>
-        <div className="sechead"><h2>Share rate by cohort</h2><span className="note">Repeat referrers and new activations refer at 2 to 3x the never-referred base.</span></div>
-        <div className="chart" style={{ height: 280 }}>
+        <div className="sechead"><h2>{pick} {CM_NAME[pick]}</h2><span className="note">Bars: referrers. Lines: share rate. * so far.</span></div>
+        <div className="chart" style={{ height: 260 }}>
           <ResponsiveContainer>
-            <LineChart data={series} margin={{ top: 16, right: 16, left: -14, bottom: 0 }}>
+            <ComposedChart data={series} margin={{ top: 14, right: 8, left: -14, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={T.grid} />
-              <XAxis dataKey="label" {...axis(T)} interval={1} />
-              <YAxis {...axis(T)} tickFormatter={(v) => `${v}%`} />
-              <Tooltip content={<Tip fmtv={(v) => (v == null ? "n/a" : `${v}%`)} />} cursor={{ stroke: T.axis }} />
-              <Legend iconType="plainline" iconSize={14} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-              {markers("s")}
-              <Line isAnimationActive={false} dataKey="r1A" name="1A Active, never referred" stroke={T.s1} strokeWidth={2.2} dot={{ r: 3, fill: T.s1, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-              <Line isAnimationActive={false} dataKey="r2A" name="2A New activations" stroke={T.s4} strokeWidth={2.2} dot={{ r: 3, fill: T.s4, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-              <Line isAnimationActive={false} dataKey="r1B" name="1B Active, repeat referrers" stroke={T.ink} strokeWidth={2.2} dot={{ r: 3, fill: T.ink, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-              <Line isAnimationActive={false} dataKey="r6A" name="6A Not activated, new onboarder" stroke={T.muted} strokeWidth={1.8} dot={{ r: 2.5, fill: T.muted, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      </section>
-
-      <section>
-        <div className="grid2">
-          <div>
-            <div className="sechead"><h2>Where referrers come from</h2><span className="note">Monthly referrers by product stage.</span></div>
-            <div className="chart" style={{ height: 230 }}>
-              <ResponsiveContainer>
-                <BarChart data={series} margin={{ top: 10, right: 8, left: -18, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke={T.grid} />
-                  <XAxis dataKey="label" {...axis(T)} interval={2} />
-                  <YAxis {...axis(T)} />
-                  <Tooltip content={<Tip />} cursor={{ fill: T.wash }} />
-                  <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-                  <Bar isAnimationActive={false} dataKey="c1" name="Active (1)" stackId="a" fill={T.s1} maxBarSize={22} />
-                  <Bar isAnimationActive={false} dataKey="c2" name="New activations (2)" stackId="a" fill={T.s4} maxBarSize={22} />
-                  <Bar isAnimationActive={false} dataKey="c34" name="Dormant + churned (3, 4)" stackId="a" fill={T.s2} maxBarSize={22} />
-                  <Bar isAnimationActive={false} dataKey="c56" name="Not activated (5, 6)" stackId="a" fill={T.dim} maxBarSize={22} radius={[3, 3, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-          <div>
-            <div className="sechead"><h2>First-time against repeat</h2><span className="note">A: never referred before. Ba: achievers. Bb: intent only.</span></div>
-            <div className="chart" style={{ height: 230 }}>
-              <ResponsiveContainer>
-                <BarChart data={series} margin={{ top: 10, right: 8, left: -18, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke={T.grid} />
-                  <XAxis dataKey="label" {...axis(T)} interval={2} />
-                  <YAxis {...axis(T)} />
-                  <Tooltip content={<Tip />} cursor={{ fill: T.wash }} />
-                  <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-                  <Bar isAnimationActive={false} dataKey="A" name="First-time (A)" stackId="a" fill={T.s1} maxBarSize={22} />
-                  <Bar isAnimationActive={false} dataKey="Ba" name="Repeat, achievers (Ba)" stackId="a" fill={T.s4} maxBarSize={22} />
-                  <Bar isAnimationActive={false} dataKey="Bb" name="Repeat, intent only (Bb)" stackId="a" fill={T.dim} maxBarSize={22} radius={[3, 3, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="grid2">
-          <div>
-            <div className="sechead"><h2>The never-referred pool</h2><span className="note">Active customers who have never referred (1A): size and share rate.</span></div>
-            <div className="chart" style={{ height: 230 }}>
-              <ResponsiveContainer>
-                <ComposedChart data={series} margin={{ top: 10, right: 0, left: -10, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke={T.grid} />
-                  <XAxis dataKey="label" {...axis(T)} interval={2} />
-                  <YAxis yAxisId="l" {...axis(T)} tickFormatter={fmtc} />
-                  <YAxis yAxisId="r" orientation="right" {...axis(T)} tickFormatter={(v) => `${v}%`} />
-                  <Tooltip content={<Tip fmtv={(v, k) => (k === "r1A" ? `${v}%` : fmt(v))} />} cursor={{ fill: T.wash }} />
-                  <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-                  <Bar yAxisId="l" isAnimationActive={false} dataKey="base1A" name="1A size" fill={T.wash} stroke={T.s1} maxBarSize={22} radius={[3, 3, 0, 0]} />
-                  <Line yAxisId="r" isAnimationActive={false} dataKey="r1A" name="Share rate" stroke={T.s1} strokeWidth={2.2} dot={{ r: 3, fill: T.s1, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-          <div>
-            <div className="sechead"><h2>The repeat referrer pool</h2><span className="note">Active customers with past referral activity (1B): achievers (Ba) and intent only (Bb).</span></div>
-            <div className="chart" style={{ height: 230 }}>
-              <ResponsiveContainer>
-                <ComposedChart data={series} margin={{ top: 10, right: 0, left: -10, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke={T.grid} />
-                  <XAxis dataKey="label" {...axis(T)} interval={2} />
-                  <YAxis yAxisId="l" {...axis(T)} tickFormatter={fmtc} />
-                  <YAxis yAxisId="r" orientation="right" {...axis(T)} tickFormatter={(v) => `${v}%`} />
-                  <Tooltip content={<Tip fmtv={(v, k) => (k.startsWith("r") ? `${v}%` : fmt(v))} />} cursor={{ fill: T.wash }} />
-                  <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-                  <Bar yAxisId="l" isAnimationActive={false} dataKey="base1Ba" name="Achievers (1Ba) size" stackId="b" fill={T.s4} opacity={0.35} maxBarSize={22} />
-                  <Bar yAxisId="l" isAnimationActive={false} dataKey="base1Bb" name="Intent only (1Bb) size" stackId="b" fill={T.dim} maxBarSize={22} radius={[3, 3, 0, 0]} />
-                  <Line yAxisId="r" isAnimationActive={false} dataKey="r1Ba" name="1Ba share rate" stroke={T.s4} strokeWidth={2.2} dot={{ r: 3, fill: T.s4, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-                  <Line yAxisId="r" isAnimationActive={false} dataKey="r1Bb" name="1Bb share rate" stroke={T.muted} strokeWidth={2.2} dot={{ r: 3, fill: T.muted, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="sechead"><h2>Never-referrers by tenure</h2><span className="note">By months since first payment. Newer customers refer about 2x more.</span></div>
-        <div className="stats">
-          {[["1A:new", "Share rate, activated under 6 months ago"], ["1A:mid", "Share rate, 6 to 12 months"], ["1A:old", "Share rate, 12+ months"]].map(([c, l]) => <span key={c}>{rateCard(c, l)}</span>)}
-          <Stat T={T} label="Share of 1A that is 12+ months old" value={oldPct(lf) == null ? "n/a" : `${oldPct(lf).toFixed(1)}%`} delta={oldPct(lf) != null && avg(cmp.map(oldPct)) != null ? oldPct(lf) - avg(cmp.map(oldPct)) : null} deltaSuffix=" pts" deltaGood={false} sub={`${cmpl} ${avg(cmp.map(oldPct)) == null ? "n/a" : avg(cmp.map(oldPct)).toFixed(1) + "%"}; ${months[0] ? oldPct(months[0]).toFixed(1) + "% in " + gLabel(months[0]) : ""}`} />
-        </div>
-        <div className="grid2" style={{ marginTop: 18 }}>
-          <div>
-            <h3>Share rate by tenure</h3>
-            <div className="chart" style={{ height: 220 }}>
-              <ResponsiveContainer>
-                <LineChart data={series} margin={{ top: 10, right: 8, left: -14, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke={T.grid} />
-                  <XAxis dataKey="label" {...axis(T)} interval={2} />
-                  <YAxis {...axis(T)} tickFormatter={(v) => `${v}%`} />
-                  <Tooltip content={<Tip fmtv={(v) => (v == null ? "n/a" : `${v}%`)} />} cursor={{ stroke: T.axis }} />
-                  <Legend iconType="plainline" iconSize={14} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-                  <Line isAnimationActive={false} dataKey="tNew" name="Under 6 months" stroke={T.s1} strokeWidth={2.2} dot={{ r: 2.5, fill: T.s1, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-                  <Line isAnimationActive={false} dataKey="tMid" name="6 to 12 months" stroke={T.s4} strokeWidth={2.2} dot={{ r: 2.5, fill: T.s4, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-                  <Line isAnimationActive={false} dataKey="tOld" name="12+ months" stroke={T.s2} strokeWidth={2.2} dot={{ r: 2.5, fill: T.s2, stroke: T.surface, strokeWidth: 2 }} connectNulls />
-                  <Line isAnimationActive={false} dataKey="r1A" name="1A overall" stroke={T.ink} strokeWidth={1.4} strokeDasharray="5 4" dot={false} connectNulls />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-          <div>
-            <h3>The pool is getting older</h3>
-            <div className="chart" style={{ height: 220 }}>
-              <ResponsiveContainer>
-                <BarChart data={series} margin={{ top: 10, right: 8, left: -14, bottom: 0 }}>
-                  <CartesianGrid vertical={false} stroke={T.grid} />
-                  <XAxis dataKey="label" {...axis(T)} interval={2} />
-                  <YAxis {...axis(T)} tickFormatter={fmtc} />
-                  <Tooltip content={<Tip />} cursor={{ fill: T.wash }} />
-                  <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-                  <Bar isAnimationActive={false} dataKey="bNew" name="Under 6 months" stackId="t" fill={T.s1} maxBarSize={22} />
-                  <Bar isAnimationActive={false} dataKey="bMid" name="6 to 12 months" stackId="t" fill={T.s4} maxBarSize={22} />
-                  <Bar isAnimationActive={false} dataKey="bOld" name="12+ months" stackId="t" fill={T.s2} maxBarSize={22} radius={[3, 3, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="sechead"><h2>Any cohort, month on month</h2><span className="note">Bars are referrers, the line is share rate.</span></div>
-        <div style={{ marginBottom: 8 }}>
-          <label className="note">Cohort <select value={pick} onChange={(e) => setPick(e.target.value)} style={{ font: "inherit", fontSize: 13, padding: "4px 8px", borderRadius: 8, border: "1px solid var(--border)", background: "var(--surface)", color: "var(--ink)" }}>
-            {GORDER.map((c) => <option key={c} value={c}>{c}  {GCOLS[c[0]]}, {GROWS[c.slice(1)].toLowerCase()}</option>)}
-          </select></label>
-        </div>
-        <div className="chart" style={{ height: 240 }}>
-          <ResponsiveContainer>
-            <ComposedChart data={pickRows} margin={{ top: 10, right: 0, left: -10, bottom: 0 }}>
-              <CartesianGrid vertical={false} stroke={T.grid} />
-              <XAxis dataKey="label" {...axis(T)} interval={1} />
-              <YAxis yAxisId="l" {...axis(T)} allowDecimals={false} />
-              <YAxis yAxisId="r" orientation="right" {...axis(T)} tickFormatter={(v) => `${v}%`} />
-              <Tooltip content={<Tip fmtv={(v, k) => (k === "rate" ? (v == null ? "n/a" : `${v}%`) : fmt(v))} />} cursor={{ fill: T.wash }} />
+              <XAxis dataKey="label" {...axis(T)} />
+              <YAxis yAxisId="r" {...axis(T)} tickFormatter={(v) => `${v}%`} />
+              <YAxis yAxisId="n" orientation="right" {...axis(T)} />
+              <Tooltip content={<Tip fmtv={(v, k) => (v == null ? "n/a" : k === "refs" ? fmt(v) : `${v}%`)} />} cursor={{ fill: T.grid }} />
               <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-              <Bar yAxisId="l" isAnimationActive={false} dataKey="referrers" name="Referrers" fill={T.wash} stroke={T.s1} maxBarSize={22} radius={[3, 3, 0, 0]} />
-              <Line yAxisId="r" isAnimationActive={false} dataKey="rate" name="Share rate" stroke={T.s1} strokeWidth={2.2} dot={{ r: 3, fill: T.s1, stroke: T.surface, strokeWidth: 2 }} connectNulls />
+              <Bar yAxisId="n" dataKey="refs" name="Referrers, full month" fill={T.s2} fillOpacity={0.22} isAnimationActive={false} />
+              <Line yAxisId="r" dataKey="full" name="Share rate, full month" stroke={T.s1} strokeWidth={2} dot={false} isAnimationActive={false} />
+              <Line yAxisId="r" dataKey="mtd" name="Share rate, same point" stroke={T.s3} strokeWidth={2} strokeDasharray="4 3" dot={false} isAnimationActive={false} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-        <p className="note">{get(pick, lf, 0) ? `${gName(lf)}: ${fmt(get(pick, lf, 1))} referrers from ${fmt(get(pick, lf, 0))} users, share rate ${share(pick, lf) == null ? "n/a" : share(pick, lf).toFixed(2) + "%"}. ${cmpl}: ${avg(cmp.map((m) => get(pick, m, 1))) == null ? "n/a" : avg(cmp.map((m) => get(pick, m, 1))).toFixed(1)} referrers from ${avg(cmp.map((m) => get(pick, m, 0))) == null ? "n/a" : Math.round(avg(cmp.map((m) => get(pick, m, 0)))).toLocaleString("en-IN")} users, share rate ${avg(cmp.map((m) => share(pick, m))) == null ? "n/a" : avg(cmp.map((m) => share(pick, m))).toFixed(2) + "%"}.${get(pick, lf, 0) < 100 ? " Small cohort, read the share rate with care." : ""}` : `No users in this cohort in ${gName(lf)}.`}</p>
-      </section>
-
-      <section>
-        <div className="sechead"><h2>Full cohort grid</h2><span className="note">B = Ba + Bb. Shaded: share rate 4%+. Last column: {gName(lf)} vs {cmpl}; grey under 100 users.</span></div>
-        <div className="tabs" role="tablist" style={{ marginTop: 4 }}>
-          {[["share", "Share rate %"], ["ref", "Referrers"], ["base", "Cohort size"]].map(([k, l]) => <button key={k} role="tab" aria-selected={metric === k} className={metric === k ? "on" : ""} onClick={() => setMetric(k)}>{l}</button>)}
-        </div>
-        <div className="tablewrap"><table className="sortable projtable" style={{ minWidth: 60 * months.length + 320 }}>
-          <thead><tr><th>Cohort</th><th>Who</th>{months.map((m) => <th key={m} className="num">{gLabel(m)}{m === cur ? "*" : ""}</th>)}<th className="num">vs {cmpl}</th></tr></thead>
-          <tbody>
-            {gridRows.map((r) => <tr key={r.code} className={r.parent ? "hl" : ""}><td><b>{r.code}</b></td><td style={{ whiteSpace: "normal", color: "var(--muted)", minWidth: 200 }}>{GCOLS[r.code[0]]}, {GROWS[r.code.slice(1)].toLowerCase()}</td>
-              {r.vals.map((v, i) => <td key={months[i]} className="num" style={metric === "share" && v != null && v >= 4 ? { background: "var(--accent-soft)" } : undefined}>{v == null ? "n/a" : metric === "share" ? v.toFixed(2) : fmt(v)}</td>)}
-              <td className="num" style={{ color: r.small ? "var(--muted)" : undefined }}>{r.cmpTxt}</td></tr>)}
-          </tbody>
-        </table></div>
         <Notes items={N.cohortGrid} title="Reading the cohorts" />
       </section>
 
       <section>
-        <div className="sechead"><h2>Definitions</h2><span className="note">IST. Activation = first settlement. Referral activity = signup complete, onboarding complete or achieved.</span></div>
-        <div className="grid2">
-          <div className="defs">
-            {[["1. Active", "Activated before month start, at least one transaction in this month or last month."], ["2. New activations", "First successful settlement falls in this month."], ["3. Dormant", "Activated before month start, no transaction in this month or last, at least one two or three months ago."], ["4. Churned", "Activated before month start, no transaction in the last four months including this one."], ["5. Not activated, old onboarder", "No successful settlement yet, onboarded before last month."], ["6. Not activated, new onboarder", "No successful settlement yet, onboarded this month or last."]].map(([k, v]) => <div key={k}><b>{k}</b><span>{v}</span></div>)}
-          </div>
-          <div className="defs">
-            {[["A. Never referred", "No referral signups before month start. A first referral this month counts as a conversion here."], ["B. Repeat referrers", "Any referral activity before month start. Equals Ba plus Bb."], ["Ba. Referral achievers", "At least one referral reached achieved before month start."], ["Bb. Referral intent", "Referral signups or onboardings before month start, but no achieved referral yet."], ["Referrer", "An exporter with at least one referral dated in the month."], ["Exclusions", "Internal ids, the affiliate referrer and flagged bulk referrers are excluded as referrers. Payees are not excluded."]].map(([k, v]) => <div key={k}><b>{k}</b><span>{v}</span></div>)}
-          </div>
-        </div>
+        <div className="sechead"><h2>Definitions</h2><span className="note">IST. Internal ids and the affiliate referrer excluded.</span></div>
+        <ul className="bul small">
+          <li><b>1</b>: first payment before the month. <b>1a</b> never referred before, <b>1b</b> referred before.</li>
+          <li><b>1.1</b> paid this month, <b>1.2</b> paid in the 3 months before but not this one, <b>1.3</b> no payment for 3+ months.</li>
+          <li><b>2</b>: first payment this month. <b>3</b>: not paid, onboarded this month or last. <b>4</b>: not paid, onboarded earlier.</li>
+          <li>Referrer: a referral (signup, onboarding or achieved) dated in the month.</li>
+        </ul>
       </section>
     </>
   );
