@@ -1,7 +1,7 @@
 {
  "SNAPSHOT": {
-  "asOf": "2 Dec 2026, 20:00 IST",
-  "asOfIso": "2026-12-02T20:00+05:30",
+  "asOf": "2 Dec 2026, 20:10 IST",
+  "asOfIso": "2026-12-02T20:10+05:30",
   "campaignStart": "2026-11-23",
   "campaignEnd": "2026-12-31",
   "campaignDay": 10,
@@ -243,100 +243,100 @@
    "id": "1",
    "label": "Activated before month start",
    "indent": 0,
-   "base": 23677,
-   "refNow": 25,
-   "rateNow": 0.11,
-   "refPrev": 12,
-   "ratePrev": 0.05,
-   "delta": 120.0
+   "base": 0,
+   "refNow": 0,
+   "rateNow": 0,
+   "refPrev": 0,
+   "ratePrev": 0,
+   "delta": null
   },
   {
    "id": "1a",
    "label": "never referred before",
    "indent": 1,
-   "base": 18827,
-   "refNow": 10,
-   "rateNow": 0.05,
-   "refPrev": 7,
-   "ratePrev": 0.04,
-   "delta": 25.0
+   "base": 0,
+   "refNow": 0,
+   "rateNow": 0,
+   "refPrev": 0,
+   "ratePrev": 0,
+   "delta": null
   },
   {
    "id": "1b",
    "label": "referred in the past",
    "indent": 1,
-   "base": 4850,
-   "refNow": 15,
-   "rateNow": 0.31,
-   "refPrev": 5,
-   "ratePrev": 0.11,
-   "delta": 181.8
+   "base": 0,
+   "refNow": 0,
+   "rateNow": 0,
+   "refPrev": 0,
+   "ratePrev": 0,
+   "delta": null
   },
   {
    "id": "1.1",
    "label": "transacted this month",
    "indent": 1,
-   "base": 1340,
-   "refNow": 1,
-   "rateNow": 0.07,
+   "base": 0,
+   "refNow": 0,
+   "rateNow": 0,
    "refPrev": 0,
-   "ratePrev": 0.0,
+   "ratePrev": 0,
    "delta": null
   },
   {
    "id": "1.2",
    "label": "recently dormant (txn in prev 3 mo)",
    "indent": 1,
-   "base": 13575,
-   "refNow": 19,
-   "rateNow": 0.14,
-   "refPrev": 10,
-   "ratePrev": 0.07,
-   "delta": 100.0
+   "base": 0,
+   "refNow": 0,
+   "rateNow": 0,
+   "refPrev": 0,
+   "ratePrev": 0,
+   "delta": null
   },
   {
    "id": "1.3",
    "label": "dormant (no txn 3+ mo)",
    "indent": 1,
-   "base": 8762,
-   "refNow": 5,
-   "rateNow": 0.06,
-   "refPrev": 2,
-   "ratePrev": 0.02,
-   "delta": 200.0
+   "base": 0,
+   "refNow": 0,
+   "rateNow": 0,
+   "refPrev": 0,
+   "ratePrev": 0,
+   "delta": null
   },
   {
    "id": "2",
    "label": "New activations this month (M0)",
    "indent": 0,
-   "base": 148,
+   "base": 0,
    "refNow": 0,
-   "rateNow": 0.0,
+   "rateNow": 0,
    "refPrev": 0,
-   "ratePrev": 0.0,
+   "ratePrev": 0,
    "delta": null
   },
   {
    "id": "3",
    "label": "Not activated, onboarded this month",
    "indent": 0,
-   "base": 126,
+   "base": 0,
    "refNow": 0,
-   "rateNow": 0.0,
+   "rateNow": 0,
    "refPrev": 0,
-   "ratePrev": 0.0,
+   "ratePrev": 0,
    "delta": null
   },
   {
    "id": "4",
    "label": "Not activated, old onboarder",
    "indent": 0,
-   "base": 38727,
-   "refNow": 2,
-   "rateNow": 0.01,
-   "refPrev": 2,
-   "ratePrev": 0.01,
-   "delta": 0.0
+   "base": 0,
+   "refNow": 0,
+   "rateNow": 0,
+   "refPrev": 0,
+   "ratePrev": 0,
+   "delta": null
   }
  ],
  "COHORT_LABELS": {
@@ -2726,9 +2726,9 @@
    "refOnboardings": 43,
    "refActivations": 34,
    "allOnboardings": 230,
-   "transactors": 3074,
+   "transactors": 3083,
    "sharers": 6,
-   "shareRate": 0.2,
+   "shareRate": 0.19,
    "refShare": 18.7,
    "partial": true
   }
@@ -3383,7 +3383,7 @@
     "signups": 35,
     "onboarded": 23,
     "achieved": 0,
-    "transactors": 2806,
+    "transactors": 2808,
     "shareRate": 1.14
    }
   ],
@@ -11749,16 +11749,7 @@
    "2026-10-29": 1325,
    "2026-10-30": 1480,
    "2026-10-31": 1018,
-   "2026-11-19": 2469,
-   "2026-11-20": 2608,
-   "2026-11-21": 1630,
-   "2026-11-22": 1131,
-   "2026-11-23": 2597,
-   "2026-11-24": 2594,
-   "2026-11-25": 2834,
-   "2026-11-26": 2513,
-   "2026-11-27": 2584,
-   "2026-12-02": 3523,
+   "2026-12-02": 3542,
    "2026-11-28": 1747,
    "2026-11-29": 1359,
    "2026-11-30": 3625,
@@ -11772,6 +11763,15 @@
    "2026-11-07": 1924,
    "2026-11-08": 1220,
    "2026-11-09": 2320,
+   "2026-11-19": 2469,
+   "2026-11-20": 2608,
+   "2026-11-21": 1630,
+   "2026-11-22": 1131,
+   "2026-11-23": 2597,
+   "2026-11-24": 2594,
+   "2026-11-25": 2834,
+   "2026-11-26": 2513,
+   "2026-11-27": 2584,
    "2026-11-10": 2621,
    "2026-11-11": 2782,
    "2026-11-12": 2817,
@@ -35088,10 +35088,10 @@
     "landed": 273
    },
    "2026-12-02": {
-    "home": 2296,
+    "home": 2310,
     "refPage": 254,
-    "copy": 47,
-    "landed": 140
+    "copy": 48,
+    "landed": 142
    }
   },
   "stale": false,
@@ -35293,7 +35293,7 @@
     "2026-06": [
      17307,
      358,
-     29
+     30
     ],
     "2026-07": [
      18724,
@@ -35308,7 +35308,7 @@
     "2026-09": [
      21705,
      415,
-     25
+     26
     ],
     "2026-10": [
      23340,
@@ -35417,7 +35417,7 @@
     "2026-06": [
      3302,
      144,
-     10
+     11
     ],
     "2026-07": [
      3615,
@@ -35432,7 +35432,7 @@
     "2026-09": [
      4196,
      200,
-     15
+     16
     ],
     "2026-10": [
      4525,
@@ -35494,7 +35494,7 @@
     "2026-09": [
      10129,
      306,
-     18
+     19
     ],
     "2026-10": [
      10650,
@@ -35541,7 +35541,7 @@
     "2026-06": [
      3653,
      62,
-     2
+     3
     ],
     "2026-07": [
      3705,

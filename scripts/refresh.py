@@ -397,7 +397,7 @@ def build_month(rows, cfg, today):
 
 
 COHORT_IDS = ["1", "1a", "1b", "1.1", "1.2", "1.3", "2", "3", "4"]
-COHORT_LABELS = {"1": "Activated before month start", "1a": "never referred before", "1b": "referred in the past", "1.1": "paid this month",
+CM_LABELS = {"1": "Activated before month start", "1a": "never referred before", "1b": "referred in the past", "1.1": "paid this month",
                  "1.2": "recently dormant (paid in prev 3 months)", "1.3": "dormant (no payment 3+ months)", "2": "New activations this month",
                  "3": "Not activated, recent onboarder", "4": "Not activated, old onboarder"}
 
@@ -412,7 +412,7 @@ def build_cohorts_m(rows, now):
     cur = now.strftime("%Y-%m")
     full = [m for m in months if m != cur]
     return {"months": months, "current": cur, "latestFull": full[-1] if full else None, "compare": full[-4:-1], "mtdCompare": full[-3:],
-            "cutoff": f"day {now.day}, {now:%H:%M}", "labels": COHORT_LABELS, "cells": cells}
+            "cutoff": f"day {now.day}, {now:%H:%M}", "labels": CM_LABELS, "cells": cells}
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -593,7 +593,7 @@ def cohort_summary(g):
         f, n = rate(c.get(lf), 1), rate(c.get(cur), 2)
         pf = avg([x for x in (rate(c.get(m), 1) for m in cmp_) if x is not None])
         pn = avg([x for x in (rate(c.get(m), 2) for m in g["mtdCompare"]) if x is not None])
-        out["cohorts"][cid] = {"label": COHORT_LABELS[cid], "base": (c.get(cur) or [0])[0],
+        out["cohorts"][cid] = {"label": CM_LABELS[cid], "base": (c.get(cur) or [0])[0],
                                "fullMonth": {"shareRate": f, "prior3Avg": pf, "deltaPts": round(f - pf, 2) if f is not None and pf is not None else None,
                                              "referrers": (c.get(lf) or [0, 0])[1]},
                                "monthToDate": {"shareRate": n, "prior3SamePointAvg": pn, "deltaPts": round(n - pn, 2) if n is not None and pn is not None else None,
