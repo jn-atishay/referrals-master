@@ -1,7 +1,7 @@
 {
  "SNAPSHOT": {
-  "asOf": "2 Dec 2026, 15:34 IST",
-  "asOfIso": "2026-12-02T15:34+05:30",
+  "asOf": "2 Dec 2026, 17:16 IST",
+  "asOfIso": "2026-12-02T17:16+05:30",
   "campaignStart": "2026-11-23",
   "campaignEnd": "2026-12-31",
   "campaignDay": 10,
@@ -13,7 +13,7 @@
  },
  "PACE": {
   "ym": "2026-12",
-  "target": null,
+  "target": 700,
   "stretchPlus": null,
   "months": [
    {
@@ -36,7 +36,7 @@
    21
   ],
   "sepToDate": 21,
-  "todaySoFar": 9,
+  "todaySoFar": 18,
   "monthName": "December",
   "monthShort": "Dec",
   "daysInMonth": 31
@@ -134,6 +134,15 @@
  },
  "CLAIMS": [
   {
+   "reward": "Mokobara 3-piece luggage set",
+   "threshold": 1,
+   "status": "Claimed",
+   "count": 1,
+   "first": "2 Dec",
+   "last": "2 Dec",
+   "avgAchieved": 2.0
+  },
+  {
    "reward": "Mokobara bag",
    "threshold": 1,
    "status": "Claimed",
@@ -224,9 +233,9 @@
   {
    "week": "30 Nov",
    "period": "campaign",
-   "signups": 69,
-   "referrers": 65,
-   "perRef": 1.06
+   "signups": 74,
+   "referrers": 69,
+   "perRef": 1.07
   }
  ],
  "COHORTS": [
@@ -267,7 +276,7 @@
    "id": "1.1",
    "label": "transacted this month",
    "indent": 1,
-   "base": 1335,
+   "base": 1340,
    "refNow": 1,
    "rateNow": 0.07,
    "refPrev": 0,
@@ -278,7 +287,7 @@
    "id": "1.2",
    "label": "recently dormant (txn in prev 3 mo)",
    "indent": 1,
-   "base": 13580,
+   "base": 13575,
    "refNow": 19,
    "rateNow": 0.14,
    "refPrev": 10,
@@ -300,7 +309,7 @@
    "id": "2",
    "label": "New activations this month (M0)",
    "indent": 0,
-   "base": 104,
+   "base": 144,
    "refNow": 0,
    "rateNow": 0.0,
    "refPrev": 0,
@@ -311,7 +320,7 @@
    "id": "3",
    "label": "Not activated, onboarded this month",
    "indent": 0,
-   "base": 129,
+   "base": 126,
    "refNow": 0,
    "rateNow": 0.0,
    "refPrev": 0,
@@ -322,7 +331,7 @@
    "id": "4",
    "label": "Not activated, old onboarder",
    "indent": 0,
-   "base": 38777,
+   "base": 38740,
    "refNow": 2,
    "rateNow": 0.01,
    "refPrev": 2,
@@ -341,16 +350,16 @@
    "ob1d": 55.6,
    "ob7d": 65.1,
    "obSoFar": 66.7,
-   "actOfOb": 8.3,
-   "medianDays": 5.2
+   "actOfOb": 10.7,
+   "medianDays": 5.6
   },
   {
    "week": "30 Nov",
-   "signups": 69,
-   "ob1d": 52.2,
-   "ob7d": 53.6,
-   "obSoFar": 53.6,
-   "actOfOb": 2.7,
+   "signups": 74,
+   "ob1d": 56.8,
+   "ob7d": 59.5,
+   "obSoFar": 59.5,
+   "actOfOb": 2.3,
    "medianDays": 0.7
   }
  ],
@@ -489,11 +498,35 @@
  ],
  "REFERRERS_RAW": [
   [
+   282462,
+   "Praful Digambar Dusane",
+   "SP",
+   "2026-11-02",
+   "2026-11-13",
+   2,
+   2,
+   1,
+   "",
+   "RN"
+  ],
+  [
    76464,
    "Bijoy M. B",
    "SP",
    "2025-03-31",
    "2025-06-03",
+   1,
+   1,
+   1,
+   "Mokobara 3-piece luggage set",
+   "R1"
+  ],
+  [
+   83243,
+   "Shrey Sharma",
+   "SP",
+   "2025-04-27",
+   "2025-05-08",
    1,
    1,
    1,
@@ -681,18 +714,6 @@
    "R1"
   ],
   [
-   282462,
-   "Praful Digambar Dusane",
-   "SP",
-   "2026-11-02",
-   "2026-11-13",
-   2,
-   2,
-   0,
-   "",
-   "RN"
-  ],
-  [
    283734,
    "Rajini N",
    "C",
@@ -715,6 +736,18 @@
    0,
    "",
    "RN"
+  ],
+  [
+   5561,
+   "Rajeev Ranjan Sharma",
+   "F",
+   "2024-03-16",
+   null,
+   9,
+   1,
+   0,
+   "",
+   "R3"
   ],
   [
    283704,
@@ -909,18 +942,6 @@
    "R1"
   ],
   [
-   83243,
-   "Shrey Sharma",
-   "SP",
-   "2025-04-27",
-   "2025-05-08",
-   1,
-   1,
-   0,
-   "",
-   "R1"
-  ],
-  [
    88944,
    "Narender Hardeeyal Singh",
    "C",
@@ -1051,6 +1072,18 @@
    0,
    "",
    "FT"
+  ],
+  [
+   170265,
+   "Sidharth Giri",
+   "F",
+   "2026-02-11",
+   "2026-03-04",
+   1,
+   1,
+   0,
+   "",
+   "R3"
   ],
   [
    173767,
@@ -1365,6 +1398,18 @@
    "RN"
   ],
   [
+   235069,
+   "Sanyam Churiwala",
+   "SP",
+   "2026-07-29",
+   "2026-07-31",
+   1,
+   1,
+   0,
+   "",
+   "FT"
+  ],
+  [
    238138,
    "Anas Khan",
    "SP",
@@ -1542,6 +1587,18 @@
    1,
    0,
    "",
+   "R1"
+  ],
+  [
+   264120,
+   "Priyansh Chetan Kothari",
+   "LLP",
+   "2026-09-24",
+   "2026-10-06",
+   1,
+   1,
+   0,
+   "",
    "RN"
   ],
   [
@@ -1641,6 +1698,18 @@
    "FT"
   ],
   [
+   278551,
+   "Bavishi Brijesh Prafulbhai",
+   "SP",
+   "2026-10-23",
+   "2026-11-23",
+   1,
+   1,
+   0,
+   "",
+   "FT"
+  ],
+  [
    278579,
    "Sathappan Annamalai",
    "C",
@@ -1665,6 +1734,30 @@
    "FT"
   ],
   [
+   285220,
+   "Krishnakumar V P",
+   "F",
+   "2026-11-11",
+   "2026-11-17",
+   1,
+   1,
+   0,
+   "",
+   "FT"
+  ],
+  [
+   285359,
+   "Harpreet Kaur",
+   "F",
+   "2026-11-13",
+   null,
+   1,
+   1,
+   0,
+   "",
+   "FT"
+  ],
+  [
    286202,
    "Dhiraj Arun Borse",
    "SP",
@@ -1681,7 +1774,7 @@
    "Aishvarj Gupta",
    "SP",
    "2026-11-19",
-   null,
+   "2026-12-02",
    1,
    1,
    0,
@@ -1699,18 +1792,6 @@
    0,
    "",
    "FT"
-  ],
-  [
-   5561,
-   "Rajeev Ranjan Sharma",
-   "F",
-   "2024-03-16",
-   null,
-   8,
-   0,
-   0,
-   "",
-   "R3"
   ],
   [
    211342,
@@ -2037,6 +2118,18 @@
    "FT"
   ],
   [
+   197112,
+   "Aman Tiwari",
+   "SP",
+   "2026-04-24",
+   "2026-05-14",
+   1,
+   0,
+   0,
+   "",
+   "R1"
+  ],
+  [
    201362,
    "M Neelam Gouhrani",
    "C",
@@ -2169,18 +2262,6 @@
    "FT"
   ],
   [
-   235069,
-   "Sanyam Churiwala",
-   "SP",
-   "2026-07-29",
-   "2026-07-31",
-   1,
-   0,
-   0,
-   "",
-   "FT"
-  ],
-  [
    235333,
    "Arun Venkatesh Murthy",
    "SP",
@@ -2253,18 +2334,6 @@
    "FT"
   ],
   [
-   278551,
-   "Bavishi Brijesh Prafulbhai",
-   "SP",
-   "2026-10-23",
-   "2026-11-23",
-   1,
-   0,
-   0,
-   "",
-   "FT"
-  ],
-  [
    279401,
    "Trilok Dhaked",
    "C",
@@ -2293,18 +2362,6 @@
    "Aditya Vishal Joshi",
    "SP",
    "2026-11-05",
-   null,
-   1,
-   0,
-   0,
-   "",
-   "FT"
-  ],
-  [
-   285359,
-   "Harpreet Kaur",
-   "F",
-   "2026-11-13",
    null,
    1,
    0,
@@ -2363,72 +2420,72 @@
  ],
  "qualityRefreshedOn": "2026-12-02",
  "notes": {
-  "pace": "No target is set for December, so this is a projection only. One full day of data is in. Referral onboardings are running at about 21 a day, which straight-lines to roughly 651 for the month; the week-by-week read lands close at about 630 (range 458 to 796). Treat all of this as an early signal that firms up once a few more days land.",
-  "daily": "Campaign signups by week: 7 in the week of 16 Nov from 7 referrers, 133 in the week of 23 Nov from 106 referrers when the Thailand ladder opened, and 69 so far in the week of 30 Nov from 65 referrers. The last full day, 1 Dec, brought 28 signups from 27 referrers and 21 onboardings, a normal weekday. No single referrer sent more than 25 signups in the last 24 hours, so nothing needs a look.",
-  "ladder": "The live Thailand ladder (campaign 37, signups since 23 Nov) has 156 referrers in play. Eight have landed their first activated referral and reached the first rung, the Mokobara cabin suitcase, and two of them have claimed the bag. No one has yet reached the Marshall speaker at four or the Thailand trip at ten. Another 148 referrers are one activation away from the suitcase, and 113 have friends signed up but not yet onboarded, the pipeline waiting to activate. Since 1 Dec a company referral counts as two; 30 company referees are on the ladder and 3 referrers have a company as their first activated referral.",
-  "cohorts": "The overall lift is real but small this early. Members who had activated before the month began are referring at 0.11 percent versus 0.05 percent a month ago. The lift is carried by past referrers (cohort 1b), up to 0.31 percent from 0.11 percent. Never-referrers (1a), the 18,827-strong group we most want to move, barely budged: 10 of them referred, 0.05 percent against 0.04 percent last month.",
-  "mix": "Of the 156 campaign referrers, 94 are first-timers sending about one signup each and onboarding at 62 percent. A smaller set of heavy repeat referrers does the volume work: 16 of them sent 2.5 signups each, though they onboard lower at 52 percent. Returning and single-repeat referrers sit in between at 67 and 73 percent onboarding.",
-  "weeklyQuality": "Referred friends are onboarding at a healthy clip. The 23 Nov signup week (126 signups) is at 56 percent onboarded within a day and 67 percent so far. The 30 Nov week (69 signups) is at 52 percent within a day and 54 percent so far, but it is still young and will climb. The newest week is immature, so read it lightly.",
-  "claims": "Two referrers have claimed the first-rung Mokobara bag so far, the first on 1 Dec and the second on 2 Dec, each reaching it on their first activated referral.",
-  "popupHeader": "The claim popup ran for 9,569 unique users between 23 Nov and 1 Dec. Mixpanel answered this run, so these are current numbers.",
+  "pace": "December is set to 700 referral onboardings. We are 21 in with 18 more so far today, resting on a single full day, so read this lightly. The day-share projection lands at 630 for the month, with a range of 458 to 796, and a straight-line read of 651. Last seven days averaged 21 onboardings a day. To reach 700 we need about 22.6 a day for the rest of the month. For context, prior months finished at 612 in September, 676 in October and 379 in November.",
+  "daily": "Campaign signups by week: 7 in the week of 16 Nov, 133 in the week of 23 Nov from 106 referrers, and 74 so far in the week of 30 Nov from 69 referrers. The last full day, Tuesday 1 Dec, brought 28 signups from 27 referrers and 21 onboardings, a healthy day after the weekend dip of 7 and 3 signups on 28 and 29 Nov. No single referrer sent more than 25 signups in the last 24 hours, so nothing to flag.",
+  "ladder": "The live Thailand ladder (campaign 37, signups 23 Nov to 31 Dec) has 160 referrers. The first rung, a Mokobara cabin suitcase at one activated referral, or a set of three if that first referral is a company, has been reached by 10 referrers, with 150 sitting one activation away. No one has reached the Marshall speaker at four or the Thailand trip at ten yet. Three referrers have claimed a gift so far. Since 1 Dec a company referral counts as two, and three referrers already have a company as their first activated referral, with 30 company referees now on the ladder. The pipeline is deep: 117 referrers have a signup not yet activated and waiting to count.",
+  "cohorts": "The overall lift holds: exporters active before the month started are referring at 0.11 percent versus 0.05 percent a month ago, up 120 percent. The lift is carried by past referrers (cohort 1b), now at 0.31 percent against 0.11 percent, up 182 percent. Never-referrers (1a) are inching up, 0.05 percent against 0.04 percent from 10 referrers out of 18,827, a small 25 percent move rather than a step change. Dormant exporters are also more active than last month off tiny bases.",
+  "mix": "Most referrers this month are first-timers: 95 of them sent 105 signups, about 1.1 each, onboarding at 65 percent. Returning-after-a-gap referrers number 14 (18 signups, 67 percent onboarded) and one-time repeat referrers 34 (35 signups, 71 percent). The 17 power referrers who have referred three or more times carry the volume, 42 signups at 2.5 each, though their onboarding rate is lower at 55 percent.",
+  "weeklyQuality": "By signup week: the 23 Nov cohort of 126 signups onboarded at 55.6 percent within a day, 65.1 percent within a week, and 66.7 percent so far, with a median of 5.6 days to onboard. The newer 30 Nov cohort of 74 signups is at 56.8 percent within a day and 59.5 percent so far, but it is still immature and will climb.",
+  "claims": "Two rewards have been claimed on the live ladder so far. The Mokobara three-piece luggage set, the company first-rung gift, was claimed once on 2 Dec. The single Mokobara bag has been claimed twice, on 1 and 2 Dec. Numbers are small this early in the ladder.",
+  "popupHeader": "Popup numbers are fresh this run, covering 23 Nov to 1 Dec.",
   "popup": [
-   "Of the people who saw the popup, 14 tapped through to claim and 13 confirmed the claim, a clean follow-through.",
-   "Only one chose to keep referring rather than claim, so almost everyone who reached a gift took it."
+   "9,569 unique exporters opened the referral widget in the window. 14 tapped the claim button and 13 confirmed a claim.",
+   "Only one exporter chose to keep referring past the first reward rather than claim, so almost everyone who reaches a gift takes it."
   ],
   "referrers": [
-   "156 referrers have driven 195 signups and 121 onboardings in the live campaign, with 8 activations so far.",
-   "Most are light: 138 sent a single signup and onboard at 64 percent.",
-   "The 18 multi-signup referrers account for 57 signups but onboard a touch lower at 58 percent and have no activations yet.",
-   "The top referrer, exporter 202727, has 15 signups and 10 onboardings but no activation yet.",
-   "55 referrers have signups but nothing onboarded, covering 66 signups still in the funnel.",
-   "19 referrers have never activated a referral of their own, a group worth nudging."
+   "160 referrers drove 200 signups this month, with 128 onboarded, a 64 percent onboarding rate.",
+   "Most referrers, 142 of them, sent a single signup and onboarded at 66 percent. The 18 who sent more than one accounted for 58 signups and onboarded at 59 percent.",
+   "The busiest referrer sent 15 signups with 10 onboarded. The next sent 9 but only 1 has onboarded so far.",
+   "Two others sent 3 signups each, with 3 and 2 onboarded.",
+   "52 referrers have had none of their 56 signups onboard yet, a group to watch as the month matures.",
+   "18 referrers have never activated themselves, yet still sent 30 signups with 12 onboarded."
   ],
   "refereeQuality": [
-   "November referrals (562 friends) onboarded at 50 percent within a day and 58 percent within a week, a solid baseline.",
-   "Of the 221 mature November referrals, 18 percent have gone on to a first payment.",
-   "The median first payment from a referred friend was about 215,000 rupees, near 2,336 dollars.",
-   "December referrals are too young to read: 26 friends from single-signup referrers are at 62 percent onboarded within a day, with none mature yet.",
-   "By business type, company referees pay fastest (25 percent activation before the ladder), ahead of freelancers and sole props at about 17 percent."
+   "November referrals, the last mature cohort, number 562. They onboarded at 50.4 percent within a day and 57.7 percent within a week.",
+   "Of the 221 mature November referees, 18.1 percent had activated by day 10, with a median first payment of about 214,933 rupees, close to 2,336 dollars.",
+   "December referees are too new to read: 26 from single-signup referrers are at 61.5 percent onboarded, and the 2 from multi-signup referrers have none onboarded yet.",
+   "By business type, freelancers and sole props make up most referees as before, while companies are a small but higher-intent slice.",
+   "By stated volume, most referees are under 10,000 dollars a month or did not state a volume, with a handful at 50,000 dollars and above."
   ],
-  "qualityHeader": "Onboarding quality refreshed 2 December 2026. Figures cover referred friends in the current and recent campaigns.",
-  "qualityWindow": "First-payment medians use 92 referred friends with a settled payment. All quality numbers were rebuilt on this run.",
+  "qualityHeader": "Onboarding quality refreshed 2 December 2026.",
+  "qualityWindow": "Figures cover referral signups through the live Thailand ladder, with mature cohorts drawn from November.",
   "excluded": "Excluded from every campaign number on this page: exporter 85276 (freelancer, onboarded May 2025, never transacted), who has sent 2,218 campaign signups since 23 Sep, 93 of them in the last seven days, with 31 onboarded and none activated. The first burst on 24 Sep came in at one signup every 56 seconds from distinct phone numbers, the pattern of a link posted into a large group rather than personal referrals. Flagged referrers like 85276 are left out of campaign metrics but their onboardings still count toward the monthly target. Exporter 272788 sent 1,067 signups between 18 and 24 Oct, 18 onboarded and none activated, and is flagged the same way: out of the campaign numbers, but its 18 October onboardings count toward the monthly target.",
   "overview": [
-   "December is one day old, so the month figures are partial. Against recent full months, referral signups peaked around 950 to 984 in September and October, dipped to 566 in November, and the first day of December is in line with that softer run.",
-   "The share rate, the percent of active customers who refer, has been sliding: 3.21 percent in September, 2.78 in October, 2.09 in November. Referrals as a share of all onboardings held in a 15 to 20 percent band and sit at about 15 percent in early December.",
-   "The one thing to watch is that falling share rate. Signup volume is holding up on the back of the ladder, but fewer customers are choosing to refer, so the base of referrers is thinning."
+   "December is only one full day in, so treat it as partial. On a per-day basis it is opening strongly: signups projected near 909 for the month against 950 in September, 984 in October and 566 in November, with referral onboardings projected around 630 against 612, 676 and 379.",
+   "The referral share of all onboardings is holding near 18 percent this month, between November at 14.8 percent and October at 19.7 percent.",
+   "The one thing to watch is the share rate, the percent of active exporters who refer, which has drifted down from 3.21 percent in September to 2.78 in October and 2.09 in November. December will tell us whether the new ladder reverses that."
   ],
   "gold": [
-   "The gold coin campaign (29) stopped tagging new signups on 23 Nov when the coin became the first rung of the November ladder; friends already tagged still earn it. Of the frozen 16 October pilot of 10,060 pinned never-referrers, 378 have referred, driving 494 signups and 300 onboardings, and 262 of those referrers were referring for the very first time.",
-   "The pilot group's weekly share rate lifted clearly after the pin: it averaged 0.43 percent in the nine weeks before and ran between 0.9 and 2.0 percent in the weeks after. First referrals typically landed one to two weeks after the pin.",
-   "On outcomes, 109 of the pinned referrers have reached the coin and 100 have claimed it. These are small numbers against a 10,060-person group, so read them as an encouraging pilot rather than a settled result."
+   "The gold coin campaign stopped tagging new signups on 23 Nov when the coin became the first rung of the November ladder, so these numbers are now closing out. Across its run it drew 494 signups from 378 referrers against the frozen 16 Oct pilot of 10,060 pinned never-referrers, and 262 of those referrers were referring for the first time ever.",
+   "The pilot group lifted its weekly share rate from about 0.43 percent in the nine weeks before the pin to roughly 0.9 to 1.5 percent in the weeks after, a real if modest move on a large base.",
+   "First referrals came mostly 5 to 20 days after the pin. 112 referrers reached the coin and 103 have claimed it, so claiming is near automatic once earned."
   ],
   "campaigns": [
-   "The live Thailand ladder (campaign 37) is pulling 19.5 signups a day over its first 10 days, ahead of the gold coin at 12.7 and the single gift campaigns like the power bank at 11.6, but below the earlier Moonshot ladder at 29.6 and the Tommy bag run at 17.2.",
-   "On quality the ladder onboards referred friends at 62 percent, right in line with the Moonshot ladder (62) and gold coin (61). Activation and claims are too early to compare: 6.6 percent activated and two gifts claimed so far, against mature campaigns that ended near 60 to 75 percent activation."
+   "The live Thailand ladder is running at about 20 signups a day over its first 10 days, onboarding at 64 percent. That signups-per-day pace sits between the gold coin campaign at 12.7 and the earlier Moonshot ladder at 29.6, and ahead of most single-gift campaigns.",
+   "Activation and claims on the ladder are too early to compare: 7.8 percent activated and 3 gifts claimed so far, against mature campaigns like the Tommy bag at 70 percent activated and 93 percent of gifts claimed. Give it a few more weeks before reading quality."
   ],
   "month": [
-   "December is one full day old, so every projection below rests on a single day plus today's partial numbers. Referral signups are tracking to about 909 for the month (range 706 to 1,064), onboardings to about 630 (458 to 796), and first gifts, now a Mokobara suitcase, to about 217 on the seven-day run rate. Onboardings to date, 21, already lead the same first-day mark of the last three months (17, 31 and 10).",
-   "Now that the gift is open to everyone, early referrers split across groups: 12 pinned pilot never-referrers made their first-ever referral, against 5 first-timers and 24 repeat referrers from everyone else. Every one of the 42 signups so far was tagged to the Thailand ladder (campaign 37).",
-   "The gift pipeline is deep: 236 referrers have a friend waiting to onboard and 304 friends are in the queue. At the assumed 52 percent baseline conversion, that points to roughly 347 eventual first gifts. One day of data means these estimates will move."
+   "On a single full day, December projects to about 909 referral signups, 630 onboardings and 217 first gifts (now a Mokobara suitcase). The signups projection carries a range of 706 to 1,064 and onboardings 458 to 796; the coins figure is a seven-day run rate with no day-share range yet. Against the same first day last three months, signups were 25, 39 and 15, and onboardings 17, 31 and 10, so this start is mid-pack. Read all of it lightly: it rests on one full day.",
+   "With the gold coin now open to everyone, early referrers split as 12 pinned pilot never-referrers making their first referral, 6 others making their first, and 27 repeat referrers from the wider base who account for the single first gift so far. All 47 campaign signups this month are tagged to the Thailand ladder.",
+   "The first-gift pipeline is building: 239 referrers have a referee waiting to pay, and the model estimates 351 eventual gifts at a 0.52 baseline conversion. Far too early to lean on, but the top of the funnel is full."
   ],
   "dailyRead": [
-   "Yesterday, 1 Dec, brought 28 signups from 27 referrers, 11 of them first-time referrers, and 21 onboardings. Against the same Tuesday last week that is fewer signups (28 versus 36) and fewer first-timers (11 versus 18) but more onboardings (21 versus 16), so the quality held up. Six of the signups and four of the onboardings were companies. The funnel was strong: 3,035 opened the app, 344 opened the referral page, 75 copied their link and 273 friends opened a link, all above the average of the prior four Tuesdays.",
-   "Over the last seven days the campaign is steady to slightly up: 133 signups versus 135 the week before, but more referrers (123 versus 112), more first-timers (65 versus 53) and more onboardings (99 versus 82). Call yesterday a normal day on a campaign that is holding. The one number to watch is first-time referrers, which dipped yesterday even as the weekly trend rose."
+   "Yesterday, Tuesday 1 Dec, brought 28 signups from 27 referrers, 11 of them first-timers, and 21 onboardings. That is below the 36 signups of the same weekday last week but above the roughly 19 a day of the previous seven days, and the 21 onboardings beat last Tuesday's 16. Six of the signups were companies and four of the onboardings were companies. The funnel was strong across the board: 3,035 opened the app, 344 opened the referral page, 75 copied their link and 273 friends opened a link, all well above the prior four Tuesdays. Mixpanel numbers are fresh this run.",
+   "Over the last seven days signups held flat at 133 versus 135 the week before, but referrers rose to 123 from 112, first-timers to 65 from 53, and onboardings to 99 from 82. Yesterday was a good day and the campaign is holding and firming on the quality end. The one number to watch is onboardings, which keep climbing week on week."
   ],
   "cohortGrid": [
-   "In the latest full month, November, share rates slipped across the board against the prior three-month average: active never-referrers (1A) at 1.18 percent, down 0.69 points; new activations (2A) at 3.63 percent, down 0.77; active repeat referrers (1B) at 4.29 percent, down 1.22.",
-   "Month to date, with only the first day to compare, the live offer has not yet moved never-referrers: 1A is at 0.05 percent versus a 0.06 percent prior first-day average, essentially flat, and the newer and older never-referrer tenures are both too thin to read at one day. Repeat referrers (1B) are a shade ahead at 0.34 versus 0.31 percent.",
-   "In total, 406 customers referred in November against a 565 three-month average, and 41 have referred so far in December. One day of data means the month-to-date cohort splits are too small to lean on yet."
+   "In the latest full month, November, every active cohort referred less than its prior three-month average: never-referrers (1A) at 1.18 percent against 1.87, down 0.69 points; new activations (2A) at 3.63 against 4.40, down 0.77; and repeat referrers (1B) at 4.29 against 5.51, down 1.22 points.",
+   "Month to date, on just the first day and like-for-like against the same day in prior months, never-referrers are barely moving: newer ones (1A new) at 0.04 percent against 0.09, older ones (1A old) at 0.04 against 0.01, and repeat referrers (1B) at 0.34 against 0.31. One day is far too little to say the live offer is shifting never-referrers either way.",
+   "Total referrers ran 406 in the latest full month against a prior three-month average of 566, with 45 so far this month. Several month-to-date cohorts have fewer than ten referrers and are too small to read."
   ],
   "company": [
-   "Company onboardings through referrals are the new focus this month, with a target of 100. Four have landed so far, one of them today, and the first day plus today's partial projects to about 174 (range 144 to 240), needing about 3.3 a day for the rest of the month. The same first-day mark ran 2, 3 and 1 across the last three months, which finished at 81, 108 and 60.",
-   "The company offer went live on 1 Dec, counting a Pvt Ltd, LLP or Partnership referral as two and giving a Mokobara set of three suitcases at the first rung. Two days in is too few to judge: company signups are running at 3.5 a day since launch against 2.9 in the eight days before, the last seven days show 24 company signups versus 14, and the company share of signups is 17 percent versus 15. Give it a week before reading the trend.",
-   "On who refers companies, Partnerships send the highest company share of their signups at 38 percent, followed by Pvt Ltd at 26 percent and LLP at 21 percent, well ahead of sole props and freelancers near 8 percent. Company referees also finish onboarding more often than individuals, 90 percent against 77 percent."
+   "Company referral onboardings are 4 so far this month with 2 more today, against a target of 100. On one full day the projection is about 174, with a range of 144 to 240, needing roughly 3.2 a day. The same months finished at 81 in September, 108 in October and 60 in November, so the target is a stretch but within reach if the ladder holds.",
+   "The company offer went live on 1 Dec, counting a company as two with a Mokobara set of three suitcases as the first gift. Two days in is far too few to judge, but early signs are positive: company signups ran 3.5 a day since launch against 2.88 in the eight days before, and the last seven days show 24 company signups and 24 company onboardings against 14 and 11 the week before. Company share of signups is steady near 15 percent.",
+   "Companies are referred most by other companies: Pvt Ltd referrers send 26 percent companies, Partnerships 38 percent and LLPs 21 percent, versus 9 percent for sole props and 7 percent for freelancers. Company referees also finish onboarding more often than individuals, 91 percent against 77 percent across the last three months."
   ],
   "guardrail": [
-   "Are referred friends finishing onboarding: yes, and holding. The live campaign has 195 signups and 121 onboarded, about 62 percent. By signup week, the 23 Nov cohort is at 67 percent onboarded so far and the 30 Nov cohort at 54 percent, the newer week still maturing.",
-   "Do they go on to pay: too early to read on the live weeks, but the base is sound. Referral activations by month ran 357 of 612 onboardings in September, 423 of 676 in October and 377 of 379 in November. Over the last three months company referees activate at 49 percent and individuals at 52 percent. For the live campaign only 8 percent of the 23 Nov week has activated so far, which is expected this soon after signup."
+   "Referred friends are still finishing onboarding well. The live campaign's 200 signups have 128 onboarded, a 64 percent rate. By signup week the 23 Nov cohort onboarded at 66.7 percent so far and the 30 Nov cohort at 59.5 percent, with the newest week still immature. This guardrail is holding.",
+   "On whether they go on to pay, the mature months hold: November saw 377 activations against 379 referral onboardings, after 423 of 676 in October. Company referees activate at 49 percent and individuals at 53 percent across the last three months. The live weeks are too early to read, with activation of onboarded at 10.7 percent for the 23 Nov week and 2.3 percent for the 30 Nov week. Guardrail intact where mature, too soon elsewhere."
   ]
  },
  "TRENDS": [
@@ -2615,16 +2672,16 @@
   {
    "ym": "2026-12",
    "month": "Dec 26",
-   "signups": 42,
-   "referrers": 41,
-   "firstTimers": 17,
-   "refOnboardings": 30,
-   "refActivations": 24,
-   "allOnboardings": 196,
-   "transactors": 2085,
-   "sharers": 2,
-   "shareRate": 0.1,
-   "refShare": 15.3,
+   "signups": 47,
+   "referrers": 45,
+   "firstTimers": 18,
+   "refOnboardings": 39,
+   "refActivations": 32,
+   "allOnboardings": 217,
+   "transactors": 2920,
+   "sharers": 4,
+   "shareRate": 0.14,
+   "refShare": 18.0,
    "partial": true
   }
  ],
@@ -2643,15 +2700,15 @@
   "pinned": {
    "n": 10060,
    "date": "16 Oct",
-   "active90d": 9898,
+   "active90d": 9899,
    "referredBefore": 90
   },
   "funnel": {
    "signups": 494,
    "referrers": 378,
-   "onboarded": 300,
-   "achieved": 109,
-   "claimed": 100,
+   "onboarded": 301,
+   "achieved": 112,
+   "claimed": 103,
    "firstEverReferrers": 262
   },
   "daily": [
@@ -2904,7 +2961,7 @@
     "signups": 30,
     "referrers": 21,
     "onboarded": 18,
-    "achieved": 2,
+    "achieved": 3,
     "partial": false
    },
    {
@@ -2949,7 +3006,7 @@
     "signups": 27,
     "referrers": 22,
     "onboarded": 19,
-    "achieved": 3,
+    "achieved": 4,
     "partial": false
    },
    {
@@ -2976,7 +3033,7 @@
     "signups": 26,
     "referrers": 22,
     "onboarded": 15,
-    "achieved": 3,
+    "achieved": 4,
     "partial": false
    },
    {
@@ -3002,7 +3059,7 @@
     "date": "2026-11-23",
     "signups": 7,
     "referrers": 7,
-    "onboarded": 5,
+    "onboarded": 6,
     "achieved": 0,
     "partial": false
    },
@@ -3253,7 +3310,7 @@
     "referrers": 24,
     "signups": 26,
     "onboarded": 16,
-    "achieved": 1,
+    "achieved": 2,
     "transactors": 2113,
     "shareRate": 1.14
    },
@@ -3276,10 +3333,10 @@
     "partial": true,
     "referrers": 30,
     "signups": 33,
-    "onboarded": 21,
+    "onboarded": 22,
     "achieved": 0,
-    "transactors": 2392,
-    "shareRate": 1.25
+    "transactors": 2752,
+    "shareRate": 1.09
    }
   ],
   "claims": [
@@ -3345,7 +3402,7 @@
    },
    {
     "date": "2 Nov",
-    "id": 253379,
+    "id": 176172,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3357,7 +3414,7 @@
    },
    {
     "date": "2 Nov",
-    "id": 176172,
+    "id": 253379,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3375,13 +3432,13 @@
    },
    {
     "date": "3 Nov",
-    "id": 222330,
+    "id": 211538,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "3 Nov",
-    "id": 211538,
+    "id": 222330,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3399,25 +3456,7 @@
    },
    {
     "date": "4 Nov",
-    "id": 248297,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "4 Nov",
-    "id": 247164,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "4 Nov",
     "id": 185731,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "4 Nov",
-    "id": 250509,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3434,20 +3473,20 @@
     "source": "AUTO"
    },
    {
-    "date": "5 Nov",
-    "id": 59637,
+    "date": "4 Nov",
+    "id": 248297,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
-    "date": "5 Nov",
-    "id": 221318,
+    "date": "4 Nov",
+    "id": 247164,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
-    "date": "5 Nov",
-    "id": 113310,
+    "date": "4 Nov",
+    "id": 250509,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3459,13 +3498,37 @@
    },
    {
     "date": "5 Nov",
-    "id": 215873,
+    "id": 221318,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "5 Nov",
     "id": 218296,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "5 Nov",
+    "id": 59637,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "5 Nov",
+    "id": 215873,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "5 Nov",
+    "id": 113310,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "6 Nov",
+    "id": 260991,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3478,12 +3541,6 @@
    {
     "date": "6 Nov",
     "id": 180842,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "6 Nov",
-    "id": 260991,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3507,19 +3564,13 @@
    },
    {
     "date": "9 Nov",
-    "id": 258727,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "9 Nov",
     "id": 178467,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
-    "date": "11 Nov",
-    "id": 223995,
+    "date": "9 Nov",
+    "id": 258727,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3531,13 +3582,19 @@
    },
    {
     "date": "11 Nov",
+    "id": 178528,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "11 Nov",
     "id": 38679,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "11 Nov",
-    "id": 178528,
+    "id": 223995,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3549,19 +3606,19 @@
    },
    {
     "date": "13 Nov",
-    "id": 148924,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "13 Nov",
-    "id": 259563,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "13 Nov",
     "id": 226843,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "13 Nov",
+    "id": 270856,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "13 Nov",
+    "id": 148924,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3573,7 +3630,7 @@
    },
    {
     "date": "13 Nov",
-    "id": 270856,
+    "id": 259563,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3585,19 +3642,13 @@
    },
    {
     "date": "17 Nov",
+    "id": 263219,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "17 Nov",
     "id": 220180,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "17 Nov",
-    "id": 220053,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "17 Nov",
-    "id": 105383,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3609,7 +3660,13 @@
    },
    {
     "date": "17 Nov",
-    "id": 263219,
+    "id": 105383,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "17 Nov",
+    "id": 220053,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3639,13 +3696,13 @@
    },
    {
     "date": "19 Nov",
-    "id": 188443,
+    "id": 260681,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "19 Nov",
-    "id": 101825,
+    "id": 188443,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3657,13 +3714,7 @@
    },
    {
     "date": "19 Nov",
-    "id": 260681,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "20 Nov",
-    "id": 194563,
+    "id": 101825,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3674,8 +3725,8 @@
     "source": "AUTO"
    },
    {
-    "date": "23 Nov",
-    "id": 278573,
+    "date": "20 Nov",
+    "id": 194563,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3687,7 +3738,13 @@
    },
    {
     "date": "23 Nov",
-    "id": 238451,
+    "id": 232583,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "23 Nov",
+    "id": 278573,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3699,13 +3756,13 @@
    },
    {
     "date": "23 Nov",
-    "id": 232583,
+    "id": 238451,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "25 Nov",
-    "id": 199270,
+    "id": 266860,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3724,12 +3781,6 @@
    {
     "date": "25 Nov",
     "id": 161956,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "25 Nov",
-    "id": 266860,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3772,6 +3823,12 @@
    {
     "date": "25 Nov",
     "id": 283782,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "25 Nov",
+    "id": 199270,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -3880,6 +3937,24 @@
    {
     "date": "2 Dec",
     "id": 210512,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "2 Dec",
+    "id": 210242,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "2 Dec",
+    "id": 255913,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "2 Dec",
+    "id": 285939,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4201,13 +4276,13 @@
    "days": 62,
    "signups": 1832,
    "referrers": 995,
-   "onboarded": 1141,
-   "achieved": 680,
-   "claimed": 312,
+   "onboarded": 1142,
+   "achieved": 683,
+   "claimed": 317,
    "perDay": 29.55,
    "obRate": 62.3,
-   "actRate": 59.6,
-   "claimRate": 45.9
+   "actRate": 59.8,
+   "claimRate": 46.4
   },
   {
    "id": 27,
@@ -4267,13 +4342,13 @@
    "days": 39,
    "signups": 494,
    "referrers": 378,
-   "onboarded": 300,
-   "achieved": 109,
-   "claimed": 100,
+   "onboarded": 301,
+   "achieved": 112,
+   "claimed": 103,
    "perDay": 12.67,
-   "obRate": 60.7,
-   "actRate": 36.3,
-   "claimRate": 91.7
+   "obRate": 60.9,
+   "actRate": 37.2,
+   "claimRate": 92.0
   },
   {
    "id": 30,
@@ -4441,18 +4516,68 @@
    "endLabel": "live",
    "live": true,
    "days": 10,
-   "signups": 195,
-   "referrers": 156,
-   "onboarded": 121,
-   "achieved": 8,
-   "claimed": 2,
-   "perDay": 19.5,
-   "obRate": 62.1,
-   "actRate": 6.6,
-   "claimRate": 25.0
+   "signups": 200,
+   "referrers": 160,
+   "onboarded": 128,
+   "achieved": 10,
+   "claimed": 3,
+   "perDay": 20.0,
+   "obRate": 64.0,
+   "actRate": 7.8,
+   "claimRate": 30.0
   }
  ],
  "REFERRER_DETAIL": {
+  "49110": [
+   "Aryan Sethi",
+   "C",
+   "2024-12-17",
+   "2025-01-03",
+   "",
+   439,
+   34703365,
+   "2025-01-03",
+   "2026-11-30",
+   [
+    [
+     289503,
+     "Aryan Sethi",
+     "PT",
+     "2026-11-25",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "898": [
+   "Phalgun Guduthur",
+   "SP",
+   "2023-08-25",
+   "2023-11-07",
+   "",
+   7,
+   2617492,
+   "2023-11-07",
+   "2024-10-21",
+   [
+    [
+     290231,
+     "Soumya Khandelwal",
+     "C",
+     "2026-11-27",
+     "2026-11-27",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
   "278579": [
    "Sathappan Annamalai",
    "C",
@@ -4858,6 +4983,31 @@
     ]
    ]
   ],
+  "264120": [
+   "Priyansh Chetan Kothari",
+   "LLP",
+   "2026-09-24",
+   "2026-10-06",
+   "",
+   3,
+   1363581,
+   "2026-10-06",
+   "2026-11-30",
+   [
+    [
+     291474,
+     "Charit Prakash Shetty",
+     "F",
+     "2026-12-02",
+     "2026-12-02",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
   "770": [
    "Pankaj Batra",
    "C",
@@ -4950,11 +5100,11 @@
      "SP",
      "2026-11-23",
      "2026-11-23",
-     null,
+     "2026-12-02",
      "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
+     1,
+     199923,
+     "ACHIEVED"
     ]
    ]
   ],
@@ -5244,6 +5394,31 @@
     ]
    ]
   ],
+  "170265": [
+   "Sidharth Giri",
+   "F",
+   "2026-02-11",
+   "2026-03-04",
+   "0_10K_USD",
+   13,
+   6135499,
+   "2026-03-04",
+   "2026-10-28",
+   [
+    [
+     291561,
+     "Fiza Husain",
+     "F",
+     "2026-12-02",
+     "2026-12-02",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
   "188781": [
    "Dobariya Jay Girishbhai",
    "F",
@@ -5323,12 +5498,12 @@
    "Aishvarj Gupta",
    "SP",
    "2026-11-19",
-   null,
+   "2026-12-02",
    "",
-   0,
-   0,
-   null,
-   null,
+   1,
+   246198,
+   "2026-12-02",
+   "2026-12-02",
    [
     [
      291407,
@@ -5578,6 +5753,31 @@
      0,
      0,
      "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "197112": [
+   "Aman Tiwari",
+   "SP",
+   "2026-04-24",
+   "2026-05-14",
+   "",
+   8,
+   5098543,
+   "2026-05-14",
+   "2026-10-23",
+   [
+    [
+     291584,
+     "",
+     "",
+     "2026-12-02",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
     ]
    ]
   ],
@@ -6087,10 +6287,10 @@
    null,
    "2026-11-04",
    "OVER_10L_INR",
-   2,
-   200055,
+   3,
+   202795,
    "2026-11-04",
-   "2026-12-01",
+   "2026-12-02",
    [
     [
      289593,
@@ -6772,10 +6972,10 @@
    "2025-10-07",
    "2025-10-16",
    "",
-   323,
-   19070210,
+   325,
+   19241448,
    "2025-10-16",
-   "2026-12-01",
+   "2026-12-02",
    [
     [
      289761,
@@ -6854,15 +7054,15 @@
    [
     [
      291555,
-     "",
-     "",
+     "Vaishnavi Nitin Haral",
+     "SP",
+     "2026-12-02",
      "2026-12-02",
      null,
-     null,
      "",
      0,
      0,
-     "SIGNUP_COMPLETE"
+     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -6879,15 +7079,15 @@
    [
     [
      290808,
-     "",
-     "",
+     "Aditi Arun Kini",
+     "F",
      "2026-11-30",
+     "2026-12-02",
      null,
-     null,
-     "",
+     "UNDER_10L_INR",
      0,
      0,
-     "SIGNUP_COMPLETE"
+     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -6910,8 +7110,8 @@
      "2026-07-14",
      "2026-10-23",
      "",
-     2,
-     375137,
+     3,
+     390838,
      "ACHIEVED"
     ]
    ]
@@ -7296,10 +7496,10 @@
    "2026-07-14",
    "2026-10-23",
    "",
-   2,
-   375137,
+   3,
+   390838,
    "2026-10-23",
-   "2026-11-16",
+   "2026-12-02",
    [
     [
      268358,
@@ -7521,10 +7721,10 @@
    "2026-06-02",
    "2026-06-09",
    "",
-   12,
-   4303284,
+   13,
+   4604575,
    "2026-06-09",
-   "2026-11-06",
+   "2026-12-02",
    [
     [
      291450,
@@ -7683,10 +7883,10 @@
    "2024-08-27",
    "2025-08-20",
    "",
-   55,
-   19571687,
+   57,
+   19705470,
    "2025-08-20",
-   "2026-11-25",
+   "2026-12-02",
    [
     [
      290117,
@@ -7895,6 +8095,18 @@
      0,
      0,
      "SIGNUP_COMPLETE"
+    ],
+    [
+     291560,
+     "Yaser Arafath Kanneth",
+     "F",
+     "2026-12-02",
+     "2026-12-02",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -8029,10 +8241,10 @@
    "2023-09-04",
    "2023-09-11",
    "0_10K_USD",
-   46,
-   18711698,
+   47,
+   19547843,
    "2023-09-11",
-   "2026-11-30",
+   "2026-12-02",
    [
     [
      289975,
@@ -8190,11 +8402,11 @@
      "F",
      "2026-11-25",
      "2026-11-25",
-     null,
+     "2026-12-02",
      "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
+     1,
+     85566,
+     "ACHIEVED"
     ],
     [
      289528,
@@ -8363,12 +8575,12 @@
      "Udbhav Bamba",
      "F",
      "2026-12-02",
-     null,
+     "2026-12-02",
      null,
      "OVER_10L_INR",
      0,
      0,
-     "SIGNUP_COMPLETE"
+     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -8540,6 +8752,31 @@
      "2026-11-24",
      null,
      "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "285220": [
+   "Krishnakumar V P",
+   "F",
+   "2026-11-11",
+   "2026-11-17",
+   "UNDER_10L_INR",
+   1,
+   362898,
+   "2026-11-17",
+   "2026-11-17",
+   [
+    [
+     291557,
+     "S Maadesh Kumar",
+     "F",
+     "2026-12-02",
+     "2026-12-02",
+     null,
+     "OVER_10L_INR",
      0,
      0,
      "ONBOARDING_COMPLETE"
@@ -8770,56 +9007,6 @@
      "SIGNUP_COMPLETE"
     ]
    ]
-  ],
-  "49110": [
-   "Aryan Sethi",
-   "C",
-   "2024-12-17",
-   "2025-01-03",
-   "",
-   439,
-   34703365,
-   "2025-01-03",
-   "2026-11-30",
-   [
-    [
-     289503,
-     "Aryan Sethi",
-     "PT",
-     "2026-11-25",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "898": [
-   "Phalgun Guduthur",
-   "SP",
-   "2023-08-25",
-   "2023-11-07",
-   "",
-   7,
-   2617492,
-   "2023-11-07",
-   "2024-10-21",
-   [
-    [
-     290231,
-     "Soumya Khandelwal",
-     "C",
-     "2026-11-27",
-     "2026-11-27",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
   ]
  },
  "MONTH": {
@@ -8832,7 +9019,7 @@
   "openToAll": "2026-11-01",
   "openToAllLabel": "1 Nov",
   "unitCostInr": null,
-  "target": null,
+  "target": 700,
   "daily": [
    {
     "dom": 1,
@@ -8851,13 +9038,13 @@
     "dom": 2,
     "day": "2 Dec",
     "date": "2026-12-02",
-    "signups": 14,
-    "referrers": 14,
-    "onboardings": 9,
-    "activations": 8,
-    "coins": 4,
-    "goldSignups": 14,
-    "firstTimers": 6,
+    "signups": 19,
+    "referrers": 19,
+    "onboardings": 18,
+    "activations": 16,
+    "coins": 8,
+    "goldSignups": 19,
+    "firstTimers": 7,
     "partial": true
    }
   ],
@@ -9343,13 +9530,13 @@
     "day": "2 Dec",
     "date": "2026-12-02",
     "dow": "Wed",
-    "signups": 14,
-    "referrers": 14,
-    "onboardings": 9,
-    "activations": 8,
-    "coins": 4,
-    "goldSignups": 14,
-    "firstTimers": 6,
+    "signups": 19,
+    "referrers": 19,
+    "onboardings": 18,
+    "activations": 16,
+    "coins": 8,
+    "goldSignups": 19,
+    "firstTimers": 7,
     "partial": true
    }
   ],
@@ -9907,11 +10094,11 @@
    "signups": {
     "label": "Referral signups",
     "toDate": 28,
-    "todaySoFar": 14,
+    "todaySoFar": 19,
     "avg7": 28.0,
     "cum": [
      28,
-     42
+     47
     ],
     "straight": 868,
     "run7": 868,
@@ -9936,11 +10123,11 @@
    "firstTimers": {
     "label": "First-time referrers",
     "toDate": 11,
-    "todaySoFar": 6,
+    "todaySoFar": 7,
     "avg7": 11.0,
     "cum": [
      11,
-     17
+     18
     ],
     "straight": 341,
     "run7": 341,
@@ -9965,11 +10152,11 @@
    "onboardings": {
     "label": "Referral onboardings",
     "toDate": 21,
-    "todaySoFar": 9,
+    "todaySoFar": 18,
     "avg7": 21.0,
     "cum": [
      21,
-     30
+     39
     ],
     "straight": 651,
     "run7": 651,
@@ -9994,11 +10181,11 @@
    "activations": {
     "label": "Referral activations",
     "toDate": 16,
-    "todaySoFar": 8,
+    "todaySoFar": 16,
     "avg7": 16.0,
     "cum": [
      16,
-     24
+     32
     ],
     "straight": 496,
     "run7": 496,
@@ -10023,11 +10210,11 @@
    "coins": {
     "label": "First gifts claimed",
     "toDate": 7,
-    "todaySoFar": 4,
+    "todaySoFar": 8,
     "avg7": 7.0,
     "cum": [
      7,
-     11
+     15
     ],
     "straight": 217,
     "run7": 217,
@@ -10052,7 +10239,7 @@
     "label": "Pinned never-referrers, first referral ever",
     "referrers": 12,
     "signups": 12,
-    "onboarded": 7,
+    "onboarded": 8,
     "achieved": 0,
     "coins": 0
    },
@@ -10068,43 +10255,59 @@
    {
     "key": "open_first",
     "label": "Everyone else, first referral ever",
-    "referrers": 5,
-    "signups": 5,
-    "onboarded": 3,
+    "referrers": 6,
+    "signups": 6,
+    "onboarded": 5,
     "achieved": 0,
     "coins": 0
    },
    {
     "key": "open_repeat",
     "label": "Everyone else, repeat referrers",
-    "referrers": 24,
-    "signups": 25,
-    "onboarded": 13,
+    "referrers": 27,
+    "signups": 29,
+    "onboarded": 16,
     "achieved": 1,
-    "coins": 0
+    "coins": 1
    }
   ],
   "tags": [
    {
     "id": 37,
-    "signups": 42,
-    "referrers": 41,
+    "signups": 47,
+    "referrers": 45,
     "name": "moonshot_november_2026",
     "label": "Thailand ladder (suitcase / speaker / Thailand)"
    }
   ],
   "pipeline": {
-   "referrersWaiting": 236,
-   "refereesWaiting": 304,
-   "referrersNoOnboard": 171,
-   "signupsNoOnboard": 183,
-   "coinsTotal": 101,
+   "referrersWaiting": 239,
+   "refereesWaiting": 307,
+   "referrersNoOnboard": 168,
+   "signupsNoOnboard": 180,
+   "coinsTotal": 105,
    "referrersNoCoin": 412,
    "signupsNoCoin": 511,
-   "eventualCoins": 347,
+   "eventualCoins": 351,
    "baseline": 0.52
   },
   "widgetDaily": {
+   "2026-10-29": 1325,
+   "2026-10-30": 1480,
+   "2026-10-31": 1018,
+   "2026-11-19": 2469,
+   "2026-11-20": 2608,
+   "2026-11-21": 1630,
+   "2026-11-22": 1131,
+   "2026-11-23": 2597,
+   "2026-11-24": 2594,
+   "2026-11-25": 2834,
+   "2026-11-26": 2513,
+   "2026-11-27": 2584,
+   "2026-11-28": 1747,
+   "2026-11-29": 1359,
+   "2026-11-30": 3625,
+   "2026-12-01": 4301,
    "2026-11-10": 2621,
    "2026-11-11": 2782,
    "2026-11-12": 2817,
@@ -10114,14 +10317,7 @@
    "2026-11-16": 2819,
    "2026-11-17": 2759,
    "2026-11-18": 2577,
-   "2026-11-28": 1747,
-   "2026-11-29": 1359,
-   "2026-11-30": 3625,
-   "2026-12-01": 4301,
-   "2026-12-02": 2870,
-   "2026-10-29": 1325,
-   "2026-10-30": 1480,
-   "2026-10-31": 1018,
+   "2026-12-02": 3150,
    "2026-11-01": 1533,
    "2026-11-02": 3892,
    "2026-11-03": 3826,
@@ -10130,16 +10326,7 @@
    "2026-11-06": 2912,
    "2026-11-07": 1924,
    "2026-11-08": 1220,
-   "2026-11-09": 2320,
-   "2026-11-19": 2469,
-   "2026-11-20": 2608,
-   "2026-11-21": 1630,
-   "2026-11-22": 1131,
-   "2026-11-23": 2597,
-   "2026-11-24": 2594,
-   "2026-11-25": 2834,
-   "2026-11-26": 2513,
-   "2026-11-27": 2584
+   "2026-11-09": 2320
   }
  },
  "GRID": {
@@ -10265,8 +10452,8 @@
      7
     ],
     "2026-12": [
-     9963,
-     10,
+     10043,
+     11,
      5
     ]
    },
@@ -10362,7 +10549,7 @@
      0
     ],
     "2026-12": [
-     2163,
+     2182,
      2,
      2
     ]
@@ -10459,8 +10646,8 @@
      7
     ],
     "2026-12": [
-     5066,
-     6,
+     5097,
+     7,
      2
     ]
    },
@@ -10556,7 +10743,7 @@
      0
     ],
     "2026-12": [
-     2734,
+     2764,
      2,
      1
     ]
@@ -10653,7 +10840,7 @@
      4
     ],
     "2026-12": [
-     1720,
+     1726,
      10,
      8
     ]
@@ -10750,8 +10937,8 @@
      0
     ],
     "2026-12": [
-     898,
-     3,
+     900,
+     4,
      1
     ]
    },
@@ -10847,7 +11034,7 @@
      0
     ],
     "2026-12": [
-     112,
+     154,
      0,
      0
     ]
@@ -11041,8 +11228,8 @@
      0
     ],
     "2026-12": [
-     3,
-     0,
+     5,
+     1,
      0
     ]
    },
@@ -11138,7 +11325,7 @@
      0
     ],
     "2026-12": [
-     3491,
+     3421,
      6,
      5
     ]
@@ -11235,8 +11422,8 @@
      0
     ],
     "2026-12": [
-     455,
-     1,
+     451,
+     3,
      1
     ]
    },
@@ -11332,7 +11519,7 @@
      0
     ],
     "2026-12": [
-     312,
+     311,
      0,
      0
     ]
@@ -11429,7 +11616,7 @@
      0
     ],
     "2026-12": [
-     7706,
+     7696,
      0,
      0
     ]
@@ -11526,7 +11713,7 @@
      1
     ],
     "2026-12": [
-     1020,
+     1018,
      4,
      2
     ]
@@ -11623,7 +11810,7 @@
      0
     ],
     "2026-12": [
-     653,
+     652,
      3,
      3
     ]
@@ -11720,7 +11907,7 @@
      1
     ],
     "2026-12": [
-     37464,
+     37449,
      1,
      1
     ]
@@ -12011,7 +12198,7 @@
      0
     ],
     "2026-12": [
-     2341,
+     2335,
      0,
      0
     ]
@@ -12108,8 +12295,8 @@
      0
     ],
     "2026-12": [
-     19,
-     1,
+     17,
+     0,
      0
     ]
    },
@@ -12302,8 +12489,8 @@
      4
     ],
     "2026-12": [
-     2618,
-     13,
+     2626,
+     14,
      9
     ]
    },
@@ -12399,8 +12586,8 @@
      0
     ],
     "2026-12": [
-     5,
-     0,
+     7,
+     1,
      0
     ]
    },
@@ -12496,8 +12683,8 @@
      0
     ],
     "2026-12": [
-     767,
-     1,
+     762,
+     3,
      1
     ]
    },
@@ -12593,7 +12780,7 @@
      1
     ],
     "2026-12": [
-     1673,
+     1670,
      7,
      5
     ]
@@ -12787,8 +12974,8 @@
      0
     ],
     "2026-12": [
-     21,
-     1,
+     19,
+     0,
      0
     ]
    }
@@ -13336,8 +13523,8 @@
     "day": "30 Nov",
     "dow": "Mon",
     "cSignups": 3,
-    "iSignups": 16,
-    "uSignups": 8,
+    "iSignups": 17,
+    "uSignups": 7,
     "cOnboardings": 3,
     "cActivations": 1,
     "cReferrers": 3,
@@ -13360,9 +13547,9 @@
     "day": "2 Dec",
     "dow": "Wed",
     "cSignups": 1,
-    "iSignups": 10,
-    "uSignups": 3,
-    "cOnboardings": 1,
+    "iSignups": 14,
+    "uSignups": 4,
+    "cOnboardings": 2,
     "cActivations": 2,
     "cReferrers": 1,
     "partial": true
@@ -13386,9 +13573,9 @@
     "date": "2026-12-02",
     "day": "2 Dec",
     "cSignups": 1,
-    "iSignups": 10,
-    "uSignups": 3,
-    "cOnboardings": 1,
+    "iSignups": 14,
+    "uSignups": 4,
+    "cOnboardings": 2,
     "cActivations": 2,
     "cReferrers": 1,
     "partial": true
@@ -13590,23 +13777,23 @@
    {
     "ym": "2026-12",
     "month": "Dec 26",
-    "cOnboardings": 5,
-    "pvt": 5,
+    "cOnboardings": 6,
+    "pvt": 6,
     "llp": 0,
     "partnership": 0,
-    "refOnboardings": 30,
+    "refOnboardings": 39,
     "cActivations": 5,
     "cSignups": 7,
     "firstN": 4,
-    "share": 16.7,
-    "allCompanyOnboardings": 47,
-    "refShareOfCompany": 10.6,
+    "share": 15.4,
+    "allCompanyOnboardings": 52,
+    "refShareOfCompany": 11.5,
     "partial": true
    }
   ],
   "proj": {
    "toDate": 4,
-   "todaySoFar": 1,
+   "todaySoFar": 2,
    "fullDays": 1,
    "daysInMonth": 31,
    "daysLeft": 30,
@@ -13616,7 +13803,7 @@
    "high": 240,
    "straight": 124,
    "avg7": 3.43,
-   "neededPerDay": 3.3,
+   "neededPerDay": 3.2,
    "prev": [
     {
      "month": "Sep 26",
@@ -13640,21 +13827,21 @@
     "key": "C",
     "label": "Company referees",
     "signups": 270,
-    "onboarded": 244,
+    "onboarded": 245,
     "activated": 120,
-    "obRate": 90.4,
-    "actRate": 49.2,
+    "obRate": 90.7,
+    "actRate": 49.0,
     "signupToAct": 44.4
    },
    {
     "key": "I",
     "label": "Individual referees",
-    "signups": 1709,
-    "onboarded": 1308,
-    "activated": 683,
-    "obRate": 76.5,
-    "actRate": 52.2,
-    "signupToAct": 40.0
+    "signups": 1710,
+    "onboarded": 1310,
+    "activated": 691,
+    "obRate": 76.6,
+    "actRate": 52.7,
+    "signupToAct": 40.4
    }
   ],
   "cohortWindow": "Sep 26 to Nov 26",
@@ -13662,8 +13849,8 @@
    {
     "bt": "Sole prop",
     "code": "SP",
-    "referrers": 531,
-    "signups": 962,
+    "referrers": 532,
+    "signups": 963,
     "cSignups": 85,
     "cReferrers": 77,
     "cShare": 8.8
@@ -13671,8 +13858,8 @@
    {
     "bt": "Freelancer",
     "code": "F",
-    "referrers": 566,
-    "signups": 1085,
+    "referrers": 567,
+    "signups": 1088,
     "cSignups": 79,
     "cReferrers": 61,
     "cShare": 7.3
@@ -13690,10 +13877,10 @@
     "bt": "LLP",
     "code": "LLP",
     "referrers": 55,
-    "signups": 87,
+    "signups": 88,
     "cSignups": 18,
     "cReferrers": 18,
-    "cShare": 20.7
+    "cShare": 20.5
    },
    {
     "bt": "Partnership",
@@ -13730,9 +13917,9 @@
     "cSignups": 23,
     "referrers": 120,
     "cReferrers": 21,
-    "onboarded": 98,
+    "onboarded": 99,
     "cOnboarded": 20,
-    "activated": 7,
+    "activated": 9,
     "cActivated": 2,
     "cShare": 15.0,
     "cPerDay": 2.88,
@@ -13740,17 +13927,17 @@
    },
    "post": {
     "days": 2,
-    "signups": 42,
+    "signups": 47,
     "cSignups": 7,
-    "referrers": 41,
+    "referrers": 45,
     "cReferrers": 7,
-    "onboarded": 23,
+    "onboarded": 29,
     "cOnboarded": 5,
     "activated": 1,
     "cActivated": 1,
-    "cShare": 16.7,
+    "cShare": 14.9,
     "cPerDay": 3.5,
-    "perDay": 21.0
+    "perDay": 23.5
    }
   },
   "refPoints": {
@@ -13856,6 +14043,12 @@
     0,
     null
    ],
+   "264120": [
+    0,
+    0,
+    0,
+    null
+   ],
    "770": [
     1,
     0,
@@ -13926,7 +14119,7 @@
     0,
     0,
     0,
-    null
+    "I"
    ],
    "211342": [
     0,
@@ -14021,6 +14214,12 @@
    "202254": [
     2,
     2,
+    0,
+    null
+   ],
+   "170265": [
+    0,
+    0,
     0,
     null
    ],
@@ -14222,6 +14421,12 @@
     0,
     null
    ],
+   "197112": [
+    0,
+    0,
+    0,
+    null
+   ],
    "39713": [
     0,
     0,
@@ -14382,7 +14587,7 @@
     0,
     0,
     0,
-    null
+    "I"
    ],
    "290190": [
     0,
@@ -14523,6 +14728,12 @@
     null
    ],
    "239289": [
+    0,
+    0,
+    0,
+    null
+   ],
+   "285220": [
     0,
     0,
     0,
@@ -15036,7 +15247,7 @@
     "first": false,
     "bt": "Freelancer",
     "name": "Rajeev Ranjan Sharma",
-    "campaignSignups": 8
+    "campaignSignups": 9
    },
    {
     "id": 291,
@@ -15373,10 +15584,10 @@
     "landed": 273
    },
    "2026-12-02": {
-    "home": 1681,
-    "refPage": 188,
-    "copy": 34,
-    "landed": 92
+    "home": 1926,
+    "refPage": 218,
+    "copy": 42,
+    "landed": 110
    }
   },
   "stale": false,
