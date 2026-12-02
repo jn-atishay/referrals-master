@@ -46,7 +46,7 @@ const { ComposedChart, Bar, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Ca
 
 // ============================================================================
 // DATA
-// Everything comes from data.json (loaded into D before this runs). scripts/refresh.py rebuilds it every three hours and on request;
+// Everything comes from data.json (loaded into D before this runs). scripts/refresh.py rebuilds it every hour from 9:00 to 23:00 IST and on request;
 // the notes inside it are written by the scheduled Claude job. Nothing in this file holds data.
 // ============================================================================
 
@@ -1669,7 +1669,7 @@ function Yesterday({ T, go }) {
       </section>
 
       {today && <section>
-        <div className="sechead"><h2>Today so far, {today.day}</h2><span className="note">Not a full day. For a rough check only; data refreshes every three hours from 9 am to 9 pm, or when someone presses Refresh data.</span></div>
+        <div className="sechead"><h2>Today so far, {today.day}</h2><span className="note">Not a full day. For a rough check only; data refreshes every hour from 9 am to 11 pm, or when someone presses Refresh data.</span></div>
         <div className="strip">
           {[["signups", "signups"], ["onboardings", "onboarded"], ["cOnboardings", "company onboardings"], ["refPage", "opened the referral page"], ["copy", "copied their link"]]
             .map(([k, l]) => <span key={k}><b>{today[k] === null || today[k] === undefined ? "n/a" : fmt(today[k])}</b> {l}</span>)}
@@ -2478,7 +2478,7 @@ function Freshness() {
   const ms = SNAPSHOT.asOfIso ? Date.parse(SNAPSHOT.asOfIso) : NaN;
   const age = isFinite(ms) ? (now - ms) / 60000 : null;
   const txt = age === null ? "" : age < 2 ? "just now" : age < 60 ? `${Math.round(age)} min ago` : age < 48 * 60 ? `${Math.round(age / 60)} h ago` : `${Math.round(age / 1440)} days ago`;
-  const cls = age === null ? "" : age > 24 * 60 ? " old" : age > 3.5 * 60 ? " stale" : "";
+  const cls = age === null ? "" : age > 24 * 60 ? " old" : age > 1.5 * 60 ? " stale" : "";
   return <span className={`fresh${cls}`} title={`Data as of ${SNAPSHOT.asOf}`}><i />Updated {SNAPSHOT.asOf.replace(/^\d+ \w+ \d+, /, "")}{txt ? `, ${txt}` : ""}</span>;
 }
 
@@ -2534,7 +2534,7 @@ function MilestoneDashboard() {
         {(view === "yesterday" || view === "details") && <HowTo />}
 
         <footer>
-          Refreshed every three hours from 9 am to 9 pm IST, and on request, from Metabase and Mixpanel; the last refresh was {SNAPSHOT.asOf}. A referral counts as activated on the referee's first settled payment. A company is a Pvt Ltd, LLP or Partnership. Internal ids 2, 3, 4, 14, the affiliate referrer 38679 and any flagged referrers are excluded from campaign numbers. Monthly onboarding counts against target include every referral onboarding, flagged referrers included. Share rate is the share of exporters with a settled payment in the period who also referred in it.
+          Refreshed every hour from 9 am to 11 pm IST, and on request, from Metabase and Mixpanel; the last refresh was {SNAPSHOT.asOf}. A referral counts as activated on the referee's first settled payment. A company is a Pvt Ltd, LLP or Partnership. Internal ids 2, 3, 4, 14, the affiliate referrer 38679 and any flagged referrers are excluded from campaign numbers. Monthly onboarding counts against target include every referral onboarding, flagged referrers included. Share rate is the share of exporters with a settled payment in the period who also referred in it.
         </footer>
       </div>
     </div>
