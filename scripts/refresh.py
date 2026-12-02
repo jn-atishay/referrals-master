@@ -83,27 +83,37 @@ def ssl_context():
     return ctx
 
 
+MP_WAIT_BUDGET = 120  # seconds a whole run may spend waiting on a busy Mixpanel; after that, Mixpanel calls fail fast
+
+
 class Sources:
     def __init__(self, creds):
         self.c = creds
         self.ctx = ssl_context()
+        self.mp_waited = 0
+        self.mp_busy = False
 
     def _get(self, req, timeout):
         """Retry once on any error. When Mixpanel says it is busy (429, or the 403 it sometimes sends when rate limited),
         wait about a minute and try again, up to three tries, instead of giving up."""
-        last, busy_waits = None, 0
-        attempt = 0
+        last, attempt = None, 0
+        is_mp = "mixpanel.com" in req.full_url
+        if is_mp and self.mp_busy:
+            raise RuntimeError(f"{req.full_url.split('?')[0]}: skipped, Mixpanel was busy earlier in this run")
         while attempt < 2:
             try:
                 with urllib.request.urlopen(req, timeout=timeout, context=self.ctx) as r:
                     return json.load(r)
             except urllib.error.HTTPError as e:
                 last = e
-                if e.code in (429, 403) and "mixpanel.com" in req.full_url and busy_waits < 3:
-                    busy_waits += 1
-                    wait = int(e.headers.get("Retry-After") or 0) or 65
-                    print(f"Mixpanel busy (HTTP {e.code}), waiting {min(wait, 120)}s", file=sys.stderr)
-                    time.sleep(min(wait, 120))
+                if e.code in (429, 403) and is_mp:
+                    wait = min(int(e.headers.get("Retry-After") or 0) or 60, MP_WAIT_BUDGET - self.mp_waited)
+                    if wait <= 0:
+                        self.mp_busy = True   # out of budget: the rest of this run keeps the previous Mixpanel numbers
+                        break
+                    self.mp_waited += wait
+                    print(f"Mixpanel busy (HTTP {e.code}), waiting {wait}s", file=sys.stderr)
+                    time.sleep(wait)
                     continue
                 attempt += 1
             except Exception as e:  # noqa: BLE001
