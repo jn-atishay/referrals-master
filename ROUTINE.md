@@ -1,6 +1,6 @@
 # Hourly refresh: routine prompt
 
-This whole file is the prompt for the scheduled job (launchd runs `claude -p "$(cat ROUTINE.md)"` in this repository every hour).
+This whole file is the prompt for the scheduled job (launchd runs `claude -p "$(cat ROUTINE.md)"` in this repository at 9:00, 12:00, 15:00, 18:00 and 21:00 IST, and when someone presses Refresh data on the dashboard).
 
 ---
 

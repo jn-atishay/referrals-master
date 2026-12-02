@@ -1,6 +1,6 @@
 # Skydo referrals dashboard
 
-Live at https://jn-atishay.github.io/referrals-master/ (repository `jn-atishay/referrals-master`). A static page (`index.html`) that renders everything from `data.json`. An hourly job on a Mac rebuilds `data.json` from Metabase and Mixpanel and pushes it; GitHub Pages serves the latest commit.
+Live at https://jn-atishay.github.io/referrals-master/ (repository `jn-atishay/referrals-master`). A static page (`index.html`) that renders everything from `data.json`. A job on a Mac rebuilds `data.json` from Metabase and Mixpanel and pushes it, at 9:00, 12:00, 15:00, 18:00 and 21:00 IST and whenever someone presses **Refresh data** on the page; GitHub Pages serves the latest commit.
 
 The page has four main tabs and a Details section.
 
@@ -30,12 +30,15 @@ Old links keep working: `#overview` opens Trends, `#daily` opens Yesterday, `#mi
 ## How a refresh works
 1. `python3 scripts/refresh.py` pulls the numbers. Credentials come from environment variables (`METABASE_URL`, `METABASE_API_KEY`, `MIXPANEL_USER`, `MIXPANEL_SECRET`, `MIXPANEL_PROJECT`) or, failing that, from the Metabase and Mixpanel MCP entries in the Claude Desktop config on the same machine. Nothing is stored in this repository.
 2. The scheduled Claude job writes `raw/notes.json` from `raw/summary.json`, merges it with `--notes-only`, runs the validator, commits `data.json` and pushes.
-3. GitHub Pages rebuilds within a minute. The page shows "Updated ... ago" in the top bar and turns amber after three hours without a refresh.
+3. GitHub Pages rebuilds within a minute. The page shows "Updated ... ago" in the top bar and turns amber after three and a half hours without a refresh.
+
+## Refresh data button
+The button opens the `Refresh data` workflow (`.github/workflows/request-refresh.yml`) on GitHub; pressing **Run workflow** there records a request and does nothing else. On the Mac, launchd job `com.atishay.milestone-refresh-request` runs `~/code/milestone-refresh-request.sh` every two minutes: when it sees a new run of that workflow it starts `~/code/milestone-refresh.sh`, the same script the schedule uses. A lock (`logs/.refresh.lock`) keeps two refreshes from overlapping. The page notices the request through GitHub's public API and reloads itself when the new `data.json` lands. No credentials leave the Mac, so the Mac has to be awake and online. Requests and skipped runs are logged in `logs/refresh.log`.
 
 ## One-time setup
 1. Create a repository, add these files and push. Settings > Pages > Deploy from branch > main, folder `/ (root)`.
 2. Install the Metabase and Mixpanel MCP servers in Claude Desktop on the machine that will run the job, or export the five environment variables.
-3. Schedule `claude -p "$(cat ROUTINE.md)"` hourly from the repository folder (the launchd job on the current machine logs to `logs/refresh.log`). Run it once by hand and check the result before trusting the schedule.
+3. Schedule `claude -p "$(cat ROUTINE.md)"` every three hours from the repository folder (the launchd job on the current machine logs to `logs/refresh.log`). Run it once by hand and check the result before trusting the schedule.
 
 ## Privacy
 GitHub Pages sites are public unless the organisation has GitHub Enterprise Cloud with private Pages. Anyone with the link can see campaign metrics, targets, exporter ids and, when `show_customer_names` is true, referrer names. The validator refuses emails and phone numbers.

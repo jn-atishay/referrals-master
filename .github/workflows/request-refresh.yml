@@ -1,0 +1,13 @@
+# The "Refresh data" button on the dashboard opens this workflow's page on GitHub.
+# Running it does nothing here: the Mac that owns the refresh watches for new runs of this
+# workflow (every two minutes) and starts a data refresh when it sees one. No credentials
+# leave the Mac.
+name: Refresh data
+on:
+  workflow_dispatch:
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Refresh requested by ${{ github.actor }}. The Mac picks this up within two minutes; new numbers land on the dashboard about ten minutes later, if the Mac is awake and online."
