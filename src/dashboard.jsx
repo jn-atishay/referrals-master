@@ -359,6 +359,11 @@ html, body { background: var(--page); margin: 0; }
 .app .subnav::-webkit-scrollbar { display: none; }
 .app .subnav button { font: inherit; font-size: 12.5px; padding: 4px 11px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; cursor: pointer; color: var(--ink2); white-space: nowrap; }
 .app .subnav button.on { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.app .stat .bcmp { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 12px; }
+.app .stat .brow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: baseline; }
+.app .stat .brow .bn { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app .stat .brow .bv { color: var(--ink2); font-variant-numeric: tabular-nums; text-align: right; }
+.app .stat .brow .delta { font-size: 11.5px; text-align: right; min-width: 58px; }
 .app .picker { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-top: 16px; }
 .app .picker.closed { padding: 0; }
 .app .picktoggle { display: flex; width: 100%; align-items: baseline; gap: 10px; font: inherit; font-size: 13.5px; text-align: left; background: none; border: none; color: var(--ink); cursor: pointer; padding: 0; }
@@ -1597,12 +1602,25 @@ function summarize(rows) {
     full.forEach((r) => { const v = r[k], t = normalDay(r, k); if (isNum(v) && t !== null) { a += v; n += t; c += 1; } });
     return c ? { a, n, c, d: chg(a, n) } : { a: null, n: null, c: 0, d: null };
   };
+  const bday = (b, r) => (isWeekend(r) ? b.we : b.wd) || {};
+  // A baseline over the same full days, counting only days where the picked number exists (Mixpanel can be missing).
   const base = (b, k) => {
     let s = 0, c = 0;
-    full.forEach((r) => { const v = (isWeekend(r) ? b.we : b.wd) || {}; if (isNum(v[k])) { s += v[k]; c += 1; } });
+    full.forEach((r) => { const v = bday(b, r); if (isNum(r[k]) && isNum(v[k])) { s += v[k]; c += 1; } });
     return c ? s : null;
   };
-  return { rows, full, tot, cmp, base };
+  const ftot = (k) => { const vs = full.map((r) => r[k]).filter(isNum); return vs.length ? vs.reduce((a, b) => a + b, 0) : null; };
+  // A conversion rate over the picked days (today included: a ratio works on a part day), and the same rate for a baseline over the same kinds of day.
+  const rate = (n, dn, b) => {
+    let a = 0, z = 0, c = 0;
+    rows.forEach((r) => {
+      if (!isNum(r[n]) || !isNum(r[dn])) return;
+      const x = b ? bday(b, r)[n] : r[n], y = b ? bday(b, r)[dn] : r[dn];
+      if (isNum(x) && isNum(y)) { a += x; z += y; c += 1; }
+    });
+    return c && z ? a / z : null;
+  };
+  return { rows, full, tot, cmp, base, ftot, rate };
 }
 
 const STEPS = [
@@ -1614,6 +1632,34 @@ const STEPS = [
   { k: "onboardings", label: "Friends onboarded", sub: "first referrer only", conv: ["signups", "of signups"] },
   { k: "cOnboardings", label: "of which companies", sub: "Pvt Ltd, LLP, Partnership", conv: ["onboardings", "of onboardings"], indent: true },
 ];
+// Conversion rates compared with the three baselines. Daily ratios, so they differ from Mixpanel's same-session funnels.
+const RATES = [
+  { n: "refPage", dn: "home", label: "App to referral page", sub: "referral page visitors / app visitors" },
+  { n: "copy", dn: "refPage", label: "Referral page to copied link", sub: "people copying / referral page visitors" },
+  { n: "landed", dn: "copy", label: "Link opens per person who copied", sub: "friends opening a link / people copying", ratio: true },
+  { n: "signups", dn: "landed", label: "Link opens to signups", sub: "friends signing up / link opens" },
+  { n: "onboardings", dn: "signups", label: "Signups to onboarded", sub: "friends onboarded / friends signed up" },
+  { n: "cOnboardings", dn: "onboardings", label: "Onboardings that are companies", sub: "Pvt Ltd, LLP, Partnership" },
+];
+const BASE_SHORT = { milestone: "iPhone", gifts: "1 gift", none: "No gift" };
+const lc = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+const the = (t) => (/ladder$/i.test(t) ? `the ${t}` : lc(t));
+const rateTxt = (v, ratio) => (v === null || v === undefined ? "n/a" : ratio ? v.toFixed(2) : `${(100 * v).toFixed(1)}%`);
+const rateGap = (v, b, ratio) => (v === null || b === null || v === undefined || b === undefined ? null : ratio ? chg(v, b) : 100 * (v - b));
+
+function BaseTile({ label, value, hero, cmps, sub }) {
+  return (
+    <div className="stat">
+      <span className="lab">{label}</span>
+      <div className={`val${hero ? " hero" : ""}`}><span>{value}</span></div>
+      {cmps && <div className="bcmp">{cmps.map(([name, b, dlt]) => (
+        <div key={name} className="brow"><span className="bn">{name}</span><span className="bv">{one(b)}</span><Delta v={dlt} /></div>
+      ))}</div>}
+      {sub && <span className="sub">{sub}</span>}
+    </div>
+  );
+}
+
 const convTxt = (get, s) => {
   if (!s.conv) return "";
   const [den, word, ratio] = s.conv; const a = get(s.k), b = get(den);
@@ -1742,7 +1788,17 @@ function Period({ T, go, kind }) {
   if (single && kind === "week" && u0.partial) period = "the same days of a normal week";
   const sc = S.cmp("signups");
   const what = kind === "day" ? (single ? "day" : "stretch") : (single ? "week" : "stretch");
-  const verdict = sc.d === null ? (S.full.length ? "Nothing earlier to compare with" : "Today is not over yet") : sc.d > 15 ? `A strong ${what}` : sc.d < -15 ? `A slow ${what}` : `A normal ${what}`;
+  // The three baselines decide the verdict: where the picked signups sit among them.
+  const fs = S.ftot("signups");
+  const bs = bases.map((b) => ({ ...b, v: S.base(b, "signups") })).filter((b) => b.v !== null);
+  const lead = bs[0] || null, leadD = lead && fs !== null ? chg(fs, lead.v) : null;
+  const ranked = bs.slice().sort((x, y) => y.v - x.v), above = ranked.filter((b) => fs >= b.v);
+  const verdict = fs === null || !bs.length ? (S.full.length ? "Nothing to compare with" : "Today is not over yet")
+    : above.length === ranked.length ? `Ahead of all ${ranked.length} baselines`
+    : !above.length ? `Behind all ${ranked.length} baselines`
+    : `Behind ${the(ranked[ranked.length - above.length - 1].label)}, ahead of ${above.map((b) => the(b.label)).join(" and ")}`;
+  const dayKind = allWeekend ? (S.full.length === 1 ? "weekend day" : "weekend days") : noWeekend ? (S.full.length === 1 ? "weekday" : "weekdays") : "days";
+  const againstTxt = bs.length && fs !== null ? `, against ${bs.map((b, i) => `${one(b.v)} ${i === 0 ? (S.full.length === 1 ? `on an average ${b.label} ${dayKind}` : `over the same days of the ${b.label}`) : `with ${lc(b.label)}`}`).join(", ").replace(/, ([^,]*)$/, " and $1")}` : "";
   const vs = (k) => { const c = S.cmp(k); return c.n === null ? "" : `${c.a > c.n ? "above" : c.a < c.n ? "below" : "level with"} the ${one(c.n)} of ${period}`; };
   const firstT = S.tot("firstTimers"), refDays = S.tot("referrers");
 
@@ -1777,20 +1833,21 @@ function Period({ T, go, kind }) {
       <div className="pagehead" style={{ paddingTop: 18 }}>
         <div>
           <h2 style={{ fontSize: 18 }}>{title}</h2>
-          <p className="lede"><b>{verdict}.</b> {fmt(S.tot("signups"))} friends signed up from {distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers{sc.n !== null ? `, ${vs("signups")}` : ""}. {fmt(S.tot("onboardings"))} onboarded{S.tot("cOnboardings") ? `, ${fmt(S.tot("cOnboardings"))} of them companies` : ", none of them companies"}{hasFunnel ? `, and ${fmt(S.tot("copy"))} people copied their referral link` : ""}.{hasToday && S.full.length ? " Today is not over, so it is left out of the comparison." : ""}</p>
+          <p className="lede"><b>{verdict}.</b> {fmt(S.tot("signups"))} friends signed up from {distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers{againstTxt}. {fmt(S.tot("onboardings"))} onboarded{S.tot("cOnboardings") ? `, ${fmt(S.tot("cOnboardings"))} of them companies` : ", none of them companies"}{hasFunnel ? `, and ${fmt(S.tot("copy"))} people copied their referral link` : ""}.{hasToday && S.full.length ? " Today is not over, so it is left out of the comparison." : ""}</p>
         </div>
-        <div className="count"><span className={`pill big ${tone(sc.d)}`}>{sc.d === null ? "no comparison" : `${sc.d > 0 ? "+" : ""}${sc.d.toFixed(0)}% vs normal`}</span></div>
+        <div className="count"><span className={`pill big ${tone(leadD)}`}>{leadD === null ? "no comparison" : `${leadD > 0 ? "+" : ""}${leadD.toFixed(0)}% vs ${lead.label}`}</span></div>
       </div>
 
       <section className="first">
         <div className="stats">
           {tiles.map(([k, label, extra], i) => {
-            const c = S.cmp(k), t = S.tot(k);
-            const bits = [c.n !== null ? `normal ${one(c.n)}` : hasToday && !S.full.length ? "no normal for a day still running" : null, perDay && t !== null ? `${one(perDay(k))} a day` : null, extra].filter(Boolean);
-            return <Stat key={k} T={T} label={label} value={fmt(t)} hero={i === 0} delta={c.n === null ? undefined : c.d} deltaGood sub={bits.join(". ")} />;
+            const c = S.cmp(k), t = S.tot(k), ft = S.ftot(k);
+            const cmps = S.full.length && ft !== null ? bases.map((b) => { const bv = S.base(b, k); return [BASE_SHORT[b.key] || b.label, bv, bv === null ? null : chg(ft, bv)]; }) : null;
+            const bits = [!cmps && hasToday ? "no baseline for a day still running" : null, perDay && t !== null ? `${one(perDay(k))} a day` : null, c.n !== null ? `last 4 weeks ${one(c.n)}` : null, extra].filter(Boolean);
+            return <BaseTile key={k} label={label} value={fmt(t)} hero={i === 0} cmps={cmps} sub={bits.join(". ")} />;
           })}
         </div>
-        <p className="note" style={{ marginTop: 10 }}>Normal means the same weekdays in the four weeks before each {kind === "day" ? "day" : "week"}, so a Saturday is compared with Saturdays: weekends run at roughly a third of a weekday.{hasToday ? " Today is still running and is left out of every comparison on this page." : ""}</p>
+        <p className="note" style={{ marginTop: 10 }}>Each baseline is that period's average weekday or weekend day, matched to the {S.full.length === 1 ? "day" : "days"} you picked, so a Sunday is compared with a baseline Sunday: weekends run at roughly a third of a weekday. {bases.map((b) => `${b.label}: ${b.period}`).join(". ")}.{hasToday ? " Today is still running and is left out of the number comparisons." : ""}</p>
       </section>
 
       <section>
@@ -1799,42 +1856,71 @@ function Period({ T, go, kind }) {
           <span className="note">Where the {what} was won or lost. The first four steps come from Mixpanel, the rest from the database. Mass referrers are left out.{FUNNEL && FUNNEL.stale ? " Mixpanel did not answer on the last refresh, so the top four rows may be from the one before." : ""}</span>
         </div>
         <div className="tablewrap short">
-          <table className="projtable" style={{ minWidth: 860 }}>
+          <table className="projtable" style={{ minWidth: 760 }}>
             <thead>
               <tr>
-                <th>Step</th><th className="num">{single ? (kind === "day" ? u0.label : "This week") : "Picked"}</th><th className="num">Normal</th><th style={{ paddingLeft: 18 }}>Against normal</th><th>Conversion from the step above</th>
+                <th>Step</th><th className="num">{single ? (kind === "day" ? u0.label : "This week") : "Picked"}</th>
                 {bases.map((b) => <th key={b.key} className="num" title={`${b.period}: the average weekday and weekend day, over the same full days`}>{b.label}</th>)}
+                <th className="num" title="The same weekdays in the four weeks before">Last 4 weeks</th>
               </tr>
             </thead>
             <tbody>
               {STEPS.map((s) => {
-                const v = S.tot(s.k), c = S.cmp(s.k);
+                const v = S.tot(s.k), fv = S.ftot(s.k), c = S.cmp(s.k);
                 return (
                   <tr key={s.k}>
                     <td className={s.indent ? "indent" : ""}>{s.label}<small style={{ display: "block", color: "var(--muted)", fontSize: 11.5 }}>{s.sub}</small></td>
                     <td className="num"><b>{fmt(v)}</b></td>
-                    <td className="num">{one(c.n)}</td>
-                    <td style={{ paddingLeft: 18 }}><Delta v={c.d} /></td>
-                    <td style={{ whiteSpace: "normal" }}>{convTxt(S.tot, s)}{convTxt((k) => S.cmp(k).n, s) ? <span className="muted"> · normally {convTxt((k) => S.cmp(k).n, s).replace(/ (of|per) .*/, "")}</span> : null}</td>
-                    {bases.map((b) => <td key={b.key} className="num">{one(S.base(b, s.k))}</td>)}
+                    {bases.map((b) => { const bv = S.base(b, s.k); return <td key={b.key} className="num">{one(bv)} {bv !== null && fv !== null ? <Delta v={chg(fv, bv)} /> : null}</td>; })}
+                    <td className="num muted">{one(c.n)} {c.n !== null ? <Delta v={c.d} /> : null}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-        <p className="note" style={{ marginTop: 8 }}>The last {bases.length} columns are what the same {S.full.length === 1 ? "day" : `${S.full.length} full days`} looked like in three earlier periods, using their average {allWeekend ? "weekend day" : noWeekend ? "weekday" : "weekday and weekend day"}: {bases.map((b) => `${b.label} (${b.period})`).join(", ")}. They tell you whether the campaign is running hotter than the iPhone ladder, the single-gift months or no gift at all. A friend's signup or onboarding can come from a link copied days earlier, so read the conversions as a trend, not an exact rate.</p>
+        <p className="note" style={{ marginTop: 8 }}>Each baseline column is what the same {S.full.length === 1 ? "day" : `${S.full.length} full days`} looked like in that period, using its average {allWeekend ? "weekend day" : noWeekend ? "weekday" : "weekday and weekend day"}; the arrow is how far the {what} you picked is above or below it.{hasToday ? " Today is left out of the arrows." : ""} Last 4 weeks is the same weekdays in the four weeks before, for the recent trend.</p>
+      </section>
+
+      <section>
+        <div className="sechead">
+          <h2>Conversion, step to step</h2>
+          <span className="note">The same rates for the {what} you picked and each baseline, worked out the same way, so they compare like for like. Arrows are percentage points (for link opens per person, percent).</span>
+        </div>
+        <div className="tablewrap short">
+          <table className="projtable" style={{ minWidth: 760 }}>
+            <thead>
+              <tr>
+                <th>Step</th><th className="num">{single ? (kind === "day" ? u0.label : "This week") : "Picked"}</th>
+                {bases.map((b) => <th key={b.key} className="num">{b.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {RATES.map((r) => {
+                const v = S.rate(r.n, r.dn);
+                return (
+                  <tr key={r.n}>
+                    <td>{r.label}<small style={{ display: "block", color: "var(--muted)", fontSize: 11.5 }}>{r.sub}</small></td>
+                    <td className="num"><b>{rateTxt(v, r.ratio)}</b></td>
+                    {bases.map((b) => { const bv = S.rate(r.n, r.dn, b); const g = rateGap(v, bv, r.ratio); return <td key={b.key} className="num">{rateTxt(bv, r.ratio)} {g !== null ? <Delta v={g} suffix={r.ratio ? "%" : " pts"} /> : null}</td>; })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="note" style={{ marginTop: 8 }}>These are ratios of the day's totals, not Mixpanel's same-session funnels, so the first three rates read higher than the funnels on the Mixpanel board; the comparison with each baseline is fair because both sides are worked out the same way. A friend's signup or onboarding can come from a link copied days earlier, so read the lower rates as a trend, not an exact rate.</p>
       </section>
 
       {chosen.length > 1 && <section>
-        <div className="sechead"><h2>{kind === "day" ? "Day by day" : "Week by week"}</h2><span className="note">The {kind === "day" ? "days" : "weeks"} you picked. Arrows compare signups with normal. * still running.</span></div>
-        <div className="tablewrap short"><table className="projtable" style={{ minWidth: 720 }}>
-          <thead><tr><th>{kind === "day" ? "Day" : "Week"}</th>{hasFunnel && <th className="num">Referral page</th>}{hasFunnel && <th className="num">Copied link</th>}<th className="num">Signups</th><th>vs normal</th><th className="num">Company</th><th className="num">First-timers</th><th className="num">Onboarded</th><th className="num">Company</th></tr></thead>
+        <div className="sechead"><h2>{kind === "day" ? "Day by day" : "Week by week"}</h2><span className="note">The {kind === "day" ? "days" : "weeks"} you picked. Arrows compare signups with each baseline. * still running.</span></div>
+        <div className="tablewrap short"><table className="projtable" style={{ minWidth: 900 }}>
+          <thead><tr><th>{kind === "day" ? "Day" : "Week"}</th>{hasFunnel && <th className="num">Referral page</th>}{hasFunnel && <th className="num">Copied link</th>}<th className="num">Signups</th>{bases.map((b) => <th key={b.key}>vs {b.label}</th>)}<th className="num">Company</th><th className="num">First-timers</th><th className="num">Onboarded</th><th className="num">Company</th></tr></thead>
           <tbody>
             {unitRows.slice().reverse().map(({ key, label, dow, s }) => (
-              <tr key={key}><td>{label} {dow && <span style={{ color: "var(--muted)" }}>{dow}</span>}</td>{hasFunnel && <td className="num">{fmt(s.tot("refPage"))}</td>}{hasFunnel && <td className="num">{fmt(s.tot("copy"))}</td>}<td className="num">{fmt(s.tot("signups"))}</td><td><Delta v={s.cmp("signups").d} /></td><td className="num">{fmt(s.tot("cSignups"))}</td><td className="num">{fmt(s.tot("firstTimers"))}</td><td className="num">{fmt(s.tot("onboardings"))}</td><td className="num">{fmt(s.tot("cOnboardings"))}</td></tr>
+              <tr key={key}><td>{label} {dow && <span style={{ color: "var(--muted)" }}>{dow}</span>}</td>{hasFunnel && <td className="num">{fmt(s.tot("refPage"))}</td>}{hasFunnel && <td className="num">{fmt(s.tot("copy"))}</td>}<td className="num">{fmt(s.tot("signups"))}</td>{bases.map((b) => { const bv = s.base(b, "signups"), fv = s.ftot("signups"); return <td key={b.key}>{bv !== null && fv !== null ? <Delta v={chg(fv, bv)} /> : <span className="muted">n/a</span>}</td>; })}<td className="num">{fmt(s.tot("cSignups"))}</td><td className="num">{fmt(s.tot("firstTimers"))}</td><td className="num">{fmt(s.tot("onboardings"))}</td><td className="num">{fmt(s.tot("cOnboardings"))}</td></tr>
             ))}
-            <tr className="hl"><td><b>Total</b></td>{hasFunnel && <td className="num"><b>{fmt(S.tot("refPage"))}</b></td>}{hasFunnel && <td className="num"><b>{fmt(S.tot("copy"))}</b></td>}<td className="num"><b>{fmt(S.tot("signups"))}</b></td><td><Delta v={sc.d} /></td><td className="num"><b>{fmt(S.tot("cSignups"))}</b></td><td className="num"><b>{fmt(firstT)}</b></td><td className="num"><b>{fmt(S.tot("onboardings"))}</b></td><td className="num"><b>{fmt(S.tot("cOnboardings"))}</b></td></tr>
+            <tr className="hl"><td><b>Total</b></td>{hasFunnel && <td className="num"><b>{fmt(S.tot("refPage"))}</b></td>}{hasFunnel && <td className="num"><b>{fmt(S.tot("copy"))}</b></td>}<td className="num"><b>{fmt(S.tot("signups"))}</b></td>{bases.map((b) => { const bv = S.base(b, "signups"); return <td key={b.key}>{bv !== null && fs !== null ? <Delta v={chg(fs, bv)} /> : <span className="muted">n/a</span>}</td>; })}<td className="num"><b>{fmt(S.tot("cSignups"))}</b></td><td className="num"><b>{fmt(firstT)}</b></td><td className="num"><b>{fmt(S.tot("onboardings"))}</b></td><td className="num"><b>{fmt(S.tot("cOnboardings"))}</b></td></tr>
           </tbody>
         </table></div>
       </section>}
@@ -1896,7 +1982,7 @@ function Period({ T, go, kind }) {
           <div>
             <div className="sechead"><h2>Go deeper</h2><span className="note">When the numbers raise a question.</span></div>
             <div className="live" style={{ gridTemplateColumns: "1fr" }}>
-              <button className="livecard" onClick={() => go(kind === "day" ? "weekly" : "daily")}><div><b>{kind === "day" ? "How do the weeks compare?" : "Which days made the week?"}</b><span>{kind === "day" ? "The Weekly tab adds up Monday to Sunday and compares each week with the four before." : "The Daily tab shows any of the last 30 days, today included."}</span></div><span className="pill gray">{kind === "day" ? "weekly" : "daily"}</span></button>
+              <button className="livecard" onClick={() => go(kind === "day" ? "weekly" : "daily")}><div><b>{kind === "day" ? "How do the weeks compare?" : "Which days made the week?"}</b><span>{kind === "day" ? "The Weekly tab adds up Monday to Sunday and compares each week with the three baselines." : "The Daily tab shows any of the last 30 days, today included."}</span></div><span className="pill gray">{kind === "day" ? "weekly" : "daily"}</span></button>
               <button className="livecard" onClick={() => go("campaign")}><div><b>Is the campaign working?</b><span>{MS.label}: day {SNAPSHOT.campaignDay} of {SNAPSHOT.campaignDays}, {fmt(HEADLINE.signups)} signups, {fmt(HEADLINE.onboardings)} onboarded, {fmt(HEADLINE.rewardsClaimed)} gift{HEADLINE.rewardsClaimed === 1 ? "" : "s"} claimed.</span></div><span className="pill live">campaign</span></button>
               {COMPANY && <button className="livecard" onClick={() => go("company")}><div><b>Are companies coming in?</b><span>{fmt(COMPANY.proj.toDate + COMPANY.proj.todaySoFar)} company onboardings in {COMPANY.monthShort} against a target of {fmt(COMPANY.proj.target)}. Day {COMPANY.dayN} of the company offer.</span></div><span className="pill">companies</span></button>}
               <button className="livecard" onClick={() => go("quality")}><div><b>Are the friends finishing onboarding?</b><span>Guardrails: onboarding speed, how many go on to pay, and the type and size of referees.</span></div><span className="pill gray">quality</span></button>
