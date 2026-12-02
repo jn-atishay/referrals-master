@@ -1609,10 +1609,13 @@ const DAYROWS = (() => {
   return MONTH.recent.map((r) => {
     const c = co[r.date] || {}, f = fd[r.date] || {};
     return { ...r, label: r.day + (r.partial ? "*" : ""), cSignups: c.cSignups || 0, otherSignups: Math.max(0, r.signups - (c.cSignups || 0)), cOnboardings: c.cOnboardings || 0,
-      cActivations: c.cActivations || 0, home: f.home ?? null, refPage: f.refPage ?? null, copy: f.copy ?? null, landed: f.landed ?? null };
+      cActivations: c.cActivations || 0, home: f.home ?? null, refPage: f.refPage ?? null, copy: f.copy ?? null, landed: f.landed ?? null,
+      copiers1d: f.copiers1d ?? null, landed1d: f.landed1d ?? null };
   });
 })();
 const DAYIDX = Object.fromEntries(DAYROWS.map((r, i) => [r.date, i]));
+// Copies on the last two days (yesterday and today) are still inside their 1-day window.
+const LAST_TWO = DAYROWS.length >= 2 ? DAYROWS[DAYROWS.length - 2].date : "";
 // Seven-day average of signups, for the daily chart line.
 DAYROWS.forEach((r, i) => { const w = DAYROWS.slice(Math.max(0, i - 7), i + 1).filter((x) => !x.partial).slice(-7); r.avg7 = w.length ? +(sumK(w, "signups") / w.length).toFixed(1) : null; });
 
@@ -1693,7 +1696,7 @@ const STEPS = [
 const RATES = [
   { n: "refPage", dn: "home", label: "App to referral page", sub: "referral page visitors / app visitors" },
   { n: "copy", dn: "refPage", label: "Referral page to copied link", sub: "referrers copying / referral page visitors" },
-  { n: "landed", dn: "copy", label: "Link copied to referee landed, per copier", sub: "referees opening a link / referrers copying", ratio: true },
+  { n: "landed1d", dn: "copiers1d", label: "Copied link to referee landed", sub: "copiers whose referee landed within 1 day", fresh: true },
   { n: "signups", dn: "landed", label: "Link opens to signups", sub: "referees signing up / link opens" },
   { n: "onboardings", dn: "signups", label: "Signups to onboarded", sub: "referees onboarded / referees signed up" },
   { n: "cOnboardings", dn: "onboardings", label: "Onboardings that are companies", sub: "Pvt Ltd, LLP, Partnership" },
@@ -1907,7 +1910,8 @@ function Period({ T, go, kind }) {
           {RATES.slice(0, 3).map((r) => {
             const v = S.rate(r.n, r.dn), c4n = S.cmp(r.n).n, c4d = S.cmp(r.dn).n, l4 = c4n !== null && c4d ? c4n / c4d : null;
             const cmps = v === null ? null : bases.map((b) => { const bv = S.rate(r.n, r.dn, b); return [BASE_SHORT[b.key] || b.label, bv, rateGap(v, bv, r.ratio)]; });
-            return <BaseTile key={r.n} label={r.label} value={rateTxt(v, r.ratio)} cmps={cmps} fv={(x) => rateTxt(x, r.ratio)} dsuf={r.ratio ? "%" : " pts"} sub={l4 !== null ? `last 4 weeks ${rateTxt(l4, r.ratio)}` : null} />;
+            const open = r.fresh && rows.some((x) => x.date >= LAST_TWO);
+            return <BaseTile key={r.n} label={r.label} value={rateTxt(v, r.ratio)} cmps={cmps} fv={(x) => rateTxt(x, r.ratio)} dsuf={r.ratio ? "%" : " pts"} sub={[open ? "still filling: the last copies have 24 hours" : null, l4 !== null ? `last 4 weeks ${rateTxt(l4, r.ratio)}` : null].filter(Boolean).join(". ")} />;
           })}
         </div>}
         <p className="note" style={{ marginTop: 10 }}>Baselines: average weekday or weekend day of {bases.map((b) => `${b.label} (${b.period})`).join(", ")}.</p>
@@ -1972,7 +1976,7 @@ function Period({ T, go, kind }) {
             </tbody>
           </table>
         </div>
-        <p className="note" style={{ marginTop: 8 }}>Ratios of daily totals, not same-session funnels, so the top rates read higher than on the Mixpanel board. Baselines use the same method.</p>
+        <p className="note" style={{ marginTop: 8 }}>Copied link to referee landed: Mixpanel's 1-day funnel, by the day of the copy. The others are ratios of daily totals, so the first two read higher than the board's same-session funnels. Baselines use the same method.</p>
       </section>
 
       {chosen.length > 1 && <section>

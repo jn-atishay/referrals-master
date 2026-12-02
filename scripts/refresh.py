@@ -107,6 +107,15 @@ class Sources:
         r = self._get(req, 120)
         return {k: int(v) for k, v in r["data"]["values"].get(event, {}).items()}
 
+    def mixpanel_funnel_daily(self, funnel_id, frm, to, window_days=1):
+        """A saved Mixpanel funnel by day: {iso date: [users starting that day, of them completing within the window]}."""
+        q = urllib.parse.urlencode({"project_id": self.c["mp_project"], "funnel_id": funnel_id, "from_date": frm.isoformat(), "to_date": to.isoformat(),
+                                    "unit": "day", "length": window_days, "length_unit": "day"})
+        auth = base64.b64encode(f"{self.c['mp_user']}:{self.c['mp_secret']}".encode()).decode()
+        req = urllib.request.Request(f"https://mixpanel.com/api/query/funnels?{q}", headers={"Authorization": "Basic " + auth, "Accept": "application/json"})
+        r = self._get(req, 180)
+        return {k: [int(v["analysis"]["starting_amount"]), int(v["analysis"]["completion"])] for k, v in r["data"].items()}
+
     def mixpanel_unique(self, event, where, frm, to):
         days = (to - frm).days + 1
         q = urllib.parse.urlencode({"project_id": self.c["mp_project"], "event": event, "from_date": frm.isoformat(), "to_date": to.isoformat(),
@@ -528,19 +537,37 @@ def build_funnel(src, cfg, today, old, base_rows):
         out["days"] = {(frm + dt.timedelta(days=i)).isoformat(): {k: series[k].get((frm + dt.timedelta(days=i)).isoformat(), 0) for k, _e, _t in FUNNEL_EVENTS} for i in range(HISTORY_DAYS)}
     except Exception as e:  # noqa: BLE001
         out["stale"], out["error"] = True, str(e)[:200]
+    if fc.get("copy_landed_funnel_id") and not out["stale"]:
+        # Copied link -> a referee landed within 1 day: the board's saved funnel, by the day of the copy.
+        try:
+            cl = src.mixpanel_funnel_daily(fc["copy_landed_funnel_id"], frm, today)
+            for iso, v in out["days"].items():
+                c = cl.get(iso)
+                v["copiers1d"], v["landed1d"] = (c[0], c[1]) if c else (None, None)
+        except Exception as e:  # noqa: BLE001
+            out["copyLandedError"] = str(e)[:200]
+            for iso, v in out["days"].items():
+                old_v = (prev.get("days") or {}).get(iso) or {}
+                v["copiers1d"], v["landed1d"] = old_v.get("copiers1d"), old_v.get("landed1d")
     periods = fc.get("baselines", [])
-    sig = json.dumps([periods, ids], sort_keys=True)
+    sig = json.dumps([periods, ids, fc.get("copy_landed_funnel_id")], sort_keys=True)
     mp_base = prev.get("mpBaselines") if prev.get("baselineSig") == sig else None
     if mp_base is None and periods and not out["stale"]:
         try:
             lo, hi = min(d(p["start"]) for p in periods), max(d(p["end"]) for p in periods)
             series = {k: src.mixpanel_daily(ev, where, lo, hi, typ) for k, ev, typ in FUNNEL_EVENTS}
+            keys = [k for k, _e, _t in FUNNEL_EVENTS]
+            if fc.get("copy_landed_funnel_id"):
+                cl = src.mixpanel_funnel_daily(fc["copy_landed_funnel_id"], lo, hi)
+                series["copiers1d"] = {k: v[0] for k, v in cl.items()}
+                series["landed1d"] = {k: v[1] for k, v in cl.items()}
+                keys += ["copiers1d", "landed1d"]
             mp_base = {}
             for p in periods:
-                acc = {"wd": {k: [] for k, _e, _t in FUNNEL_EVENTS}, "we": {k: [] for k, _e, _t in FUNNEL_EVENTS}}
+                acc = {"wd": {k: [] for k in keys}, "we": {k: [] for k in keys}}
                 x = d(p["start"])
                 while x <= d(p["end"]):
-                    for k, _e, _t in FUNNEL_EVENTS:
+                    for k in keys:
                         acc["we" if x.isoweekday() >= 6 else "wd"][k].append(series[k].get(x.isoformat(), 0))
                     x += dt.timedelta(days=1)
                 mp_base[p["key"]] = {t: {k: round(sum(v) / len(v), 1) if v else None for k, v in acc[t].items()} for t in ("wd", "we")}
