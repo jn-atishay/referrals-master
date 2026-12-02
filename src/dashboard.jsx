@@ -1826,6 +1826,7 @@ function Period({ T, go, kind }) {
   const vs = (k) => { const c = S.cmp(k); return c.n === null ? "" : `${c.a > c.n ? "above" : c.a < c.n ? "below" : "level with"} the ${one(c.n)} of ${period}`; };
   const firstT = S.tot("firstTimers"), refDays = S.tot("referrers");
 
+  const usualWhat = S.full.length === 1 ? (kind === "day" ? `a ${DOW_FULL[S.full[0].dow]}` : "this week") : "these days";
   const tiles = [
     ["signups", "Referees signed up", `${distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers, ${fmt(firstT)} first-time`],
     ["onboardings", "Referees onboarded", null],
@@ -1867,7 +1868,7 @@ function Period({ T, go, kind }) {
           {tiles.map(([k, label, extra], i) => {
             const c = S.cmp(k), t = S.tot(k), ft = S.ftot(k);
             const cmps = S.full.length && ft !== null ? bases.map((b) => { const bv = S.base(b, k); return [BASE_SHORT[b.key] || b.label, bv, bv === null ? null : chg(ft, bv)]; }) : null;
-            const bits = [!cmps && hasToday ? "day still running" : null, perDay && t !== null ? `${one(perDay(k))} a day` : null, c.n !== null ? `last 4 weeks ${one(c.n)}` : null, extra].filter(Boolean);
+            const bits = [!cmps && hasToday ? "day still running" : null, hasToday && cmps ? "includes today so far" : null, perDay && t !== null ? `${one(perDay(k))} a day` : null, c.n !== null ? `usual for ${usualWhat}: ${one(c.n)} (last 4 weeks)` : null, extra].filter(Boolean);
             return <BaseTile key={k} label={label} value={fmt(t)} hero={i === 0} cmps={cmps} sub={bits.join(". ")} />;
           })}
         </div>
@@ -1876,7 +1877,7 @@ function Period({ T, go, kind }) {
             const v = S.rate(r.n, r.dn), c4n = S.cmp(r.n).n, c4d = S.cmp(r.dn).n, l4 = c4n !== null && c4d ? c4n / c4d : null;
             const cmps = v === null ? null : bases.map((b) => { const bv = S.rate(r.n, r.dn, b); return [BASE_SHORT[b.key] || b.label, bv, rateGap(v, bv, r.ratio)]; });
             const open = r.fresh && rows.some((x) => x.date >= LAST_TWO);
-            return <BaseTile key={r.n} label={r.label} value={rateTxt(v, r.ratio)} cmps={cmps} fv={(x) => rateTxt(x, r.ratio)} dsuf={r.ratio ? "%" : " pts"} sub={[open ? "still filling: the last copies have 24 hours" : null, l4 !== null ? `last 4 weeks ${rateTxt(l4, r.ratio)}` : null].filter(Boolean).join(". ")} />;
+            return <BaseTile key={r.n} label={r.label} value={rateTxt(v, r.ratio)} cmps={cmps} fv={(x) => rateTxt(x, r.ratio)} dsuf={r.ratio ? "%" : " pts"} sub={[open ? "still filling: the last copies have 24 hours" : null, l4 !== null ? `usual for ${usualWhat}: ${rateTxt(l4, r.ratio)} (last 4 weeks)` : null].filter(Boolean).join(". ")} />;
           })}
         </div>}
         <p className="note" style={{ marginTop: 10 }}>Baselines: average weekday or weekend day of {bases.map((b) => `${b.label} (${b.period})`).join(", ")}.</p>
