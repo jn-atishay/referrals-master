@@ -1702,6 +1702,11 @@ const RATES = [
   { n: "cOnboardings", dn: "onboardings", label: "Onboardings that are companies", sub: "Pvt Ltd, LLP, Partnership" },
 ];
 const BASE_SHORT = { milestone: "iPhone", gifts: "1 gift", none: "No gift" };
+// Per-referrer yields: totals over the days divided by referrers summed by day (a referrer counts once per day they referred).
+const PER_REF = [
+  { n: "signups", dn: "referrers", label: "Signups per referrer", ratio: true },
+  { n: "onboardings", dn: "referrers", label: "Onboardings per referrer", ratio: true },
+];
 const lc = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
 const the = (t) => (/ladder$/i.test(t) ? `the ${t}` : lc(t));
 const rateTxt = (v, ratio) => (v === null || v === undefined ? "n/a" : ratio ? v.toFixed(2) : `${(100 * v).toFixed(1)}%`);
@@ -1907,7 +1912,7 @@ function Period({ T, go, kind }) {
           })}
         </div>
         {hasFunnel && <div className="stats" style={{ marginTop: 10 }}>
-          {RATES.slice(0, 3).map((r) => {
+          {RATES.slice(0, 3).concat(PER_REF).map((r) => {
             const v = S.rate(r.n, r.dn), c4n = S.cmp(r.n).n, c4d = S.cmp(r.dn).n, l4 = c4n !== null && c4d ? c4n / c4d : null;
             const cmps = v === null ? null : bases.map((b) => { const bv = S.rate(r.n, r.dn, b); return [BASE_SHORT[b.key] || b.label, bv, rateGap(v, bv, r.ratio)]; });
             const open = r.fresh && rows.some((x) => x.date >= LAST_TWO);

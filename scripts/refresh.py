@@ -583,7 +583,7 @@ def build_funnel(src, cfg, today, old, base_rows):
     db = {}
     for r in base_rows:
         if r[0] == "base":
-            db.setdefault(r[1], {})[r[2]] = {"days": num(r[3]), "signups": num(r[4]), "onboardings": num(r[5]), "cOnboardings": num(r[6])}
+            db.setdefault(r[1], {})[r[2]] = {"days": num(r[3]), "signups": num(r[4]), "onboardings": num(r[5]), "cOnboardings": num(r[6]), "referrers": num(r[7])}
     out["mpBaselines"], out["baselineSig"] = mp_base, sig if mp_base is not None else None
     out["baselines"] = [{"key": p["key"], "label": p["label"], "period": p["period"],
                          "wd": {**((mp_base or {}).get(p["key"], {}).get("wd") or {}), **db.get(p["key"], {}).get("wd", {})},

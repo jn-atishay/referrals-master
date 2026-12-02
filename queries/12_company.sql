@@ -20,7 +20,7 @@
 --            signups that day, v3 first ever referral that day (t/f), v4 business type code, v5 name (blank unless {{SHOW_NAMES}}),
 --            v6 signups on the live campaign so far, v7 the date.
 --   'base'   k = baseline period key. v1 wd | we (Mon-Fri / Sat-Sun), v2 days, v3 signups per day, v4 onboardings per day,
---            v5 company onboardings per day.
+--            v5 company onboardings per day, v6 referrers per day (distinct referrers each day, averaged).
 WITH today AS (SELECT (now() AT TIME ZONE 'Asia/Kolkata')::date d),
 m AS (SELECT date_trunc('month', d)::date m0, (date_trunc('month', d) - INTERVAL '3 months')::date m3,
              (date_trunc('month', d) - INTERVAL '12 months')::date m12, EXTRACT(day FROM d)::int - 1 AS n FROM today),
@@ -120,6 +120,7 @@ SELECT 'base', pd.pk, pd.dt, COUNT(*)::text,
   ROUND((SELECT COUNT(*) FROM rr WHERE rr.sd IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
   ROUND((SELECT COUNT(*) FROM robs WHERE robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
   ROUND((SELECT COUNT(*) FROM robs WHERE robs.grp = 'C' AND robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
-  NULL, NULL, NULL
+  ROUND((SELECT COUNT(DISTINCT (rr.ref, rr.sd)) FROM rr WHERE rr.sd IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
+  NULL, NULL
 FROM pdays pd GROUP BY pd.pk, pd.dt
 ORDER BY 1, 2;
