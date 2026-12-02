@@ -339,7 +339,7 @@ def build_month(rows, cfg, today):
         iso = m0.replace(day=i).isoformat()
         daily.append({"dom": i, "day": lbl(iso), "date": iso, **vals(iso), "partial": i == today.day})
     recent = []
-    for i in range(34, -1, -1):
+    for i in range(HISTORY_DAYS - 1, -1, -1):
         day = today - dt.timedelta(days=i)
         iso = day.isoformat()
         recent.append({"dom": day.day, "day": lbl(iso), "date": iso, "dow": day.strftime("%a"), **vals(iso), "partial": day == today})
@@ -438,7 +438,7 @@ def build_company(rows, cfg, today):
         keys = ["cSignups", "iSignups", "uSignups", "cOnboardings", "cActivations", "cReferrers"]
         return {k: num(r[i + 2]) if r else 0 for i, k in enumerate(keys)}
     recent = []
-    for i in range(34, -1, -1):
+    for i in range(HISTORY_DAYS - 1, -1, -1):
         x = today - dt.timedelta(days=i)
         recent.append({"date": x.isoformat(), "day": lbl(x.isoformat()), "dow": x.strftime("%a"), **vals(x.isoformat()), "partial": x == today})
     m0 = today.replace(day=1)
@@ -496,11 +496,23 @@ def build_company(rows, cfg, today):
     }
 
 
+HISTORY_DAYS = 127   # 18 weeks of day rows: the Weekly tab offers 12 weeks, each compared with the 4 before it
+
+
 def build_yesterday(rows, today):
+    """Yesterday's top referrers (for the notes), plus every referrer-day of the last 90 days for the Daily and Weekly tabs.
+    byDay rows are compact: [date, referrer id, signups, company signups, first ever referral that day (1/0)]; people holds each
+    referrer's business type, name and live-campaign signups once."""
     y = today - dt.timedelta(days=1)
+    yr = [r for r in rows if r[0] == "yref"]
+    people, by_day = {}, []
+    for r in yr:
+        people[r[1]] = [BT_NAMES.get(r[5], r[5] or ""), r[6] or "", num(r[7])]
+        by_day.append([r[8], int(r[1]), num(r[2]), num(r[3]), 1 if r[4] == "t" else 0])
+    by_day.sort(key=lambda x: (x[0], -x[2], x[1]))
     refs = sorted([{"id": int(r[1]), "signups": num(r[2]), "company": num(r[3]), "first": r[4] == "t", "bt": BT_NAMES.get(r[5], r[5] or ""),
-                    "name": r[6] or "", "campaignSignups": num(r[7])} for r in rows if r[0] == "yref"], key=lambda x: (-x["signups"], x["id"]))
-    return {"date": y.isoformat(), "day": lbl(y.isoformat()), "dow": y.strftime("%a"), "referrers": refs}
+                    "name": r[6] or "", "campaignSignups": num(r[7])} for r in yr if r[8] == y.isoformat()], key=lambda x: (-x["signups"], x["id"]))[:15]
+    return {"date": y.isoformat(), "day": lbl(y.isoformat()), "dow": y.strftime("%a"), "referrers": refs, "byDay": by_day, "people": people}
 
 
 FUNNEL_EVENTS = [("home", "Viewed /home", "unique"), ("refPage", "Viewed /referral", "unique"),
@@ -517,9 +529,9 @@ def build_funnel(src, cfg, today, old, base_rows):
     prev = old.get("FUNNEL") or {}
     out = {"days": prev.get("days", {}), "stale": False, "events": {k: ev for k, ev, _t in FUNNEL_EVENTS}}
     try:
-        frm = today - dt.timedelta(days=34)
+        frm = today - dt.timedelta(days=HISTORY_DAYS - 1)
         series = {k: src.mixpanel_daily(ev, where, frm, today, typ) for k, ev, typ in FUNNEL_EVENTS}
-        out["days"] = {(frm + dt.timedelta(days=i)).isoformat(): {k: series[k].get((frm + dt.timedelta(days=i)).isoformat(), 0) for k, _e, _t in FUNNEL_EVENTS} for i in range(35)}
+        out["days"] = {(frm + dt.timedelta(days=i)).isoformat(): {k: series[k].get((frm + dt.timedelta(days=i)).isoformat(), 0) for k, _e, _t in FUNNEL_EVENTS} for i in range(HISTORY_DAYS)}
     except Exception as e:  # noqa: BLE001
         out["stale"], out["error"] = True, str(e)[:200]
     periods = fc.get("baselines", [])

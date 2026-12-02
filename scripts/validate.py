@@ -73,7 +73,7 @@ if not errors:
         pj = mo.get("proj", {}).get(k)
         if not pj or not isinstance(pj.get("toDate"), int): errors.append(f"MONTH.proj.{k} missing")
     if mo.get("fullDays") != d["SNAPSHOT"].get("fullDays"): errors.append("MONTH.fullDays does not match SNAPSHOT.fullDays")
-    if len(mo.get("recent", [])) != 35: errors.append("MONTH.recent should hold 35 days")
+    if len(mo.get("recent", [])) != 127: errors.append("MONTH.recent should hold 127 days")
     gr = d["GRID"]
     if len(gr.get("months", [])) < 13 or not gr.get("latestFull"): errors.append("GRID needs at least 13 months")
     for code in ("1A", "2A", "1B", "1Ba", "1Bb", "6A", "1A:new", "1A:old"):
@@ -81,7 +81,7 @@ if not errors:
     if gr.get("cells", {}).get("1A", {}).get(gr.get("latestFull"), [0])[0] < 5000: errors.append("GRID 1A base looks wrong for the latest full month")
     if not d["EVENTS"]: errors.append("EVENTS is empty")
     co = d["COMPANY"]
-    if len(co.get("recent", [])) != 35: errors.append("COMPANY.recent should hold 35 days")
+    if len(co.get("recent", [])) != 127: errors.append("COMPANY.recent should hold 127 days")
     if len(co.get("months", [])) != 13: errors.append("COMPANY.months should have 13 months")
     if not isinstance(co.get("proj", {}).get("toDate"), int): errors.append("COMPANY.proj.toDate missing")
     if not isinstance(co.get("refPoints"), dict) or not isinstance(co.get("list"), list): errors.append("COMPANY.refPoints / list malformed")
@@ -93,7 +93,7 @@ if not errors:
     fu = d["FUNNEL"]
     if not fu.get("days"): errors.append("FUNNEL.days is empty")
     if len(fu.get("baselines", [])) != len(cfg.get("funnel", {}).get("baselines", [])): errors.append("FUNNEL.baselines does not match config.json")
-    if not cfg.get("show_customer_names") and any(r.get("name") for r in d["YESTERDAY"].get("referrers", [])): errors.append("YESTERDAY has names but show_customer_names is false")
+    if not cfg.get("show_customer_names") and (any(r.get("name") for r in d["YESTERDAY"].get("referrers", [])) or any(p[1] for p in d["YESTERDAY"].get("people", {}).values())): errors.append("YESTERDAY has names but show_customer_names is false")
     for k in ["pace", "daily", "ladder", "cohorts", "mix", "weeklyQuality", "claims", "popupHeader", "popup", "referrers", "refereeQuality",
               "qualityHeader", "qualityWindow", "overview", "gold", "campaigns", "month", "cohortGrid", "dailyRead", "company", "guardrail"]:
         if k not in d["notes"]: errors.append(f"notes.{k} missing")

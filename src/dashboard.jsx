@@ -359,6 +359,26 @@ html, body { background: var(--page); margin: 0; }
 .app .subnav::-webkit-scrollbar { display: none; }
 .app .subnav button { font: inherit; font-size: 12.5px; padding: 4px 11px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; cursor: pointer; color: var(--ink2); white-space: nowrap; }
 .app .subnav button.on { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.app .picker { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-top: 16px; }
+.app .pickrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.app .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex: none; }
+.app .seg button { font: inherit; font-size: 12.5px; padding: 5px 11px; border: none; background: var(--surface); color: var(--ink2); cursor: pointer; }
+.app .seg button + button { border-left: 1px solid var(--border); }
+.app .seg button.on { background: var(--ink); color: var(--page); }
+.app .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.app .presets button { font: inherit; font-size: 12.5px; padding: 4px 11px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; cursor: pointer; color: var(--ink2); white-space: nowrap; }
+.app .presets button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.app .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 12px; max-width: 440px; }
+.app .cal .h { font-size: 11px; color: var(--muted); text-align: center; padding-bottom: 2px; }
+.app .cal button, .app .weekgrid button { font: inherit; font-size: 13px; padding: 6px 0 5px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 8px; cursor: pointer; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.app .cal button.we { background: var(--grid); }
+.app .cal button small, .app .weekgrid button small { display: block; font-size: 10.5px; color: var(--muted); }
+.app .cal button.on, .app .weekgrid button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.app .cal button.on small, .app .weekgrid button.on small { color: rgba(255,255,255,0.85); }
+.app .cal button:hover:not(.on), .app .weekgrid button:hover:not(.on) { border-color: var(--accent); }
+.app .cal button:focus-visible, .app .weekgrid button:focus-visible, .app .seg button:focus-visible, .app .presets button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app .weekgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 12px; }
+.app .weekgrid button { text-align: left; padding: 6px 10px; }
 .app .subnav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .app .howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 28px; }
 .app .howto div b { display: block; font-size: 13.5px; } .app .howto div span { color: var(--ink2); font-size: 13px; }
@@ -678,8 +698,8 @@ function Overview({ T, go }) {
       <section>
         <div className="sechead"><h2>What is running</h2></div>
         <div className="live">
-          {MONTH && MONTH.recent && <button className="livecard" onClick={() => go("yesterday")}>
-            <div><b>Yesterday</b><span>{(() => { const f = MONTH.recent.filter((r) => !r.partial); const y = f[f.length - 1]; const a = f.slice(-7).reduce((s, r) => s + r.signups, 0), b = f.slice(-14, -7).reduce((s, r) => s + r.signups, 0); return `${y.day}: ${y.signups} signups, ${y.onboardings} onboardings, ${y.activations} activations. Last seven days ${a} signups against ${b} the week before.`; })()}</span></div>
+          {MONTH && MONTH.recent && <button className="livecard" onClick={() => go("daily")}>
+            <div><b>Yesterday</b><span>{(() => { const f = MONTH.recent.filter((r) => !r.partial); const y = f[f.length - 1]; const a = f.slice(-7).reduce((s, r) => s + r.signups, 0), b = f.slice(-14, -7).reduce((s, r) => s + r.signups, 0); return `${y.day}: ${y.signups} signups, ${y.onboardings} onboardings. Last seven days ${a} signups against ${b} the week before.`; })()}</span></div>
             <span className="pill">daily</span>
           </button>}
           {MONTH && <button className="livecard" onClick={() => go("month")}>
@@ -1498,17 +1518,20 @@ const GRID = D.GRID || null;
 const EVENTS = D.EVENTS || [];
 
 // ============================================================================
-// YESTERDAY (the daily check)
+// DAILY and WEEKLY: pick one or several days (last 30, today included) or weeks (last 12, this one included)
+// and read them against a normal stretch of the same days.
 // ============================================================================
 
 const DOW_FULL = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
+const DOW_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const sumK = (rows, k) => rows.reduce((a, r) => a + (r[k] || 0), 0);
 const chg = (a, b) => (b ? (100 * (a - b)) / b : null);
 const tone = (c) => (c === null || c === undefined ? "gray" : c > 15 ? "live" : c < -15 ? "warn" : "gray");
-const toneWord = (c) => (c === null || c === undefined ? "n/a" : c > 15 ? "above normal" : c < -15 ? "below normal" : "normal");
 const one = (v) => (v === null || v === undefined ? "n/a" : v >= 100 ? fmt(Math.round(v)) : (Math.round(v * 10) / 10).toString());
+const isNum = (v) => v !== null && v !== undefined;
+const isWeekend = (r) => r.dow === "Sat" || r.dow === "Sun";
 
-// One row per day for the last 35 days: outcomes from the database, top of funnel from Mixpanel, company split.
+// One row per day for the last 18 weeks: outcomes from the database, top of funnel from Mixpanel, company split.
 const DAYROWS = (() => {
   if (!MONTH || !MONTH.recent) return [];
   const co = COMPANY ? Object.fromEntries(COMPANY.recent.map((r) => [r.date, r])) : {};
@@ -1519,140 +1542,288 @@ const DAYROWS = (() => {
       cActivations: c.cActivations || 0, home: f.home ?? null, refPage: f.refPage ?? null, copy: f.copy ?? null, landed: f.landed ?? null };
   });
 })();
+const DAYIDX = Object.fromEntries(DAYROWS.map((r, i) => [r.date, i]));
+// Seven-day average of signups, for the daily chart line.
+DAYROWS.forEach((r, i) => { const w = DAYROWS.slice(Math.max(0, i - 7), i + 1).filter((x) => !x.partial).slice(-7); r.avg7 = w.length ? +(sumK(w, "signups") / w.length).toFixed(1) : null; });
 
-function Yesterday({ T, go }) {
-  if (!DAYROWS.length) return <section className="first"><p className="note">Daily data appears after the next refresh.</p></section>;
-  const full = DAYROWS.filter((r) => !r.partial);
-  const y = full[full.length - 1];
-  const today = DAYROWS[DAYROWS.length - 1].partial ? DAYROWS[DAYROWS.length - 1] : null;
-  const dowName = DOW_FULL[y.dow] || y.dow;
-  const same = full.slice(0, -1).filter((r) => r.dow === y.dow).slice(-4);
-  const typ = (k) => { const vs = same.map((r) => r[k]).filter((v) => v !== null && v !== undefined); return vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null; };
-  const last7 = full.slice(-7), prev7 = full.slice(-14, -7);
-  const avg7 = (k) => sumK(last7, k) / Math.max(1, last7.length);
-  const weekend = y.dow === "Sat" || y.dow === "Sun";
+// A normal day: the average of the same weekday in the four weeks before it (full days only).
+const normalDay = (r, k) => {
+  const i = DAYIDX[r.date], vs = [];
+  for (let w = 1; w <= 4; w++) { const p = DAYROWS[i - 7 * w]; if (p && !p.partial && isNum(p[k])) vs.push(p[k]); }
+  return vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null;
+};
+
+// Monday-to-Sunday weeks.
+const WEEKS = (() => {
+  const out = [];
+  DAYROWS.forEach((r) => { if (r.dow === "Mon" || !out.length) out.push([]); out[out.length - 1].push(r); });
+  return out.filter((rows) => rows[0].dow === "Mon").map((rows) => ({
+    key: rows[0].date, rows, from: rows[0].day, to: rows[rows.length - 1].day, partial: rows.length < 7 || rows.some((r) => r.partial),
+  }));
+})();
+
+const DAY_UNITS = DAYROWS.slice(-30).map((r) => ({ key: r.date, rows: [r], partial: r.partial, label: r.day, dow: r.dow }));
+const WEEK_UNITS = WEEKS.slice(-12).map((w) => ({ ...w, label: w.partial ? `${w.from} to ${w.to}` : `${w.from} to ${w.to}` }));
+
+// Referrer-days from the database: [date, referrer id, signups, company signups, first ever referral that day].
+const REFD = (YDAY && YDAY.byDay) || [];
+const PEOPLE = (YDAY && YDAY.people) || {};
+const REFD_FROM = DAYROWS.length >= 90 ? DAYROWS[DAYROWS.length - 90].date : (DAYROWS[0] || {}).date;
+function whoReferred(dates) {
+  const set = new Set(dates), m = {};
+  REFD.forEach(([dte, id, n, cn, first]) => {
+    if (!set.has(dte)) return;
+    const x = m[id] || (m[id] = { id, signups: 0, company: 0, days: 0, first: false });
+    x.signups += n; x.company += cn; x.days += 1; if (first) x.first = true;
+  });
+  return Object.values(m).map((x) => { const p = PEOPLE[x.id] || ["", "", 0]; return { ...x, bt: p[0], name: p[1], campaignSignups: p[2] }; })
+    .sort((a, b) => b.signups - a.signups || b.company - a.company || a.id - b.id);
+}
+
+// Totals, comparisons with normal, and the three baseline periods for any set of days.
+function summarize(rows) {
+  const full = rows.filter((r) => !r.partial);
+  const tot = (k) => { const vs = rows.map((r) => r[k]).filter(isNum); return vs.length ? vs.reduce((a, b) => a + b, 0) : null; };
+  const cmp = (k) => {
+    let a = 0, n = 0, c = 0;
+    full.forEach((r) => { const v = r[k], t = normalDay(r, k); if (isNum(v) && t !== null) { a += v; n += t; c += 1; } });
+    return c ? { a, n, c, d: chg(a, n) } : { a: null, n: null, c: 0, d: null };
+  };
+  const base = (b, k) => {
+    let s = 0, c = 0;
+    full.forEach((r) => { const v = (isWeekend(r) ? b.we : b.wd) || {}; if (isNum(v[k])) { s += v[k]; c += 1; } });
+    return c ? s : null;
+  };
+  return { rows, full, tot, cmp, base };
+}
+
+const STEPS = [
+  { k: "home", label: "Opened the app", sub: "unique exporters on the home page, summed by day", conv: null },
+  { k: "refPage", label: "Opened the referral page", sub: "unique exporters, summed by day", conv: ["home", "of app visitors"] },
+  { k: "copy", label: "Copied their link", sub: "unique exporters, summed by day", conv: ["refPage", "of referral page visitors"] },
+  { k: "landed", label: "Friends landed on a link", sub: "link opens", conv: ["copy", "per person who copied", true] },
+  { k: "signups", label: "Friends signed up", sub: "referee signups", conv: ["landed", "of link opens"] },
+  { k: "onboardings", label: "Friends onboarded", sub: "first referrer only", conv: ["signups", "of signups"] },
+  { k: "cOnboardings", label: "of which companies", sub: "Pvt Ltd, LLP, Partnership", conv: ["onboardings", "of onboardings"], indent: true },
+];
+const convTxt = (get, s) => {
+  if (!s.conv) return "";
+  const [den, word, ratio] = s.conv; const a = get(s.k), b = get(den);
+  if (!isNum(a) || !b) return "";
+  return ratio ? `${(a / b).toFixed(1)} ${word}` : `${(100 * a / b).toFixed(1)}% ${word}`;
+};
+
+function Picker({ kind, units, sel, setSel, multi, setMulti, presets }) {
+  const [anchor, setAnchor] = useState(null);
+  const keys = units.map((u) => u.key);
+  const click = (k, e) => {
+    if (!multi) { setSel([k]); setAnchor(k); return; }
+    if (e && e.shiftKey && anchor) {
+      const a = keys.indexOf(anchor), b = keys.indexOf(k);
+      setSel(keys.slice(Math.min(a, b), Math.max(a, b) + 1)); return;
+    }
+    setAnchor(k);
+    setSel(sel.includes(k) ? (sel.length > 1 ? sel.filter((x) => x !== k) : sel) : [...sel, k].sort());
+  };
+  const setMode = (m) => { setMulti(m); if (!m && sel.length > 1) setSel([sel[sel.length - 1]]); };
+  const unit = kind === "day" ? ["One day", "Several days"] : ["One week", "Several weeks"];
+  const lead = kind === "day" && units.length ? DOW_ORDER.indexOf(units[0].dow) : 0;
+  const activePreset = presets.find((p) => p.keys.length === sel.length && p.keys.every((k, i) => k === sel[i]));
+  return (
+    <div className="picker">
+      <div className="pickrow">
+        <div className="seg" role="group" aria-label="Selection mode">
+          <button className={!multi ? "on" : ""} aria-pressed={!multi} onClick={() => setMode(false)}>{unit[0]}</button>
+          <button className={multi ? "on" : ""} aria-pressed={multi} onClick={() => setMode(true)}>{unit[1]}</button>
+        </div>
+        <div className="presets">
+          {presets.map((p) => <button key={p.label} className={activePreset === p ? "on" : ""} onClick={() => { setSel(p.keys); if (p.keys.length > 1) setMulti(true); }}>{p.label}</button>)}
+        </div>
+      </div>
+      {kind === "day" ? (
+        <div className="cal" role="group" aria-label="Pick days">
+          {DOW_ORDER.map((d) => <span key={d} className="h">{d}</span>)}
+          {Array.from({ length: lead }).map((_, i) => <span key={"e" + i} />)}
+          {units.map((u, i) => {
+            const on = sel.includes(u.key), first = i === 0 || u.rows[0].dom === 1;
+            return (
+              <button key={u.key} className={`${on ? "on" : ""}${isWeekend(u) ? " we" : ""}`} aria-pressed={on} title={`${DOW_FULL[u.dow]} ${u.label}`} onClick={(e) => click(u.key, e)}>
+                {u.rows[0].dom}<small>{u.partial ? "today" : first ? u.label.split(" ")[1] : " "}</small>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="weekgrid" role="group" aria-label="Pick weeks">
+          {units.map((u) => {
+            const on = sel.includes(u.key);
+            return <button key={u.key} className={on ? "on" : ""} aria-pressed={on} onClick={(e) => click(u.key, e)}>{u.from}<small>{u.partial ? "this week, so far" : `to ${u.to}`}</small></button>;
+          })}
+        </div>
+      )}
+      <p className="note" style={{ margin: "10px 0 0" }}>
+        {multi ? `Click to add or remove ${kind === "day" ? "days" : "weeks"}; shift-click picks a range. Up to ${units.length}.` : `Click a ${kind} to look at it. Switch to "${unit[1]}" to add them up.`}
+        {kind === "day" ? " The last 30 days, today included." : " The last 12 weeks, Monday to Sunday, this week included."}
+      </p>
+    </div>
+  );
+}
+
+function Period({ T, go, kind }) {
+  const units = kind === "day" ? DAY_UNITS : WEEK_UNITS;
+  const fullUnits = units.filter((u) => !u.partial);
+  const lastFull = fullUnits[fullUnits.length - 1];
+  const [sel, setSel] = useState(() => (lastFull ? [lastFull.key] : units.length ? [units[units.length - 1].key] : []));
+  const [multi, setMulti] = useState(false);
+  if (!units.length) return <section className="first"><p className="note">{kind === "day" ? "Daily" : "Weekly"} data appears after the next refresh.</p></section>;
+
+  const keysOf = (n, fullOnly) => (fullOnly ? fullUnits : units).slice(-n).map((u) => u.key);
+  const presets = kind === "day" ? [
+    { label: "Today", keys: units[units.length - 1].partial ? [units[units.length - 1].key] : [] },
+    { label: "Yesterday", keys: lastFull ? [lastFull.key] : [] },
+    { label: "Last 7 days", keys: keysOf(7, true) },
+    { label: "Last 14 days", keys: keysOf(14, true) },
+    { label: "Last 30 days", keys: keysOf(30, false) },
+    { label: "This month", keys: units.filter((u) => u.key.slice(0, 7) === units[units.length - 1].key.slice(0, 7)).map((u) => u.key) },
+  ] : [
+    { label: "This week", keys: units[units.length - 1].partial ? [units[units.length - 1].key] : [] },
+    { label: "Last week", keys: lastFull ? [lastFull.key] : [] },
+    { label: "Last 4 weeks", keys: keysOf(4, true) },
+    { label: "Last 8 weeks", keys: keysOf(8, true) },
+    { label: "All 12", keys: keysOf(12, false) },
+  ];
+  const presetsOk = presets.filter((p) => p.keys.length);
+
+  const chosen = units.filter((u) => sel.includes(u.key));
+  const rows = chosen.flatMap((u) => u.rows);
+  const S = summarize(rows);
+  const dates = rows.map((r) => r.date);
+  const hasToday = rows.some((r) => r.partial);
+  const single = chosen.length === 1;
+  const u0 = chosen[0], uN = chosen[chosen.length - 1];
+  const contiguous = chosen.every((u, i) => i === 0 || units.indexOf(u) === units.indexOf(chosen[i - 1]) + 1);
+  const hasFunnel = rows.some((r) => isNum(r.refPage));
   const bases = FUNNEL && FUNNEL.baselines ? FUNNEL.baselines : [];
-  const baseOf = (b, k) => { const v = (weekend ? b.we : b.wd) || {}; return v[k]; };
-  const hasFunnel = y.refPage !== null;
+  const allWeekend = S.full.length > 0 && S.full.every(isWeekend), noWeekend = S.full.every((r) => !isWeekend(r));
+  const refs = whoReferred(dates);
+  const refsCovered = rows.every((r) => r.date >= REFD_FROM) && REFD.length > 0;
+  const distinctRefs = refsCovered ? refs.length : null;
 
-  const signupChg = chg(y.signups, typ("signups"));
-  const verdict = signupChg === null ? "No earlier " + dowName + " to compare with" : signupChg > 15 ? "A strong " + dowName : signupChg < -15 ? "A slow " + dowName : "A normal " + dowName;
-  const cmp = (v, t) => (t === null ? "" : `${v > t ? "above" : v < t ? "below" : "level with"} the ${one(t)} of a normal ${dowName}`);
+  // Words for the selection.
+  const lastFullDay = DAYROWS.filter((r) => !r.partial).slice(-1)[0];
+  const dayName = (r) => r.partial ? `Today so far, ${DOW_FULL[r.dow]} ${r.day}` : lastFullDay && r.date === lastFullDay.date ? `Yesterday, ${DOW_FULL[r.dow]} ${r.day}` : `${DOW_FULL[r.dow]} ${r.day}`;
+  let title, period;
+  if (kind === "day") {
+    if (single) { title = dayName(u0.rows[0]); period = `a normal ${DOW_FULL[u0.dow]}`; }
+    else { title = `${chosen.length} days, ${contiguous ? `${u0.label} to ${uN.label}` : chosen.map((u) => u.label).join(", ")}`; period = `the same ${chosen.length} days in a normal week`; }
+  } else {
+    if (single) { title = u0.partial ? `This week so far, ${u0.from} to ${u0.to}` : lastFull && u0.key === lastFull.key ? `Last week, ${u0.from} to ${u0.to}` : `Week of ${u0.from} to ${u0.to}`; period = "a normal week"; }
+    else { title = `${chosen.length} weeks, ${contiguous ? `${u0.from} to ${uN.to}` : chosen.map((u) => u.from).join(", ")}`; period = `${chosen.length} normal weeks`; }
+  }
+  if (single && kind === "week" && u0.partial) period = "the same days of a normal week";
+  const sc = S.cmp("signups");
+  const what = kind === "day" ? (single ? "day" : "stretch") : (single ? "week" : "stretch");
+  const verdict = sc.d === null ? (S.full.length ? "Nothing earlier to compare with" : "Today is not over yet") : sc.d > 15 ? `A strong ${what}` : sc.d < -15 ? `A slow ${what}` : `A normal ${what}`;
+  const vs = (k) => { const c = S.cmp(k); return c.n === null ? "" : `${c.a > c.n ? "above" : c.a < c.n ? "below" : "level with"} the ${one(c.n)} of ${period}`; };
+  const firstT = S.tot("firstTimers"), refDays = S.tot("referrers");
 
   const tiles = [
-    ["signups", "Friends signed up", `${fmt(y.referrers)} referrers, ${fmt(y.firstTimers)} referring for the first time`],
+    ["signups", "Friends signed up", `${distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers, ${fmt(firstT)} referring for the first time`],
     ["onboardings", "Friends onboarded", null],
-    ["cOnboardings", "Company onboardings", COMPANY ? `${fmt(y.cSignups)} company signups. Needs ${COMPANY.proj.neededPerDay ?? "n/a"} a day for the ${COMPANY.proj.target || ""} target` : null],
-    ["refPage", "Opened the referral page", "unique exporters"],
-    ["copy", "Copied their link", "unique exporters; the earliest sign of a good or bad week"],
+    ["cOnboardings", "Company onboardings", `${fmt(S.tot("cSignups"))} company signups${COMPANY && COMPANY.proj.target && kind === "day" ? `. Needs ${COMPANY.proj.neededPerDay ?? "n/a"} a day for the ${COMPANY.proj.target} target` : ""}`],
+    ["refPage", "Opened the referral page", "unique exporters, summed by day"],
+    ["copy", "Copied their link", "unique exporters, summed by day; the earliest sign of a good or bad stretch"],
   ];
+  const perDay = rows.length > 1 ? (k) => { const t = S.tot(k); return t === null ? null : t / rows.length; } : null;
 
-  const steps = [
-    { k: "home", label: "Opened the app", sub: "unique exporters on the home page", conv: null },
-    { k: "refPage", label: "Opened the referral page", sub: "unique exporters", conv: ["home", "of app visitors"] },
-    { k: "copy", label: "Copied their link", sub: "unique exporters", conv: ["refPage", "of referral page visitors"] },
-    { k: "landed", label: "Friends landed on a link", sub: "link opens", conv: ["copy", "per person who copied", true] },
-    { k: "signups", label: "Friends signed up", sub: "referee signups", conv: ["landed", "of link opens"] },
-    { k: "onboardings", label: "Friends onboarded", sub: "first referrer only", conv: ["signups", "of signups"] },
-    { k: "cOnboardings", label: "of which companies", sub: "Pvt Ltd, LLP, Partnership", conv: ["onboardings", "of onboardings"], indent: true },
-  ];
-  const convTxt = (row, s) => {
-    if (!s.conv) return "";
-    const [den, word, ratio] = s.conv; const a = row[s.k], b = row[den];
-    if (a === null || a === undefined || !b) return "";
-    return ratio ? `${(a / b).toFixed(1)} ${word}` : `${(100 * a / b).toFixed(1)}% ${word}`;
-  };
-  const typRow = Object.fromEntries(steps.map((s) => [s.k, typ(s.k)]));
+  // Charts: the selectable range with the selection lit up. Clicking a bar picks it.
+  const pick = (k) => { if (!k) return; if (!multi) setSel([k]); else setSel(sel.includes(k) ? (sel.length > 1 ? sel.filter((x) => x !== k) : sel) : [...sel, k].sort()); };
+  const chartRows = kind === "day"
+    ? units.map((u) => ({ ...u.rows[0], key: u.key, on: sel.includes(u.key) }))
+    : units.map((u) => { const r = u.rows; const sum = (k) => { const vs = r.map((x) => x[k]).filter(isNum); return vs.length ? vs.reduce((a, b) => a + b, 0) : null; };
+        return { key: u.key, label: u.from + (u.partial ? "*" : ""), partial: u.partial, on: sel.includes(u.key), signups: sum("signups"), cSignups: sum("cSignups"), otherSignups: sum("otherSignups"),
+          onboardings: sum("onboardings"), cOnboardings: sum("cOnboardings"), refPage: sum("refPage"), copy: sum("copy") }; });
+  const op = (x) => (x.on ? (x.partial ? 0.5 : 1) : 0.28);
+  const barClick = (d) => pick(d && d.payload ? d.payload.key : null);
 
-  const reads = [["signups", "Signups"], ["referrers", "Referrers"], ["onboardings", "Onboardings"], ["cOnboardings", "Company onboardings"], ["refPage", "Referral page visitors"], ["copy", "People copying their link"]]
-    .filter(([k]) => hasFunnel || !["refPage", "copy"].includes(k))
-    .map(([k, label]) => { const a = sumK(last7, k), b = sumK(prev7, k); return { k, label, a, b, c: chg(a, b) }; });
-
-  const chartRows = DAYROWS.slice(-28).map((r) => { const w = full.filter((f) => f.date <= r.date).slice(-7); return { ...r, avg7: w.length ? +(sumK(w, "signups") / w.length).toFixed(1) : null }; });
-  const launch = COMPANY ? COMPANY.launchLabel : null;
-  const weeks = [];
-  for (let i = full.length - 28; i < full.length - 6; i += 7) { if (i < 0) continue; const rows = full.slice(i, i + 7); weeks.push({ weekOf: rows[0].day, to: rows[rows.length - 1].day, rows }); }
-  const yrefs = YDAY && YDAY.date === y.date ? YDAY.referrers : [];
+  const unitRows = chosen.map((u) => {
+    const s = summarize(u.rows);
+    return { key: u.key, label: kind === "day" ? `${u.label}${u.partial ? "*" : ""}` : `${u.from} to ${u.to}${u.partial ? "*" : ""}`, dow: kind === "day" ? u.dow : "", s };
+  });
 
   return (
     <>
-      <div className="pagehead">
+      <Picker kind={kind} units={units} sel={sel} setSel={setSel} multi={multi} setMulti={setMulti} presets={presetsOk} />
+
+      <div className="pagehead" style={{ paddingTop: 18 }}>
         <div>
-          <h2 style={{ fontSize: 18 }}>Yesterday, {dowName} {y.day}</h2>
-          <p className="lede"><b>{verdict}.</b> {fmt(y.signups)} friends signed up from {fmt(y.referrers)} referrers{typ("signups") !== null ? `, ${cmp(y.signups, typ("signups"))}` : ""}. {fmt(y.onboardings)} onboarded{y.cOnboardings ? `, ${fmt(y.cOnboardings)} of them companies` : ", none of them companies"}{y.copy != null ? `, and ${fmt(y.copy)} people copied their referral link` : ""}.</p>
+          <h2 style={{ fontSize: 18 }}>{title}</h2>
+          <p className="lede"><b>{verdict}.</b> {fmt(S.tot("signups"))} friends signed up from {distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers{sc.n !== null ? `, ${vs("signups")}` : ""}. {fmt(S.tot("onboardings"))} onboarded{S.tot("cOnboardings") ? `, ${fmt(S.tot("cOnboardings"))} of them companies` : ", none of them companies"}{hasFunnel ? `, and ${fmt(S.tot("copy"))} people copied their referral link` : ""}.{hasToday && S.full.length ? " Today is not over, so it is left out of the comparison." : ""}</p>
         </div>
-        <div className="count"><span className={`pill big ${tone(signupChg)}`}>{signupChg === null ? "no baseline" : `${signupChg > 0 ? "+" : ""}${signupChg.toFixed(0)}% vs a normal ${y.dow}`}</span></div>
+        <div className="count"><span className={`pill big ${tone(sc.d)}`}>{sc.d === null ? "no comparison" : `${sc.d > 0 ? "+" : ""}${sc.d.toFixed(0)}% vs normal`}</span></div>
       </div>
 
       <section className="first">
         <div className="stats">
           {tiles.map(([k, label, extra], i) => {
-            const t = typ(k), d = chg(y[k], t);
-            return <Stat key={k} T={T} label={label} value={fmt(y[k])} hero={i === 0} delta={t === null ? undefined : d} deltaGood
-              sub={`normal ${y.dow} ${one(t)}, 7-day average ${one(avg7(k))}${extra ? `. ${extra}` : ""}`} />;
+            const c = S.cmp(k), t = S.tot(k);
+            const bits = [c.n !== null ? `normal ${one(c.n)}` : hasToday && !S.full.length ? "no normal for a day still running" : null, perDay && t !== null ? `${one(perDay(k))} a day` : null, extra].filter(Boolean);
+            return <Stat key={k} T={T} label={label} value={fmt(t)} hero={i === 0} delta={c.n === null ? undefined : c.d} deltaGood sub={bits.join(". ")} />;
           })}
         </div>
-        <p className="note" style={{ marginTop: 10 }}>Arrows compare yesterday with a normal {dowName}: the average of the last {same.length || "four"} {dowName}s ({same.map((r) => r.day).join(", ") || "none yet"}). Weekends run at roughly a third of a weekday, so the same weekday is the fair comparison.</p>
+        <p className="note" style={{ marginTop: 10 }}>Normal means the same weekdays in the four weeks before each {kind === "day" ? "day" : "week"}, so a Saturday is compared with Saturdays: weekends run at roughly a third of a weekday.{hasToday ? " Today is still running and is left out of every comparison on this page." : ""}</p>
       </section>
 
       <section>
         <div className="sechead">
-          <h2>The funnel yesterday, top to bottom</h2>
-          <span className="note">Where the day was won or lost. The first four steps come from Mixpanel, the rest from the database. Mass referrers are left out.{FUNNEL && FUNNEL.stale ? " Mixpanel did not answer on the last refresh, so the top four rows are from the one before." : ""}</span>
+          <h2>The funnel, top to bottom</h2>
+          <span className="note">Where the {what} was won or lost. The first four steps come from Mixpanel, the rest from the database. Mass referrers are left out.{FUNNEL && FUNNEL.stale ? " Mixpanel did not answer on the last refresh, so the top four rows may be from the one before." : ""}</span>
         </div>
         <div className="tablewrap short">
           <table className="projtable" style={{ minWidth: 860 }}>
             <thead>
               <tr>
-                <th>Step</th><th className="num">Yesterday</th><th className="num">Normal {y.dow}</th><th style={{ paddingLeft: 18 }}>Against normal</th><th>Conversion from the step above</th>
-                {bases.map((b) => <th key={b.key} className="num" title={`${b.period}, average ${weekend ? "weekend day" : "weekday"}`}>{b.label}</th>)}
+                <th>Step</th><th className="num">{single ? (kind === "day" ? u0.label : "This week") : "Picked"}</th><th className="num">Normal</th><th style={{ paddingLeft: 18 }}>Against normal</th><th>Conversion from the step above</th>
+                {bases.map((b) => <th key={b.key} className="num" title={`${b.period}: the average weekday and weekend day, over the same full days`}>{b.label}</th>)}
               </tr>
             </thead>
             <tbody>
-              {steps.map((s) => {
-                const v = y[s.k], t = typRow[s.k], d = v === null || v === undefined ? null : chg(v, t);
+              {STEPS.map((s) => {
+                const v = S.tot(s.k), c = S.cmp(s.k);
                 return (
                   <tr key={s.k}>
                     <td className={s.indent ? "indent" : ""}>{s.label}<small style={{ display: "block", color: "var(--muted)", fontSize: 11.5 }}>{s.sub}</small></td>
-                    <td className="num"><b>{v === null || v === undefined ? "n/a" : fmt(v)}</b></td>
-                    <td className="num">{one(t)}</td>
-                    <td style={{ paddingLeft: 18 }}><Delta v={d} /></td>
-                    <td style={{ whiteSpace: "normal" }}>{convTxt(y, s)}{convTxt(typRow, s) ? <span className="muted"> · normally {convTxt(typRow, s).replace(/ (of|per) .*/, "")}</span> : null}</td>
-                    {bases.map((b) => <td key={b.key} className="num">{one(baseOf(b, s.k))}</td>)}
+                    <td className="num"><b>{fmt(v)}</b></td>
+                    <td className="num">{one(c.n)}</td>
+                    <td style={{ paddingLeft: 18 }}><Delta v={c.d} /></td>
+                    <td style={{ whiteSpace: "normal" }}>{convTxt(S.tot, s)}{convTxt((k) => S.cmp(k).n, s) ? <span className="muted"> · normally {convTxt((k) => S.cmp(k).n, s).replace(/ (of|per) .*/, "")}</span> : null}</td>
+                    {bases.map((b) => <td key={b.key} className="num">{one(S.base(b, s.k))}</td>)}
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-        <p className="note" style={{ marginTop: 8 }}>The last {bases.length} columns are the average {weekend ? "weekend day" : "weekday"} in three earlier periods: {bases.map((b) => `${b.label} (${b.period})`).join(", ")}. They tell you whether the campaign is running hotter than the iPhone ladder, the single-gift months or no gift at all. A friend's signup or onboarding can come from a link copied days earlier, so read the conversions as a trend, not as an exact rate.</p>
+        <p className="note" style={{ marginTop: 8 }}>The last {bases.length} columns are what the same {S.full.length === 1 ? "day" : `${S.full.length} full days`} looked like in three earlier periods, using their average {allWeekend ? "weekend day" : noWeekend ? "weekday" : "weekday and weekend day"}: {bases.map((b) => `${b.label} (${b.period})`).join(", ")}. They tell you whether the campaign is running hotter than the iPhone ladder, the single-gift months or no gift at all. A friend's signup or onboarding can come from a link copied days earlier, so read the conversions as a trend, not an exact rate.</p>
       </section>
 
-      {today && <section>
-        <div className="sechead"><h2>Today so far, {today.day}</h2><span className="note">Not a full day. For a rough check only; data refreshes every hour from 9 am to 11 pm, or when someone presses Refresh data.</span></div>
-        <div className="strip">
-          {[["signups", "signups"], ["onboardings", "onboarded"], ["cOnboardings", "company onboardings"], ["refPage", "opened the referral page"], ["copy", "copied their link"]]
-            .map(([k, l]) => <span key={k}><b>{today[k] === null || today[k] === undefined ? "n/a" : fmt(today[k])}</b> {l}</span>)}
-        </div>
+      {chosen.length > 1 && <section>
+        <div className="sechead"><h2>{kind === "day" ? "Day by day" : "Week by week"}</h2><span className="note">The {kind === "day" ? "days" : "weeks"} you picked. Arrows compare signups with normal. * still running.</span></div>
+        <div className="tablewrap short"><table className="projtable" style={{ minWidth: 720 }}>
+          <thead><tr><th>{kind === "day" ? "Day" : "Week"}</th>{hasFunnel && <th className="num">Referral page</th>}{hasFunnel && <th className="num">Copied link</th>}<th className="num">Signups</th><th>vs normal</th><th className="num">Company</th><th className="num">First-timers</th><th className="num">Onboarded</th><th className="num">Company</th></tr></thead>
+          <tbody>
+            {unitRows.slice().reverse().map(({ key, label, dow, s }) => (
+              <tr key={key}><td>{label} {dow && <span style={{ color: "var(--muted)" }}>{dow}</span>}</td>{hasFunnel && <td className="num">{fmt(s.tot("refPage"))}</td>}{hasFunnel && <td className="num">{fmt(s.tot("copy"))}</td>}<td className="num">{fmt(s.tot("signups"))}</td><td><Delta v={s.cmp("signups").d} /></td><td className="num">{fmt(s.tot("cSignups"))}</td><td className="num">{fmt(s.tot("firstTimers"))}</td><td className="num">{fmt(s.tot("onboardings"))}</td><td className="num">{fmt(s.tot("cOnboardings"))}</td></tr>
+            ))}
+            <tr className="hl"><td><b>Total</b></td>{hasFunnel && <td className="num"><b>{fmt(S.tot("refPage"))}</b></td>}{hasFunnel && <td className="num"><b>{fmt(S.tot("copy"))}</b></td>}<td className="num"><b>{fmt(S.tot("signups"))}</b></td><td><Delta v={sc.d} /></td><td className="num"><b>{fmt(S.tot("cSignups"))}</b></td><td className="num"><b>{fmt(firstT)}</b></td><td className="num"><b>{fmt(S.tot("onboardings"))}</b></td><td className="num"><b>{fmt(S.tot("cOnboardings"))}</b></td></tr>
+          </tbody>
+        </table></div>
       </section>}
-
-      <section>
-        <div className="sechead"><h2>The last seven days against the seven before</h2><span className="note">{last7.length ? `${last7[0].day} to ${last7[last7.length - 1].day}` : ""} against {prev7.length ? `${prev7[0].day} to ${prev7[prev7.length - 1].day}` : ""}. One slow day is noise; this is the trend. Up or down means more than 15% either way.</span></div>
-        <div className="live three">
-          {reads.map((r) => (
-            <div className="livecard" key={r.k} style={{ cursor: "default" }}>
-              <div><b>{r.label}</b><span>{fmt(r.a)} against {fmt(r.b)}{r.c === null ? "" : `, ${r.c > 0 ? "+" : ""}${r.c.toFixed(0)}%`}</span></div>
-              <span className={`pill ${tone(r.c)}`}>{r.c === null ? "n/a" : r.c > 15 ? "up" : r.c < -15 ? "down" : "level"}</span>
-            </div>
-          ))}
-        </div>
-        <Notes items={N.dailyRead} title="What yesterday says" />
-      </section>
 
       <section>
         <div className="grid2">
           <div>
-            <div className="sechead"><h2>Signups, last four weeks</h2><span className="note">Company signups in amber. Line: seven-day average. * today so far.</span></div>
+            <div className="sechead"><h2>Signups, {kind === "day" ? "last 30 days" : "last 12 weeks"}</h2><span className="note">Your pick is lit up; click a bar to pick it. Company signups in amber.{kind === "day" ? " Line: seven-day average." : ""} * still running.</span></div>
             <div className="chart" style={{ height: 240 }}>
               <ResponsiveContainer>
                 <ComposedChart data={chartRows} margin={{ top: 14, right: 8, left: -18, bottom: 0 }}>
@@ -1661,16 +1832,15 @@ function Yesterday({ T, go }) {
                   <YAxis {...axis(T)} allowDecimals={false} />
                   <Tooltip content={<Tip />} cursor={{ fill: T.wash }} />
                   <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-                  {MS.startLabel && <ReferenceLine x={MS.startLabel} stroke={T.muted} strokeDasharray="3 3" label={{ value: "ladder", position: "insideTopLeft", fontSize: 11, fill: T.muted }} />}
-                  <Bar isAnimationActive={false} dataKey="otherSignups" name="Individuals and not stated" stackId="s" fill={T.s1} maxBarSize={18}>{chartRows.map((x) => <Cell key={x.date} fill={T.s1} opacity={x.partial ? 0.45 : 1} />)}</Bar>
-                  <Bar isAnimationActive={false} dataKey="cSignups" name="Companies" stackId="s" fill={T.s4} radius={[3, 3, 0, 0]} maxBarSize={18}>{chartRows.map((x) => <Cell key={x.date} fill={T.s4} opacity={x.partial ? 0.45 : 1} />)}</Bar>
-                  <Line isAnimationActive={false} dataKey="avg7" name="7-day average, all signups" stroke={T.ink} strokeWidth={2} dot={false} />
+                  <Bar isAnimationActive={false} dataKey="otherSignups" name="Individuals and not stated" stackId="s" fill={T.s1} maxBarSize={kind === "day" ? 18 : 34} onClick={barClick} style={{ cursor: "pointer" }}>{chartRows.map((x) => <Cell key={x.key} fill={T.s1} opacity={op(x)} />)}</Bar>
+                  <Bar isAnimationActive={false} dataKey="cSignups" name="Companies" stackId="s" fill={T.s4} radius={[3, 3, 0, 0]} maxBarSize={kind === "day" ? 18 : 34} onClick={barClick} style={{ cursor: "pointer" }}>{chartRows.map((x) => <Cell key={x.key} fill={T.s4} opacity={op(x)} />)}</Bar>
+                  {kind === "day" && <Line isAnimationActive={false} dataKey="avg7" name="7-day average, all signups" stroke={T.ink} strokeWidth={2} dot={false} />}
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
           </div>
           <div>
-            <div className="sechead"><h2>{hasFunnel ? "Interest, last four weeks" : "Outcomes, last four weeks"}</h2><span className="note">{hasFunnel ? "People opening the referral page and copying their link: the earliest sign of a good or bad week." : "Onboardings by the day they happened."}</span></div>
+            <div className="sechead"><h2>{hasFunnel ? "Interest and onboardings" : "Onboardings"}, {kind === "day" ? "last 30 days" : "last 12 weeks"}</h2><span className="note">{hasFunnel ? "People opening the referral page and copying their link: the earliest sign of a good or bad stretch." : "Onboardings by the day they happened."}</span></div>
             <div className="chart" style={{ height: 240 }}>
               <ResponsiveContainer>
                 <ComposedChart data={chartRows} margin={{ top: 14, right: 8, left: -18, bottom: 0 }} barGap={1}>
@@ -1679,8 +1849,7 @@ function Yesterday({ T, go }) {
                   <YAxis {...axis(T)} allowDecimals={false} />
                   <Tooltip content={<Tip />} cursor={{ fill: T.wash }} />
                   <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
-                  {MS.startLabel && <ReferenceLine x={MS.startLabel} stroke={T.muted} strokeDasharray="3 3" />}
-                  {hasFunnel && <Bar isAnimationActive={false} dataKey="refPage" name="Opened the referral page" fill={T.dim} radius={[3, 3, 0, 0]} maxBarSize={18}>{chartRows.map((x) => <Cell key={x.date} fill={T.dim} opacity={x.partial ? 0.45 : 1} />)}</Bar>}
+                  {hasFunnel && <Bar isAnimationActive={false} dataKey="refPage" name="Opened the referral page" fill={T.dim} radius={[3, 3, 0, 0]} maxBarSize={kind === "day" ? 18 : 34} onClick={barClick} style={{ cursor: "pointer" }}>{chartRows.map((x) => <Cell key={x.key} fill={T.dim} opacity={op(x)} />)}</Bar>}
                   {hasFunnel && <Line isAnimationActive={false} dataKey="copy" name="Copied their link" stroke={T.s1} strokeWidth={2} dot={false} />}
                   <Line isAnimationActive={false} dataKey="onboardings" name="Friends onboarded" stroke={T.s3} strokeWidth={2} dot={false} />
                 </ComposedChart>
@@ -1693,50 +1862,30 @@ function Yesterday({ T, go }) {
       <section>
         <div className="grid2">
           <div>
-            <div className="sechead"><h2>Who referred yesterday</h2><span className="note">{yrefs.length ? `Top ${yrefs.length} of ${fmt(y.referrers)} referrers by signups.` : "Appears after the next refresh."}</span></div>
-            {yrefs.length > 0 && <div className="tablewrap short"><table className="compact" style={{ minWidth: 0 }}>
-              <thead><tr><th>Referrer</th><th>Type</th><th className="num">Signups</th><th className="num">Companies</th><th className="num">On the ladder so far</th></tr></thead>
-              <tbody>{yrefs.map((r) => (
+            <div className="sechead"><h2>Who referred</h2><span className="note">{!refsCovered ? "Referrer lists go back 90 days; pick something more recent." : refs.length ? `Top ${Math.min(20, refs.length)} of ${fmt(refs.length)} referrers by signups${chosen.length > 1 || kind === "week" ? " across your pick" : ""}.` : "Nobody referred in your pick, or the list appears after the next refresh."}</span></div>
+            {refsCovered && refs.length > 0 && <div className="tablewrap short"><table className="compact" style={{ minWidth: 0 }}>
+              <thead><tr><th>Referrer</th><th>Type</th><th className="num">Signups</th><th className="num">Companies</th>{rows.length > 1 && <th className="num">Days</th>}<th className="num">On the ladder so far</th></tr></thead>
+              <tbody>{refs.slice(0, 20).map((r) => (
                 <tr key={r.id}>
                   <td style={{ whiteSpace: "normal" }}>{r.name ? <>{r.name} <span className="muted">{r.id}</span></> : <>Exporter {r.id}</>}{r.first && <> <span className="pill">first time</span></>}</td>
-                  <td>{r.bt}</td><td className="num">{r.signups}</td><td className="num">{r.company || ""}</td><td className="num">{r.campaignSignups}</td>
+                  <td>{r.bt}</td><td className="num">{r.signups}</td><td className="num">{r.company || ""}</td>{rows.length > 1 && <td className="num">{r.days}</td>}<td className="num">{r.campaignSignups}</td>
                 </tr>))}
               </tbody>
             </table></div>}
             <p className="note" style={{ marginTop: 10 }}><a href="#referrers" onClick={(e) => { e.preventDefault(); go("referrers"); }}>Every referrer on the live campaign</a></p>
           </div>
           <div>
-            <div className="sechead"><h2>Go deeper</h2><span className="note">When yesterday raises a question.</span></div>
+            <div className="sechead"><h2>Go deeper</h2><span className="note">When the numbers raise a question.</span></div>
             <div className="live" style={{ gridTemplateColumns: "1fr" }}>
+              <button className="livecard" onClick={() => go(kind === "day" ? "weekly" : "daily")}><div><b>{kind === "day" ? "How do the weeks compare?" : "Which days made the week?"}</b><span>{kind === "day" ? "The Weekly tab adds up Monday to Sunday and compares each week with the four before." : "The Daily tab shows any of the last 30 days, today included."}</span></div><span className="pill gray">{kind === "day" ? "weekly" : "daily"}</span></button>
               <button className="livecard" onClick={() => go("campaign")}><div><b>Is the campaign working?</b><span>{MS.label}: day {SNAPSHOT.campaignDay} of {SNAPSHOT.campaignDays}, {fmt(HEADLINE.signups)} signups, {fmt(HEADLINE.onboardings)} onboarded, {fmt(HEADLINE.rewardsClaimed)} gift{HEADLINE.rewardsClaimed === 1 ? "" : "s"} claimed.</span></div><span className="pill live">campaign</span></button>
               {COMPANY && <button className="livecard" onClick={() => go("company")}><div><b>Are companies coming in?</b><span>{fmt(COMPANY.proj.toDate + COMPANY.proj.todaySoFar)} company onboardings in {COMPANY.monthShort} against a target of {fmt(COMPANY.proj.target)}. Day {COMPANY.dayN} of the company offer.</span></div><span className="pill">companies</span></button>}
               <button className="livecard" onClick={() => go("quality")}><div><b>Are the friends finishing onboarding?</b><span>Guardrails: onboarding speed, how many go on to pay, and the type and size of referees.</span></div><span className="pill gray">quality</span></button>
-              <button className="livecard" onClick={() => go("month")}><div><b>Where does the month land?</b><span>{MONTH.monthName}: day {MONTH.fullDays + 1} of {MONTH.daysInMonth}. {MONTH.proj.onboardings.projected != null ? `Onboardings projecting about ${fmt(MONTH.proj.onboardings.projected)}.` : "Too early for a projection."}</span></div><span className="pill gray">month</span></button>
+              <button className="livecard" onClick={() => go("month")}><div><b>Where does the month land?</b><span>{MONTH.monthName}: day {MONTH.fullDays + 1} of {MONTH.daysInMonth}. {MONTH.proj.onboardings.projected != null ? `Onboardings projecting about ${fmt(MONTH.proj.onboardings.projected)} against the ${fmt(MONTH.target || PACE.target)} target.` : "Too early for a projection."}</span></div><span className="pill gray">month</span></button>
             </div>
           </div>
         </div>
-      </section>
-
-      <section>
-        <details className="more">
-          <summary>Every day for the last two weeks, and week by week</summary>
-          <div className="grid2" style={{ marginTop: 14 }}>
-            <div>
-              <div className="tablewrap short"><table className="projtable" style={{ minWidth: 640 }}>
-                <thead><tr><th>Day</th>{hasFunnel && <th className="num">Referral page</th>}{hasFunnel && <th className="num">Copied link</th>}<th className="num">Signups</th><th className="num">Company</th><th className="num">Referrers</th><th className="num">First-timers</th><th className="num">Onboarded</th><th className="num">Company</th></tr></thead>
-                <tbody>{DAYROWS.slice(-14).reverse().map((r) => <tr key={r.date} className={r.partial ? "hl" : ""}><td>{r.label} <span style={{ color: "var(--muted)" }}>{r.dow}</span></td>{hasFunnel && <td className="num">{fmt(r.refPage)}</td>}{hasFunnel && <td className="num">{fmt(r.copy)}</td>}<td className="num">{fmt(r.signups)}</td><td className="num">{fmt(r.cSignups)}</td><td className="num">{fmt(r.referrers)}</td><td className="num">{fmt(r.firstTimers)}</td><td className="num">{fmt(r.onboardings)}</td><td className="num">{fmt(r.cOnboardings)}</td></tr>)}</tbody>
-              </table></div>
-              <p className="note" style={{ marginTop: 8 }}>* today so far.</p>
-            </div>
-            <div>
-              <div className="tablewrap short"><table className="projtable" style={{ minWidth: 560 }}>
-                <thead><tr><th>Week</th>{hasFunnel && <th className="num">Referral page</th>}{hasFunnel && <th className="num">Copied link</th>}<th className="num">Signups</th><th className="num">Company</th><th className="num">Onboarded</th><th className="num">Company</th></tr></thead>
-                <tbody>{weeks.slice().reverse().map((w, i) => <tr key={w.weekOf} className={i === 0 ? "hl" : ""}><td>{w.weekOf} to {w.to}</td>{hasFunnel && <td className="num">{fmt(sumK(w.rows, "refPage"))}</td>}{hasFunnel && <td className="num">{fmt(sumK(w.rows, "copy"))}</td>}<td className="num">{fmt(sumK(w.rows, "signups"))}</td><td className="num">{fmt(sumK(w.rows, "cSignups"))}</td><td className="num">{fmt(sumK(w.rows, "onboardings"))}</td><td className="num">{fmt(sumK(w.rows, "cOnboardings"))}</td></tr>)}</tbody>
-              </table></div>
-              <p className="note" style={{ marginTop: 8 }}>Seven-day blocks ending yesterday, newest first. Referral page and link numbers are the sum of each day's unique people.</p>
-            </div>
-          </div>
-        </details>
+        {kind === "day" && <Notes items={N.dailyRead} title="What yesterday says" />}
       </section>
     </>
   );
@@ -2133,12 +2282,13 @@ function Company({ T, go }) {
   const months = C.months, lastFull = months.filter((m) => !m.partial).slice(-1)[0] || {}, cur = months[months.length - 1] || {};
   const prev3 = months.filter((m) => !m.partial).slice(-3);
   const avg3 = (k) => (prev3.length ? prev3.reduce((a, m) => a + (m[k] || 0), 0) / prev3.length : null);
-  const full = C.recent.filter((r) => !r.partial);
-  const pre = full.filter((r) => r.date < C.launch), post = C.recent.filter((r) => r.date >= C.launch);
+  const recent35 = C.recent.slice(-35);
+  const full = recent35.filter((r) => !r.partial);
+  const pre = full.filter((r) => r.date < C.launch), post = recent35.filter((r) => r.date >= C.launch);
   const preWd = pre.filter((r) => r.dow !== "Sat" && r.dow !== "Sun");
   const perDayPre = (k, rows) => (rows.length ? sumK(rows, k) / rows.length : null);
   const postFull = post.filter((r) => !r.partial);
-  const chartRows = C.recent.slice(-28).map((r) => ({ ...r, label: r.day + (r.partial ? "*" : "") }));
+  const chartRows = recent35.slice(-28).map((r) => ({ ...r, label: r.day + (r.partial ? "*" : "") }));
   const monthRows = months.map((m) => ({ ...m, label: m.month + (m.partial ? "*" : "") }));
   const ladder = C.camp;
   const cReferees = C.list.map((x) => ({ id: x[0], type: CTYPE[x[1]] || x[1], ref: x[2], refBt: CTYPE[x[3]] || BT[x[3]] || x[3], signup: x[4], ob: x[5], act: x[6], state: STATE[x[7]] || x[7], band: BAND[x[8]] || x[8] || "", post: x[4] >= C.launch }));
@@ -2326,7 +2476,7 @@ function Details({ go }) {
   ];
   return (
     <>
-      <div className="pagehead"><div><h2 style={{ fontSize: 18 }}>Details</h2><p className="sub">Everything behind the main tabs. Nothing here needs a daily look; come when a number on Yesterday, Campaign or Company referrals raises a question.</p></div></div>
+      <div className="pagehead"><div><h2 style={{ fontSize: 18 }}>Details</h2><p className="sub">Everything behind the main tabs. Nothing here needs a daily look; come when a number on Daily, Weekly, Campaign or Company referrals raises a question.</p></div></div>
       <section className="first">
         <div className="live">
           {cards.map(([k, h, s, p]) => <button key={k} className="livecard" onClick={() => go(k)}><div><b>{h}</b><span>{s}</span></div><span className="pill gray">{p}</span></button>)}
@@ -2341,11 +2491,11 @@ function Details({ go }) {
 // ============================================================================
 
 // Three tabs for the daily look, one for the month, and everything else behind Details.
-const PRIMARY = [["yesterday", "Yesterday"], ["campaign", "Campaign"], ["company", "Company referrals"], ["month", `${(D.MONTH || PACE).monthName}`], ["quality", "Onboarding quality"]];
+const PRIMARY = [["daily", "Daily"], ["weekly", "Weekly"], ["campaign", "Campaign"], ["company", "Company referrals"], ["month", `${(D.MONTH || PACE).monthName}`], ["quality", "Onboarding quality"]];
 const DETAIL_TABS = [["trends", "Trends"], ["cohorts", "Cohorts"], ["referrers", "Referrers"], ["campaigns", "Past campaigns"], ["gold", "Gold coin pilot"], ["reads", "Reads"]];
-const ALIAS = { overview: "trends", daily: "yesterday", milestone: "campaign", help: "details" };   // links to the old tab names keep working
+const ALIAS = { overview: "trends", yesterday: "daily", milestone: "campaign", help: "details" };   // links to the old tab names keep working
 const VIEWS = PRIMARY.concat([["details", "Details"]], DETAIL_TABS).map((t) => t[0]);
-const readHash = () => { let h = (window.location.hash || "").replace("#", ""); h = ALIAS[h] || h; return VIEWS.includes(h) ? h : "yesterday"; };
+const readHash = () => { let h = (window.location.hash || "").replace("#", ""); h = ALIAS[h] || h; return VIEWS.includes(h) ? h : "daily"; };
 
 function HowTo() {
   return (
@@ -2353,7 +2503,8 @@ function HowTo() {
       <details className="more">
         <summary>How to read this page</summary>
         <div className="howto" style={{ marginTop: 14 }}>
-          <div><b>Every morning: Yesterday</b><span>One sentence, five numbers and the funnel. Green or red arrows compare with the same weekday in the last four weeks.</span></div>
+          <div><b>Every morning: Daily</b><span>Opens on yesterday: one sentence, five numbers and the funnel. Pick any of the last 30 days at the top, today included, or switch to "Several days" to add them up. Arrows compare with the same weekdays in the four weeks before.</span></div>
+          <div><b>Every Monday: Weekly</b><span>Opens on last week, Monday to Sunday, against the four weeks before it. Pick any of the last 12 weeks, or several at once.</span></div>
           <div><b>Twice a week: Campaign</b><span>Is the live ladder bringing signups, who is close to a gift, what has been claimed.</span></div>
           <div><b>Twice a week: Company referrals</b><span>Company onboardings against the month's target, who refers companies, and every company on the ladder.</span></div>
           <div><b>Weekly: the month</b><span>Where signups and onboardings will land by month end.</span></div>
@@ -2451,7 +2602,8 @@ export default function MilestoneDashboard() {
   const cycle = () => { const next = pref === "auto" ? "dark" : pref === "dark" ? "light" : "auto"; setPref(next); setPrefState(next); };
   const inDetails = view === "details" || DETAIL_TABS.some((t) => t[0] === view);
   const yRow = MONTH && MONTH.recent ? MONTH.recent.filter((r) => !r.partial).slice(-1)[0] : null;
-  const counts = { yesterday: yRow ? yRow.day : "", campaign: SNAPSHOT.campaignEnded ? "ended" : `day ${SNAPSHOT.campaignDay}`, company: COMPANY ? `${fmt(COMPANY.proj.toDate + COMPANY.proj.todaySoFar)}${COMPANY.proj.target ? " of " + COMPANY.proj.target : ""}` : "", month: MONTH ? `day ${MONTH.fullDays + 1}` : "" };
+  const wRow = WEEK_UNITS.length ? WEEK_UNITS[WEEK_UNITS.length - 1] : null;
+  const counts = { daily: yRow ? yRow.day : "", weekly: wRow ? `w/c ${wRow.from}` : "", campaign: SNAPSHOT.campaignEnded ? "ended" : `day ${SNAPSHOT.campaignDay}`, company: COMPANY ? `${fmt(COMPANY.proj.toDate + COMPANY.proj.todaySoFar)}${COMPANY.proj.target ? " of " + COMPANY.proj.target : ""}` : "", month: MONTH ? `day ${MONTH.fullDays + 1}` : "" };
 
   return (
     <div className="app">
@@ -2479,7 +2631,8 @@ export default function MilestoneDashboard() {
           <button className={view === "details" ? "on" : ""} onClick={() => go("details")}>All details</button>
           {DETAIL_TABS.map(([k, label]) => <button key={k} className={view === k ? "on" : ""} onClick={() => go(k)}>{label}</button>)}
         </div>}
-        {view === "yesterday" && <Yesterday T={T} go={go} />}
+        {view === "daily" && <Period key="day" kind="day" T={T} go={go} />}
+        {view === "weekly" && <Period key="week" kind="week" T={T} go={go} />}
         {view === "campaign" && <Campaign T={T} go={go} />}
         {view === "company" && <Company T={T} go={go} />}
         {view === "month" && <MonthProjection T={T} />}
@@ -2491,7 +2644,7 @@ export default function MilestoneDashboard() {
         {view === "referrers" && <Referrers />}
         {view === "quality" && <Quality T={T} />}
         {view === "campaigns" && <Campaigns T={T} />}
-        {(view === "yesterday" || view === "details") && <HowTo />}
+        {(view === "daily" || view === "details") && <HowTo />}
 
         <footer>
           Refreshed every hour from 9 am to 11 pm IST, and on request, from Metabase and Mixpanel; the last refresh was {SNAPSHOT.asOf}. A referral counts as activated on the referee's first settled payment. A company is a Pvt Ltd, LLP or Partnership. Internal ids 2, 3, 4, 14, the affiliate referrer 38679 and any flagged referrers are excluded from campaign numbers. Monthly onboarding counts against target include every referral onboarding, flagged referrers included. Share rate is the share of exporters with a settled payment in the period who also referred in it.

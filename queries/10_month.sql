@@ -33,7 +33,7 @@ robs AS (SELECT ob.fo d, COUNT(*) n FROM rd JOIN ob ON ob.exporter_id = rd.refer
 racts AS (SELECT act.fa d, COUNT(*) n FROM rd JOIN act ON act.exporter_id = rd.referee, m WHERE act.fa >= m.m3 GROUP BY 1),
 coins AS (SELECT (claimed_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date d, referrer_exporter_id ref FROM referral_milestone_claim
           WHERE {{COIN_CLAIM}} AND is_deleted = false AND status = 'CLAIMED' AND referrer_exporter_id NOT IN ({{EXCLUDED}})),
-days AS (SELECT g::date d FROM m, today, generate_series(m.m3, today.d, INTERVAL '1 day') g),
+days AS (SELECT g::date d FROM m, today, generate_series(LEAST(m.m3, today.d - 126), today.d, INTERVAL '1 day') g),
 p AS (SELECT unnest(ARRAY[{{GOLD_PILOT_IDS}}]::bigint[]) exporter_id),
 mrr AS (SELECT rr.*, EXISTS (SELECT 1 FROM p WHERE p.exporter_id = rr.ref) pinned, f.first_sd >= m.m0 first_month FROM rr JOIN firsts f USING (ref), m WHERE rr.sd >= m.m0),
 gref AS (SELECT ref, COUNT(*) signups, COUNT(*) FILTER (WHERE st IN ('ONBOARDING_COMPLETE','ACHIEVED')) onboarded, COUNT(*) FILTER (WHERE st = 'ACHIEVED') achieved,

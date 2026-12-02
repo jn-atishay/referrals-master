@@ -16,8 +16,9 @@
 --   'refpts' k = j. v1 = JSON object {referrer id: [company signups, company onboarded, company activated, type of first activated referee]}.
 --   'list'   k = j. v1 = JSON array, one row per company referee on the live campaign:
 --            [referee id, type code, referrer id, referrer type code, signup date, onboarded date, activated date, state, stated band].
---   'yref'   k = referrer id, yesterday's referrers (top 15). v1 signups yesterday, v2 company signups yesterday, v3 first ever referral
---            yesterday (t/f), v4 business type code, v5 name (blank unless {{SHOW_NAMES}}), v6 signups on the live campaign so far.
+--   'yref'   k = referrer id, one row per referrer per day for the last 90 days including today. v1 signups that day, v2 company
+--            signups that day, v3 first ever referral that day (t/f), v4 business type code, v5 name (blank unless {{SHOW_NAMES}}),
+--            v6 signups on the live campaign so far, v7 the date.
 --   'base'   k = baseline period key. v1 wd | we (Mon-Fri / Sat-Sun), v2 days, v3 signups per day, v4 onboardings per day,
 --            v5 company onboardings per day.
 WITH today AS (SELECT (now() AT TIME ZONE 'Asia/Kolkata')::date d),
@@ -50,7 +51,7 @@ act AS (SELECT exporter_id, MIN(settlement_date AT TIME ZONE 'UTC' AT TIME ZONE 
         FROM public."transaction" WHERE transaction_state = 'EXPORTER_SUCCESS' GROUP BY 1),
 robs AS (SELECT ob.fo d, e.grp, e.code FROM rd JOIN ob ON ob.exporter_id = rd.referee JOIN ex e ON e.id = rd.referee),
 racts AS (SELECT act.fa d, e.grp FROM rd JOIN act ON act.exporter_id = rd.referee JOIN ex e ON e.id = rd.referee),
-days AS (SELECT g::date d FROM m, today, generate_series(m.m3, today.d, INTERVAL '1 day') g),
+days AS (SELECT g::date d FROM m, today, generate_series(LEAST(m.m3, today.d - 126), today.d, INTERVAL '1 day') g),
 months AS (SELECT (m.m0 - (i || ' month')::interval)::date ms FROM m, generate_series(0, 12) i),
 camp AS (SELECT rr.*, CASE WHEN rr.sd >= DATE '{{COMPANY_LAUNCH}}' THEN 'post' ELSE 'pre' END phase FROM rr WHERE rr.campaign_id = {{CAMPAIGN_ID}}),
 ach AS (
@@ -111,8 +112,8 @@ SELECT 'list', 'j', (SELECT COALESCE(json_agg(json_build_array(c.referee, c.code
 UNION ALL
 SELECT 'yref', y.ref::text, y.n::text, y.cn::text, CASE WHEN f.first_sd = y.sd THEN 't' ELSE 'f' END, COALESCE(e.code, ''),
   CASE WHEN {{SHOW_NAMES}} THEN COALESCE(initcap((SELECT MIN(full_name) FROM exporter_user u WHERE u.exporter_id = y.ref)), '') ELSE '' END,
-  (SELECT COUNT(*) FROM camp WHERE camp.ref = y.ref)::text, NULL, NULL
-FROM (SELECT ref, sd, COUNT(*) n, COUNT(*) FILTER (WHERE grp = 'C') cn FROM rr, today WHERE sd = today.d - 1 GROUP BY 1, 2 ORDER BY 3 DESC, 1 LIMIT 15) y
+  (SELECT COUNT(*) FROM camp WHERE camp.ref = y.ref)::text, y.sd::text, NULL
+FROM (SELECT ref, sd, COUNT(*) n, COUNT(*) FILTER (WHERE grp = 'C') cn FROM rr, today WHERE sd >= today.d - 89 GROUP BY 1, 2) y
   JOIN firsts f ON f.ref = y.ref LEFT JOIN ex e ON e.id = y.ref
 UNION ALL
 SELECT 'base', pd.pk, pd.dt, COUNT(*)::text,
