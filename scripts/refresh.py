@@ -18,6 +18,8 @@ import ssl
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -87,13 +89,26 @@ class Sources:
         self.ctx = ssl_context()
 
     def _get(self, req, timeout):
-        last = None
-        for attempt in range(2):  # retry once, as the routine always did
+        """Retry once on any error. When Mixpanel says it is busy (429, or the 403 it sometimes sends when rate limited),
+        wait about a minute and try again, up to three tries, instead of giving up."""
+        last, busy_waits = None, 0
+        attempt = 0
+        while attempt < 2:
             try:
                 with urllib.request.urlopen(req, timeout=timeout, context=self.ctx) as r:
                     return json.load(r)
+            except urllib.error.HTTPError as e:
+                last = e
+                if e.code in (429, 403) and "mixpanel.com" in req.full_url and busy_waits < 3:
+                    busy_waits += 1
+                    wait = int(e.headers.get("Retry-After") or 0) or 65
+                    print(f"Mixpanel busy (HTTP {e.code}), waiting {min(wait, 120)}s", file=sys.stderr)
+                    time.sleep(min(wait, 120))
+                    continue
+                attempt += 1
             except Exception as e:  # noqa: BLE001
                 last = e
+                attempt += 1
         raise RuntimeError(f"{req.full_url.split('?')[0]}: {last}")
 
     def metabase(self, sql, database_id):
@@ -124,6 +139,29 @@ class Sources:
         return {k: [int(v["analysis"]["starting_amount"]), int(v["analysis"]["completion"])] for k, v in r["data"].items()}
 
     def mixpanel_unique(self, event, where, frm, to):
+        """Unique users over a whole window. Windows that end before today cannot change during the day, so the answer is
+        kept in raw/mp_cache.json until the date changes: hourly runs ask Mixpanel once a day instead of every hour."""
+        today_iso = dt.datetime.now(IST).date().isoformat()
+        key = json.dumps([event, where, frm.isoformat(), to.isoformat()])
+        cache_path = ROOT / "raw" / "mp_cache.json"
+        cache = {}
+        if to.isoformat() < today_iso and cache_path.exists():
+            try:
+                cache = json.loads(cache_path.read_text())
+            except Exception:  # noqa: BLE001
+                cache = {}
+            if cache.get("day") == today_iso and key in cache.get("items", {}):
+                return cache["items"][key]
+        n = self._mixpanel_unique(event, where, frm, to)
+        if to.isoformat() < today_iso:
+            if cache.get("day") != today_iso:
+                cache = {"day": today_iso, "items": {}}
+            cache["items"][key] = n
+            cache_path.parent.mkdir(exist_ok=True)
+            cache_path.write_text(json.dumps(cache))
+        return n
+
+    def _mixpanel_unique(self, event, where, frm, to):
         days = (to - frm).days + 1
         q = urllib.parse.urlencode({"project_id": self.c["mp_project"], "event": event, "from_date": frm.isoformat(), "to_date": to.isoformat(),
                                     "type": "unique", "interval": days, "where": where})
