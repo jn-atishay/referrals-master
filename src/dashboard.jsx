@@ -817,11 +817,11 @@ function Campaign({ T, go }) {
       <div className="pagehead">
         <div>
           <h2 style={{ fontSize: 18 }}>{MS.label}: how the live campaign is doing</h2>
-          <p className="lede"><b>{fmt(HEADLINE.signups)} signups from {fmt(HEADLINE.referrers)} referrers in {SNAPSHOT.campaignDay} days.</b> {fmt(HEADLINE.onboardings)} friends have onboarded ({HEADLINE.signupToOb}% of signups), {fmt(HEADLINE.companySignups)} of the signups are companies, and {claimedN} gift{claimedN === 1 ? "" : "s"} claimed so far.{wkChg !== null ? ` The last seven days brought ${fmt(wk(lastWeek, "signups"))} signups against ${fmt(wk(weekBefore, "signups"))} the week before.` : ""}</p>
+          <p className="lede"><b>{fmt(HEADLINE.signups)} signups from {fmt(HEADLINE.referrers)} referrers in {SNAPSHOT.campaignDay} days.</b> {fmt(HEADLINE.onboardings)} referees have onboarded ({HEADLINE.signupToOb}% of signups), {fmt(HEADLINE.companySignups)} of the signups are companies, and {claimedN} gift{claimedN === 1 ? "" : "s"} claimed so far.{wkChg !== null ? ` The last seven days brought ${fmt(wk(lastWeek, "signups"))} signups against ${fmt(wk(weekBefore, "signups"))} the week before.` : ""}</p>
         </div>
         <div className="count">
           <b>{SNAPSHOT.campaignEnded ? "Campaign ended" : `Day ${SNAPSHOT.campaignDay} of ${SNAPSHOT.campaignDays}`}</b>
-          <span className="sub">{SNAPSHOT.campaignEnded ? `on ${SNAPSHOT.campaignEnd}` : `${SNAPSHOT.daysLeft} days left to sign friends up`}</span>
+          <span className="sub">{SNAPSHOT.campaignEnded ? `on ${SNAPSHOT.campaignEnd}` : `${SNAPSHOT.daysLeft} days left to sign referees up`}</span>
         </div>
       </div>
 
@@ -838,11 +838,11 @@ function Campaign({ T, go }) {
             <div><b>A company counts as {COMPANY.points}</b><span>{COMPANY.types}. Live since {COMPANY.launchLabel}. <a href="#company" onClick={(e) => { e.preventDefault(); go("company"); }}>Company referrals tab</a></span></div>
           </div>}
         </div>
-        <p className="note" style={{ marginTop: 10 }}>Friends must sign up between {MS.startLabel} and {MS.endLabel}{MS.deadlineLabel ? ` and make their first payment by ${MS.deadlineLabel}` : ""}. {MS.rules || ""} The friend always gets $30. Until 30 Nov the first gift was a 24K gold coin.</p>
+        <p className="note" style={{ marginTop: 10 }}>Referees must sign up between {MS.startLabel} and {MS.endLabel}{MS.deadlineLabel ? ` and make their first payment by ${MS.deadlineLabel}` : ""}. {MS.rules || ""} The referee always gets $30. Until 30 Nov the first gift was a 24K gold coin.</p>
       </section>
 
       <section>
-        <div className="sechead"><h2>Campaign totals</h2><span className="note">Signups tagged to campaign {MS.campaignId} only. How many of these friends go on to pay is a guardrail, on the Onboarding quality tab.</span></div>
+        <div className="sechead"><h2>Campaign totals</h2><span className="note">Signups tagged to campaign {MS.campaignId} only. How many of these referees go on to pay is a guardrail, on the Onboarding quality tab.</span></div>
         <div className="stats">
           <Stat T={T} label="Signups" value={fmt(HEADLINE.signups)} hero sub={perDay ? `${perDay.toFixed(1)} a day` : ""} />
           <Stat T={T} label="Referrers" value={fmt(HEADLINE.referrers)} sub={`${HEADLINE.signupsPerReferrer} signups each`} />
@@ -900,8 +900,8 @@ function Campaign({ T, go }) {
                 <div className="n">{r.referrers}</div>
               </div>
             ))}
-            <div className="legend"><span><i />referrers on this rung</span><span><i className="hatch" />their onboarded friends still to pay</span></div>
-            <p className="note" style={{ marginTop: 12 }}>Ladder points come from friends who make a first payment, so this part moves slowly and lags signups by weeks. {N.ladder}</p>
+            <div className="legend"><span><i />referrers on this rung</span><span><i className="hatch" />their onboarded referees still to pay</span></div>
+            <p className="note" style={{ marginTop: 12 }}>Ladder points come from referees who make a first payment, so this part moves slowly and lags signups by weeks. {N.ladder}</p>
           </div>
           <div>
             <div className="sechead"><h2>Closest to the next gift</h2><span className="note">For Support and Sales to nudge.</span></div>
@@ -1016,8 +1016,8 @@ function Campaign({ T, go }) {
       <section>
         <div className="sechead"><h2>Go deeper</h2></div>
         <div className="live three">
-          <button className="livecard" onClick={() => go("referrers")}><div><b>Every referrer</b><span>{fmt(REFERRERS.length)} people, sortable, with each friend they brought.</span></div><span className="pill gray">list</span></button>
-          <button className="livecard" onClick={() => go("quality")}><div><b>Onboarding quality</b><span>Do the friends this campaign brings finish onboarding and pay, as usual?</span></div><span className="pill gray">quality</span></button>
+          <button className="livecard" onClick={() => go("referrers")}><div><b>Every referrer</b><span>{fmt(REFERRERS.length)} people, sortable, with each referee they brought.</span></div><span className="pill gray">list</span></button>
+          <button className="livecard" onClick={() => go("quality")}><div><b>Onboarding quality</b><span>Do the referees this campaign brings finish onboarding and pay, as usual?</span></div><span className="pill gray">quality</span></button>
           <button className="livecard" onClick={() => go("campaigns")}><div><b>Against past campaigns</b><span>Every gift campaign since 2025 side by side.</span></div><span className="pill gray">history</span></button>
         </div>
       </section>
@@ -1197,7 +1197,7 @@ function Quality({ T }) {
       <div className="pagehead">
         <div>
           <h2 style={{ fontSize: 18 }}>Onboarding quality: the guardrails</h2>
-          <p className="lede"><b>The daily tabs count signups and onboardings. This tab checks those friends are real customers:</b> do they finish onboarding quickly, do they go on to make a first payment, and are they the kind of business we want. These numbers move slowly; look once a week, or when signups jump and you want to know if they are any good.</p>
+          <p className="lede"><b>The daily tabs count signups and onboardings. This tab checks those referees are real customers:</b> do they finish onboarding quickly, do they go on to make a first payment, and are they the kind of business we want. These numbers move slowly; look once a week, or when signups jump and you want to know if they are any good.</p>
         </div>
       </div>
 
@@ -1205,8 +1205,8 @@ function Quality({ T }) {
         <div className="stats">
           <Stat T={T} label="Signups that onboarded, live campaign" value={`${HEADLINE.signupToOb}%`} hero sub={`${fmt(HEADLINE.onboardings)} of ${fmt(HEADLINE.signups)} on the ${MS.short || "ladder"}; the newest signups are still finishing`} />
           {matureWk && <Stat T={T} label={`Onboarded within 7 days, week of ${matureWk.week}`} value={`${matureWk.ob7d}%`} sub={`${fmt(matureWk.signups)} campaign signups that week; ${matureWk.ob1d}% within a day`} />}
-          {cohTot.s > 0 && <Stat T={T} label="Onboarded friends who paid" value={pct(cohTot.a, cohTot.o)} sub={`referee signups ${COMPANY.cohortWindow}: ${fmt(cohTot.a)} of ${fmt(cohTot.o)} onboarded have made a first payment`} />}
-          <Stat T={T} label={`Referral activations, ${lastFull.month || "last month"}`} value={fmt(lastFull.refActivations)} sub={`first payments by referred friends that month; the three months before averaged ${avgPrev3("refActivations") == null ? "n/a" : Math.round(avgPrev3("refActivations"))}`} spark={TRENDS.slice(-12).map((t) => t.refActivations)} />
+          {cohTot.s > 0 && <Stat T={T} label="Onboarded referees who paid" value={pct(cohTot.a, cohTot.o)} sub={`referee signups ${COMPANY.cohortWindow}: ${fmt(cohTot.a)} of ${fmt(cohTot.o)} onboarded have made a first payment`} />}
+          <Stat T={T} label={`Referral activations, ${lastFull.month || "last month"}`} value={fmt(lastFull.refActivations)} sub={`first payments by referees that month; the three months before averaged ${avgPrev3("refActivations") == null ? "n/a" : Math.round(avgPrev3("refActivations"))}`} spark={TRENDS.slice(-12).map((t) => t.refActivations)} />
         </div>
         <Notes items={N.guardrail} title="Are the guardrails holding?" />
       </section>
@@ -1228,10 +1228,10 @@ function Quality({ T }) {
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
-            <p className="note" style={{ marginTop: 8 }}>A friend usually pays days or weeks after onboarding, so a month's activations mostly come from earlier months' onboardings. Read the trend, not the ratio of a single month.</p>
+            <p className="note" style={{ marginTop: 8 }}>A referee usually pays days or weeks after onboarding, so a month's activations mostly come from earlier months' onboardings. Read the trend, not the ratio of a single month.</p>
           </div>
           <div>
-            <div className="sechead"><h2>How fast campaign signups onboard</h2><span className="note">By the week the friend signed up on the live campaign. The newest weeks are still filling in.</span></div>
+            <div className="sechead"><h2>How fast campaign signups onboard</h2><span className="note">By the week the referee signed up on the live campaign. The newest weeks are still filling in.</span></div>
             <div className="tablewrap short"><table className="compact" style={{ minWidth: 0 }}>
               <thead><tr><th>Signup week</th><th className="num">Signups</th><th className="num">Onboarded in 1 day</th><th className="num">In 7 days</th><th className="num">So far</th><th className="num">Paid, of onboarded</th><th className="num">Median days onboarded to paid</th></tr></thead>
               <tbody>{QUALITY.map((q) => (
@@ -1627,18 +1627,18 @@ const STEPS = [
   { k: "home", label: "Opened the app", sub: "unique exporters on the home page, summed by day", conv: null },
   { k: "refPage", label: "Opened the referral page", sub: "unique exporters, summed by day", conv: ["home", "of app visitors"] },
   { k: "copy", label: "Copied their link", sub: "unique exporters, summed by day", conv: ["refPage", "of referral page visitors"] },
-  { k: "landed", label: "Friends landed on a link", sub: "link opens", conv: ["copy", "per person who copied", true] },
-  { k: "signups", label: "Friends signed up", sub: "referee signups", conv: ["landed", "of link opens"] },
-  { k: "onboardings", label: "Friends onboarded", sub: "first referrer only", conv: ["signups", "of signups"] },
+  { k: "landed", label: "Referees landed on a link", sub: "link opens", conv: ["copy", "per person who copied", true] },
+  { k: "signups", label: "Referees signed up", sub: "referee signups", conv: ["landed", "of link opens"] },
+  { k: "onboardings", label: "Referees onboarded", sub: "first referrer only", conv: ["signups", "of signups"] },
   { k: "cOnboardings", label: "of which companies", sub: "Pvt Ltd, LLP, Partnership", conv: ["onboardings", "of onboardings"], indent: true },
 ];
 // Conversion rates compared with the three baselines. Daily ratios, so they differ from Mixpanel's same-session funnels.
 const RATES = [
   { n: "refPage", dn: "home", label: "App to referral page", sub: "referral page visitors / app visitors" },
-  { n: "copy", dn: "refPage", label: "Referral page to copied link", sub: "people copying / referral page visitors" },
-  { n: "landed", dn: "copy", label: "Link opens per person who copied", sub: "friends opening a link / people copying", ratio: true },
-  { n: "signups", dn: "landed", label: "Link opens to signups", sub: "friends signing up / link opens" },
-  { n: "onboardings", dn: "signups", label: "Signups to onboarded", sub: "friends onboarded / friends signed up" },
+  { n: "copy", dn: "refPage", label: "Referral page to copied link", sub: "referrers copying / referral page visitors" },
+  { n: "landed", dn: "copy", label: "Link opens per person who copied", sub: "referees opening a link / referrers copying", ratio: true },
+  { n: "signups", dn: "landed", label: "Link opens to signups", sub: "referees signing up / link opens" },
+  { n: "onboardings", dn: "signups", label: "Signups to onboarded", sub: "referees onboarded / referees signed up" },
   { n: "cOnboardings", dn: "onboardings", label: "Onboardings that are companies", sub: "Pvt Ltd, LLP, Partnership" },
 ];
 const BASE_SHORT = { milestone: "iPhone", gifts: "1 gift", none: "No gift" };
@@ -1803,8 +1803,8 @@ function Period({ T, go, kind }) {
   const firstT = S.tot("firstTimers"), refDays = S.tot("referrers");
 
   const tiles = [
-    ["signups", "Friends signed up", `${distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers, ${fmt(firstT)} referring for the first time`],
-    ["onboardings", "Friends onboarded", null],
+    ["signups", "Referees signed up", `${distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers, ${fmt(firstT)} referring for the first time`],
+    ["onboardings", "Referees onboarded", null],
     ["cOnboardings", "Company onboardings", `${fmt(S.tot("cSignups"))} company signups${COMPANY && COMPANY.proj.target && kind === "day" ? `. Needs ${COMPANY.proj.neededPerDay ?? "n/a"} a day for the ${COMPANY.proj.target} target` : ""}`],
     ["refPage", "Opened the referral page", "unique exporters, summed by day"],
     ["copy", "Copied their link", "unique exporters, summed by day; the earliest sign of a good or bad stretch"],
@@ -1833,7 +1833,7 @@ function Period({ T, go, kind }) {
       <div className="pagehead" style={{ paddingTop: 18 }}>
         <div>
           <h2 style={{ fontSize: 18 }}>{title}</h2>
-          <p className="lede"><b>{verdict}.</b> {fmt(S.tot("signups"))} friends signed up from {distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers{againstTxt}. {fmt(S.tot("onboardings"))} onboarded{S.tot("cOnboardings") ? `, ${fmt(S.tot("cOnboardings"))} of them companies` : ", none of them companies"}{hasFunnel ? `, and ${fmt(S.tot("copy"))} people copied their referral link` : ""}.{hasToday && S.full.length ? " Today is not over, so it is left out of the comparison." : ""}</p>
+          <p className="lede"><b>{verdict}.</b> {fmt(S.tot("signups"))} referees signed up from {distinctRefs !== null ? fmt(distinctRefs) : fmt(refDays)} referrers{againstTxt}. {fmt(S.tot("onboardings"))} onboarded{S.tot("cOnboardings") ? `, ${fmt(S.tot("cOnboardings"))} of them companies` : ", none of them companies"}{hasFunnel ? `, and ${fmt(S.tot("copy"))} referrers copied their link` : ""}.{hasToday && S.full.length ? " Today is not over, so it is left out of the comparison." : ""}</p>
         </div>
         <div className="count"><span className={`pill big ${tone(leadD)}`}>{leadD === null ? "no comparison" : `${leadD > 0 ? "+" : ""}${leadD.toFixed(0)}% vs ${lead.label}`}</span></div>
       </div>
@@ -1909,7 +1909,7 @@ function Period({ T, go, kind }) {
             </tbody>
           </table>
         </div>
-        <p className="note" style={{ marginTop: 8 }}>These are ratios of the day's totals, not Mixpanel's same-session funnels, so the first three rates read higher than the funnels on the Mixpanel board; the comparison with each baseline is fair because both sides are worked out the same way. A friend's signup or onboarding can come from a link copied days earlier, so read the lower rates as a trend, not an exact rate.</p>
+        <p className="note" style={{ marginTop: 8 }}>These are ratios of the day's totals, not Mixpanel's same-session funnels, so the first three rates read higher than the funnels on the Mixpanel board; the comparison with each baseline is fair because both sides are worked out the same way. A referee's signup or onboarding can come from a link copied days earlier, so read the lower rates as a trend, not an exact rate.</p>
       </section>
 
       {chosen.length > 1 && <section>
@@ -1956,7 +1956,7 @@ function Period({ T, go, kind }) {
                   <Legend iconSize={10} wrapperStyle={{ fontSize: 12, color: T.ink2 }} />
                   {hasFunnel && <Bar isAnimationActive={false} dataKey="refPage" name="Opened the referral page" fill={T.dim} radius={[3, 3, 0, 0]} maxBarSize={kind === "day" ? 18 : 34} onClick={barClick} style={{ cursor: "pointer" }}>{chartRows.map((x) => <Cell key={x.key} fill={T.dim} opacity={op(x)} />)}</Bar>}
                   {hasFunnel && <Line isAnimationActive={false} dataKey="copy" name="Copied their link" stroke={T.s1} strokeWidth={2} dot={false} />}
-                  <Line isAnimationActive={false} dataKey="onboardings" name="Friends onboarded" stroke={T.s3} strokeWidth={2} dot={false} />
+                  <Line isAnimationActive={false} dataKey="onboardings" name="Referees onboarded" stroke={T.s3} strokeWidth={2} dot={false} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -1985,7 +1985,7 @@ function Period({ T, go, kind }) {
               <button className="livecard" onClick={() => go(kind === "day" ? "weekly" : "daily")}><div><b>{kind === "day" ? "How do the weeks compare?" : "Which days made the week?"}</b><span>{kind === "day" ? "The Weekly tab adds up Monday to Sunday and compares each week with the three baselines." : "The Daily tab shows any of the last 30 days, today included."}</span></div><span className="pill gray">{kind === "day" ? "weekly" : "daily"}</span></button>
               <button className="livecard" onClick={() => go("campaign")}><div><b>Is the campaign working?</b><span>{MS.label}: day {SNAPSHOT.campaignDay} of {SNAPSHOT.campaignDays}, {fmt(HEADLINE.signups)} signups, {fmt(HEADLINE.onboardings)} onboarded, {fmt(HEADLINE.rewardsClaimed)} gift{HEADLINE.rewardsClaimed === 1 ? "" : "s"} claimed.</span></div><span className="pill live">campaign</span></button>
               {COMPANY && <button className="livecard" onClick={() => go("company")}><div><b>Are companies coming in?</b><span>{fmt(COMPANY.proj.toDate + COMPANY.proj.todaySoFar)} company onboardings in {COMPANY.monthShort} against a target of {fmt(COMPANY.proj.target)}. Day {COMPANY.dayN} of the company offer.</span></div><span className="pill">companies</span></button>}
-              <button className="livecard" onClick={() => go("quality")}><div><b>Are the friends finishing onboarding?</b><span>Guardrails: onboarding speed, how many go on to pay, and the type and size of referees.</span></div><span className="pill gray">quality</span></button>
+              <button className="livecard" onClick={() => go("quality")}><div><b>Are the referees finishing onboarding?</b><span>Guardrails: onboarding speed, how many go on to pay, and the type and size of referees.</span></div><span className="pill gray">quality</span></button>
               <button className="livecard" onClick={() => go("month")}><div><b>Where does the month land?</b><span>{MONTH.monthName}: day {MONTH.fullDays + 1} of {MONTH.daysInMonth}. {MONTH.proj.onboardings.projected != null ? `Onboardings projecting about ${fmt(MONTH.proj.onboardings.projected)} against the ${fmt(MONTH.target || PACE.target)} target.` : "Too early for a projection."}</span></div><span className="pill gray">month</span></button>
             </div>
           </div>
@@ -2437,7 +2437,7 @@ function Company({ T, go }) {
         <TargetTrack done={P.toDate} today={P.todaySoFar} target={P.target} projected={P.projected} low={P.low} high={P.high} unit="company onboardings" monthShort={C.monthShort} />
         <div className="stats" style={{ marginTop: 22 }}>
           <Stat T={T} label={`Company onboardings, ${C.monthShort}`} value={fmt(now)} hero sub={`${fmt(P.todaySoFar)} today so far. ${prev3.map((m) => `${m.month.split(" ")[0]} ${fmt(m.cOnboardings)}`).join(", ")}`} />
-          <Stat T={T} label="Company signups" value={fmt(cur.cSignups)} sub={`friends who signed up as a company in ${C.monthShort}. ${lastFull.ym ? gName(lastFull.ym) : ""}: ${fmt(lastFull.cSignups)}`} />
+          <Stat T={T} label="Company signups" value={fmt(cur.cSignups)} sub={`referees who signed up as a company in ${C.monthShort}. ${lastFull.ym ? gName(lastFull.ym) : ""}: ${fmt(lastFull.cSignups)}`} />
           <Stat T={T} label="Company onboardings, last 7 days" value={fmt(sumK(full.slice(-7), "cOnboardings"))} sub={`against ${fmt(sumK(full.slice(-14, -7), "cOnboardings"))} the seven days before`} delta={chg(sumK(full.slice(-7), "cOnboardings"), sumK(full.slice(-14, -7), "cOnboardings"))} />
           <Stat T={T} label="Companies as a share of referral onboardings" value={cur.share == null ? "n/a" : `${cur.share}%`} sub={`${fmt(cur.cOnboardings)} of ${fmt(cur.refOnboardings)}. Last three months averaged ${avg3("share") == null ? "n/a" : avg3("share").toFixed(1) + "%"}`} />
           <Stat T={T} label="Referrals' share of all company onboardings" value={cur.refShareOfCompany == null ? "n/a" : `${cur.refShareOfCompany}%`} sub={`${fmt(cur.cOnboardings)} of ${fmt(cur.allCompanyOnboardings)} companies that joined Skydo in ${C.monthShort}. ${lastFull.ym ? gName(lastFull.ym) : ""}: ${lastFull.refShareOfCompany}%`} />
@@ -2510,7 +2510,7 @@ function Company({ T, go }) {
                 <tr className="hl"><td><b>All referrers</b></td><td className="num"></td><td className="num"><b>{fmt(refBtTot.signups)}</b></td><td className="num"><b>{fmt(refBtTot.cSignups)}</b></td><td style={{ paddingLeft: 16 }}><b>{pct(refBtTot.cSignups, refBtTot.signups)}</b></td></tr>
               </tbody>
             </table></div>
-            <p className="note" style={{ marginTop: 10 }}>{coRef.rate != null && indRef.rate != null ? `When the referrer is itself a company, ${coRef.rate.toFixed(0)}% of the friends it sends are companies; for freelancers and sole proprietors it is ${indRef.rate.toFixed(0)}%. ` : ""}Individuals still send the larger number because there are far more of them: {fmt(indRef.c)} company signups against {fmt(coRef.c)} from company referrers.</p>
+            <p className="note" style={{ marginTop: 10 }}>{coRef.rate != null && indRef.rate != null ? `When the referrer is itself a company, ${coRef.rate.toFixed(0)}% of the referees it brings are companies; for freelancers and sole proprietors it is ${indRef.rate.toFixed(0)}%. ` : ""}Individuals still send the larger number because there are far more of them: {fmt(indRef.c)} company signups against {fmt(coRef.c)} from company referrers.</p>
           </div>
           <div>
             <div className="sechead"><h2>Do company signups finish onboarding?</h2><span className="note">Referee signups from {C.cohortWindow}.</span></div>
@@ -2558,7 +2558,7 @@ function Company({ T, go }) {
         <div className="sechead"><h2>Go deeper</h2></div>
         <div className="live three">
           <button className="livecard" onClick={() => go("campaign")}><div><b>The whole ladder</b><span>All referrals on the live campaign, not just companies.</span></div><span className="pill live">campaign</span></button>
-          <button className="livecard" onClick={() => go("referrers")}><div><b>Referrer by referrer</b><span>Search a referrer and open every friend they brought.</span></div><span className="pill gray">list</span></button>
+          <button className="livecard" onClick={() => go("referrers")}><div><b>Referrer by referrer</b><span>Search a referrer and open every referee they brought.</span></div><span className="pill gray">list</span></button>
           <button className="livecard" onClick={() => go("quality")}><div><b>Onboarding quality</b><span>Company against individual referees: who goes on to pay.</span></div><span className="pill gray">quality</span></button>
         </div>
       </section>
@@ -2574,7 +2574,7 @@ function Details({ go }) {
   const cards = [
     ["trends", "Thirteen months of referrals", "Signups, onboardings, share rate and referral share of all onboardings, with every campaign change marked.", "trend"],
     ["cohorts", "Who refers, cohort by cohort", "Share rate by product state and referral history since Jun 2025. The place to check whether never-referrers are moving.", "cohorts"],
-    ["referrers", "Every referrer on the live campaign", `${fmt(REFERRERS.length)} referrers. Sort, filter, and open each one to see the friends they brought.`, "list"],
+    ["referrers", "Every referrer on the live campaign", `${fmt(REFERRERS.length)} referrers. Sort, filter, and open each one to see the referees they brought.`, "list"],
     ["campaigns", "Past campaigns side by side", `${fmt(CAMPAIGNS.filter((c) => !c.partner).length)} gift campaigns since 2025 on signups a day, onboarding, activation and gifts claimed.`, "history"],
     ["gold", "Gold coin pilot", "The October pilot on 10,060 never-referrers and the November coin for everyone. Ended 23 Nov.", "ended"],
     ["reads", "Reads", `${fmt(READS.length)} dated analyses and the timeline of campaign changes, kept as written.`, "notes"],
@@ -2613,7 +2613,7 @@ function HowTo() {
           <div><b>Twice a week: Campaign</b><span>Is the live ladder bringing signups, who is close to a gift, what has been claimed.</span></div>
           <div><b>Twice a week: Company referrals</b><span>Company onboardings against the month's target, who refers companies, and every company on the ladder.</span></div>
           <div><b>Weekly: the month</b><span>Where signups and onboardings will land by month end.</span></div>
-          <div><b>Weekly: Onboarding quality</b><span>The guardrails: do referred friends onboard quickly and go on to pay. Activations live only here, because they lag signups by weeks and add noise to the daily read.</span></div>
+          <div><b>Weekly: Onboarding quality</b><span>The guardrails: do referees onboard quickly and go on to pay. Activations live only here, because they lag signups by weeks and add noise to the daily read.</span></div>
           <div><b>When something looks off: Details</b><span>Trends, cohorts, the referrer list, referee quality, past campaigns and written reads.</span></div>
           <div><b>Freshness</b><span>The dot in the top bar shows the last refresh. Data updates at 9 am, noon, 3, 6 and 9 pm IST. Need it sooner? Press Refresh data. A day is a calendar day in IST.</span></div>
         </div>
