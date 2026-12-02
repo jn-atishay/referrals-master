@@ -400,6 +400,14 @@ html, body { background: var(--page); margin: 0; }
 .app .subnav button { font: inherit; font-size: 12.5px; padding: 4px 11px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; cursor: pointer; color: var(--ink2); white-space: nowrap; }
 .app .subnav button.on { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .app .picker { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-top: 16px; }
+.app .picker.closed { padding: 0; }
+.app .picktoggle { display: flex; width: 100%; align-items: baseline; gap: 10px; font: inherit; font-size: 13.5px; text-align: left; background: none; border: none; color: var(--ink); cursor: pointer; padding: 0; }
+.app .picker.closed .picktoggle { padding: 11px 14px; }
+.app .picktoggle .chev { color: var(--muted); width: 10px; flex: none; }
+.app .picktoggle .lbl { font-weight: 600; flex: none; }
+.app .picktoggle .sum { color: var(--ink2); flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app .picktoggle .act { color: var(--accent); font-size: 12.5px; flex: none; }
+.app .picktoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .app .pickrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .app .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex: none; }
 .app .seg button { font: inherit; font-size: 12.5px; padding: 5px 11px; border: none; background: var(--surface); color: var(--ink2); cursor: pointer; }
@@ -1653,8 +1661,11 @@ const convTxt = (get, s) => {
   return ratio ? `${(a / b).toFixed(1)} ${word}` : `${(100 * a / b).toFixed(1)}% ${word}`;
 };
 
-function Picker({ kind, units, sel, setSel, multi, setMulti, presets }) {
+const PICK_OPEN_KEY = (kind) => `picker-open-${kind}`;
+function Picker({ kind, units, sel, setSel, multi, setMulti, presets, summary }) {
   const [anchor, setAnchor] = useState(null);
+  const [open, setOpenRaw] = useState(() => { try { return localStorage.getItem(PICK_OPEN_KEY(kind)) === "1"; } catch (e) { return false; } });
+  const setOpen = (v) => { setOpenRaw(v); try { localStorage.setItem(PICK_OPEN_KEY(kind), v ? "1" : "0"); } catch (e) {} };
   const keys = units.map((u) => u.key);
   const click = (k, e) => {
     if (!multi) { setSel([k]); setAnchor(k); return; }
@@ -1670,8 +1681,15 @@ function Picker({ kind, units, sel, setSel, multi, setMulti, presets }) {
   const lead = kind === "day" && units.length ? DOW_ORDER.indexOf(units[0].dow) : 0;
   const activePreset = presets.find((p) => p.keys.length === sel.length && p.keys.every((k, i) => k === sel[i]));
   return (
-    <div className="picker">
-      <div className="pickrow">
+    <div className={`picker${open ? "" : " closed"}`}>
+      <button className="picktoggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="chev" aria-hidden="true">{open ? "▾" : "▸"}</span>
+        <span className="lbl">{kind === "day" ? "Dates" : "Weeks"}</span>
+        <span className="sum">{activePreset && !String(summary).toLowerCase().startsWith(activePreset.label.toLowerCase()) ? `${activePreset.label}: ` : ""}{summary}</span>
+        <span className="act">{open ? "Hide" : "Change"}</span>
+      </button>
+      {open && <>
+      <div className="pickrow" style={{ marginTop: 12 }}>
         <div className="seg" role="group" aria-label="Selection mode">
           <button className={!multi ? "on" : ""} aria-pressed={!multi} onClick={() => setMode(false)}>{unit[0]}</button>
           <button className={multi ? "on" : ""} aria-pressed={multi} onClick={() => setMode(true)}>{unit[1]}</button>
@@ -1705,6 +1723,7 @@ function Picker({ kind, units, sel, setSel, multi, setMulti, presets }) {
         {multi ? `Click to add or remove ${kind === "day" ? "days" : "weeks"}; shift-click picks a range. Up to ${units.length}.` : `Click a ${kind} to look at it. Switch to "${unit[1]}" to add them up.`}
         {kind === "day" ? " The last 30 days, today included." : " The last 12 weeks, Monday to Sunday, this week included."}
       </p>
+      </>}
     </div>
   );
 }
@@ -1793,7 +1812,7 @@ function Period({ T, go, kind }) {
 
   return (
     <>
-      <Picker kind={kind} units={units} sel={sel} setSel={setSel} multi={multi} setMulti={setMulti} presets={presetsOk} />
+      <Picker kind={kind} units={units} sel={sel} setSel={setSel} multi={multi} setMulti={setMulti} presets={presetsOk} summary={title} />
 
       <div className="pagehead" style={{ paddingTop: 18 }}>
         <div>
