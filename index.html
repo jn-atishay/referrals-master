@@ -1691,7 +1691,7 @@ const STEPS = [
 const RATES = [
   { n: "refPage", dn: "home", label: "App to referral page", sub: "referral page visitors / app visitors" },
   { n: "copy", dn: "refPage", label: "Referral page to copied link", sub: "referrers copying / referral page visitors" },
-  { n: "landed", dn: "copy", label: "Link opens per person who copied", sub: "referees opening a link / referrers copying", ratio: true },
+  { n: "landed", dn: "copy", label: "Link copied to referee landed, per copier", sub: "referees opening a link / referrers copying", ratio: true },
   { n: "signups", dn: "landed", label: "Link opens to signups", sub: "referees signing up / link opens" },
   { n: "onboardings", dn: "signups", label: "Signups to onboarded", sub: "referees onboarded / referees signed up" },
   { n: "cOnboardings", dn: "onboardings", label: "Onboardings that are companies", sub: "Pvt Ltd, LLP, Partnership" },
@@ -1702,13 +1702,13 @@ const the = (t) => (/ladder$/i.test(t) ? `the ${t}` : lc(t));
 const rateTxt = (v, ratio) => (v === null || v === undefined ? "n/a" : ratio ? v.toFixed(2) : `${(100 * v).toFixed(1)}%`);
 const rateGap = (v, b, ratio) => (v === null || b === null || v === undefined || b === undefined ? null : ratio ? chg(v, b) : 100 * (v - b));
 
-function BaseTile({ label, value, hero, cmps, sub }) {
+function BaseTile({ label, value, hero, cmps, sub, fv = one, dsuf = "%" }) {
   return (
     <div className="stat">
       <span className="lab">{label}</span>
       <div className={`val${hero ? " hero" : ""}`}><span>{value}</span></div>
       {cmps && <div className="bcmp">{cmps.map(([name, b, dlt]) => (
-        <div key={name} className="brow"><span className="bn">{name}</span><span className="bv">{one(b)}</span><Delta v={dlt} /></div>
+        <div key={name} className="brow"><span className="bn">{name}</span><span className="bv">{fv(b)}</span><Delta v={dlt} suffix={dsuf} /></div>
       ))}</div>}
       {sub && <span className="sub">{sub}</span>}
     </div>
@@ -1899,6 +1899,13 @@ function Period({ T, go, kind }) {
             return <BaseTile key={k} label={label} value={fmt(t)} hero={i === 0} cmps={cmps} sub={bits.join(". ")} />;
           })}
         </div>
+        {hasFunnel && <div className="stats" style={{ marginTop: 10 }}>
+          {RATES.slice(0, 3).map((r) => {
+            const v = S.rate(r.n, r.dn), c4n = S.cmp(r.n).n, c4d = S.cmp(r.dn).n, l4 = c4n !== null && c4d ? c4n / c4d : null;
+            const cmps = v === null ? null : bases.map((b) => { const bv = S.rate(r.n, r.dn, b); return [BASE_SHORT[b.key] || b.label, bv, rateGap(v, bv, r.ratio)]; });
+            return <BaseTile key={r.n} label={r.label} value={rateTxt(v, r.ratio)} cmps={cmps} fv={(x) => rateTxt(x, r.ratio)} dsuf={r.ratio ? "%" : " pts"} sub={l4 !== null ? `last 4 weeks ${rateTxt(l4, r.ratio)}` : null} />;
+          })}
+        </div>}
         <p className="note" style={{ marginTop: 10 }}>Baselines: average weekday or weekend day of {bases.map((b) => `${b.label} (${b.period})`).join(", ")}.</p>
       </section>
 
