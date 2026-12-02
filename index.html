@@ -2478,6 +2478,79 @@ function Company({ T, go }) {
 // DETAILS HUB
 // ============================================================================
 
+// Cohort-wise comparison, 2 Dec 2026: a one-off snapshot from analysis/cohort_compare_2026-12-02.sql.
+// CMP2.rows[period][cohort] = [member-days, referrer-days, distinct referrers, signups, signups 3+ days old, of them onboarded within 3 days].
+const CMP2 = { days: { thailand: 9, iphone: 61, gifts: 62, none: 39 }, rows: {"gifts":{"n_m0":[90489,140,127,148,148,90],"n_nonact":[2077713,231,207,243,243,133],"n_old":[598579,180,166,187,187,102],"n_recent":[377611,242,226,249,249,166],"p_old":[182559,194,154,208,208,130],"p_other":[34472,27,19,36,36,17],"p_recent":[49972,107,84,113,113,71],"unmatched":[0,6,6,6,6,2]},"iphone":{"n_m0":[95320,176,134,214,214,132],"n_nonact":[2298010,218,167,292,292,142],"n_old":[665350,167,152,182,182,104],"n_recent":[443307,304,266,345,345,185],"p_old":[207411,371,228,456,456,246],"p_other":[42659,104,37,157,157,49],"p_recent":[58622,221,136,275,275,157],"unmatched":[0,10,10,13,13,4]},"none":{"n_m0":[29305,37,35,39,39,25],"n_nonact":[848366,43,39,53,53,33],"n_old":[223272,52,52,53,53,35],"n_recent":[170387,75,72,79,79,51],"p_old":[68101,81,60,84,84,42],"p_other":[13223,8,8,8,8,2],"p_recent":[20746,36,33,39,39,25],"unmatched":[0,1,1,1,1,0]},"thailand":{"n_m0":[10303,23,20,26,23,13],"n_nonact":[358007,18,15,18,11,4],"n_old":[111404,24,22,24,15,10],"n_recent":[70435,41,40,42,28,18],"p_old":[34599,23,22,24,16,10],"p_other":[6914,6,3,10,5,0],"p_recent":[9075,30,25,42,30,22],"unmatched":[0,2,2,2,2,1]}} };
+const CMP2_P = [["thailand", "Thailand", "23 Nov to 1 Dec"], ["iphone", "iPhone", "Sep to Oct"], ["gifts", "1 gift", "Jul to Aug"], ["none", "No gift", "1 Jan to 8 Feb"]];
+const CMP2_C = [
+  ["never", "Never referrers", ["n_recent", "n_m0", "n_old", "n_nonact"]],
+  ["n_recent", "Recently active"], ["n_m0", "M0 activations"], ["n_old", "Old active"], ["n_nonact", "Not activated"],
+  ["past", "Past referrers", ["p_recent", "p_old", "p_other"]],
+  ["p_recent", "Recently active"], ["p_old", "Old active"], ["p_other", "Other"],
+  ["all", "All", ["n_recent", "n_m0", "n_old", "n_nonact", "p_recent", "p_old", "p_other", "unmatched"]],
+];
+const CMP2_M = [
+  ["ref", "Referrers a day per 10k", (t) => (t[0] ? (1e4 * t[1]) / t[0] : null), (v) => v.toFixed(1)],
+  ["sig", "Signups a day per 10k", (t) => (t[0] ? (1e4 * t[3]) / t[0] : null), (v) => v.toFixed(1)],
+  ["spr", "Signups per referrer-day", (t) => (t[1] ? t[3] / t[1] : null), (v) => v.toFixed(2)],
+  ["ob3", "Onboarded within 3 days", (t) => (t[4] ? (100 * t[5]) / t[4] : null), (v) => `${v.toFixed(0)}%`],
+];
+
+function CohortCompare() {
+  const [mk, setMk] = useState("ref");
+  const [, , calc, show] = CMP2_M.find((m) => m[0] === mk);
+  const tot = (p, ids) => ids.reduce((a, id) => { const r = CMP2.rows[p][id] || [0, 0, 0, 0, 0, 0]; return a.map((x, i) => x + r[i]); }, [0, 0, 0, 0, 0, 0]);
+  return (
+    <>
+      <div className="pagehead"><div>
+        <h2 style={{ fontSize: 18 }}>Cohort-wise comparison, 2 Dec</h2>
+        <p className="sub">Thailand ladder against the iPhone ladder, single gifts and no gifts, for 7 cohorts that cover every onboarded exporter once.</p>
+      </div></div>
+
+      <section className="first">
+        <ul className="bul">
+          <li>Overall: <b>2.8</b> referrers a day per 10k, vs 4.1 iPhone (-33%), 3.3 single gifts, 2.4 no gifts.</li>
+          <li>Best: <b>M0 activations</b> refer more than ever: 22.3 vs 18.5 iPhone.</li>
+          <li>Recently active past referrers hold up: 33.1 vs 37.7 iPhone, well above single gifts (21.4).</li>
+          <li>Biggest gap: <b>old active past referrers</b>, 6.7 vs 17.9 iPhone (-63%), below even no gifts (11.9).</li>
+          <li>Old active (2.2) and not activated (0.5) never referrers are at or below no-gift levels.</li>
+          <li>Referee onboarding within 3 days is fine: 60% vs 53% iPhone.</li>
+        </ul>
+      </section>
+
+      <section>
+        <div className="sechead"><h2>By cohort</h2>
+          <div className="seg" role="group" aria-label="Metric">{CMP2_M.map(([k, l]) => <button key={k} className={mk === k ? "on" : ""} aria-pressed={mk === k} onClick={() => setMk(k)}>{l}</button>)}</div>
+        </div>
+        <div className="tablewrap"><table className="projtable" style={{ minWidth: 720 }}>
+          <thead><tr><th>Cohort</th><th className="num">Size</th>{CMP2_P.map(([k, l, d]) => <th key={k} className="num">{l}<small style={{ display: "block", fontWeight: 400, color: "var(--muted)" }}>{d}</small></th>)}<th className="num">Thailand vs iPhone</th></tr></thead>
+          <tbody>
+            {CMP2_C.map(([id, label, ids]) => {
+              const group = !!ids, list = ids || [id];
+              const vals = CMP2_P.map(([p]) => calc(tot(p, list)));
+              const th = tot("thailand", list), small = th[1] < 10;
+              return (
+                <tr key={id} className={group ? "hl" : ""}>
+                  <td className={group ? "" : "indent"}>{group ? <b>{label}</b> : label}{small ? <span className="muted"> *</span> : null}</td>
+                  <td className="num">{fmt(Math.round(th[0] / CMP2.days.thailand))}</td>
+                  {vals.map((v, i) => <td key={i} className="num" style={i === 0 ? { fontWeight: 600 } : undefined}>{v == null ? "n/a" : show(v)}</td>)}
+                  <td className="num"><Delta v={vals[0] == null || !vals[1] ? null : mk === "ob3" ? vals[0] - vals[1] : chg(vals[0], vals[1])} suffix={mk === "ob3" ? " pts" : "%"} /></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table></div>
+        <ul className="bul small" style={{ marginTop: 8 }}>
+          <li>Never referrers: no referral before the month. Past referrers: at least one.</li>
+          <li>Recently active: first payment in the 6 months before the month. Old active: earlier. M0: first payment this month. Other: M0 or not activated.</li>
+          <li>Per-day rates, so periods of different length compare. Size: Thailand average.</li>
+          <li>* fewer than 10 referrer-days in Thailand: too few to read. Thailand has 3 weekend days in 9, a little more than usual.</li>
+        </ul>
+      </section>
+    </>
+  );
+}
+
 function Details({ go }) {
   const cards = [
     ["trends", "Thirteen months of referrals", "Signups, onboardings, share rate.", "trend"],
@@ -2504,7 +2577,7 @@ function Details({ go }) {
 // ============================================================================
 
 // Three tabs for the daily look, one for the month, and everything else behind Details.
-const PRIMARY = [["daily", "Daily"], ["weekly", "Weekly"], ["campaign", "Campaign"], ["company", "Company referrals"], ["month", `${(D.MONTH || PACE).monthName}`], ["quality", "Onboarding quality"]];
+const PRIMARY = [["daily", "Daily"], ["weekly", "Weekly"], ["campaign", "Campaign"], ["company", "Company referrals"], ["month", `${(D.MONTH || PACE).monthName}`], ["quality", "Onboarding quality"], ["cmp2dec", "Cohort comparison"]];
 const DETAIL_TABS = [["trends", "Trends"], ["cohorts", "Cohorts"], ["referrers", "Referrers"], ["campaigns", "Past campaigns"], ["gold", "Gold coin pilot"], ["reads", "Reads"]];
 const ALIAS = { overview: "trends", yesterday: "daily", milestone: "campaign", help: "details" };   // links to the old tab names keep working
 const VIEWS = PRIMARY.concat([["details", "Details"]], DETAIL_TABS).map((t) => t[0]);
@@ -2614,7 +2687,7 @@ function MilestoneDashboard() {
   const inDetails = view === "details" || DETAIL_TABS.some((t) => t[0] === view);
   const yRow = MONTH && MONTH.recent ? MONTH.recent.filter((r) => !r.partial).slice(-1)[0] : null;
   const wRow = WEEK_UNITS.length ? WEEK_UNITS[WEEK_UNITS.length - 1] : null;
-  const counts = { daily: yRow ? yRow.day : "", weekly: wRow ? `w/c ${wRow.from}` : "", campaign: SNAPSHOT.campaignEnded ? "ended" : `day ${SNAPSHOT.campaignDay}`, company: COMPANY ? `${fmt(COMPANY.proj.toDate + COMPANY.proj.todaySoFar)}${COMPANY.proj.target ? " of " + COMPANY.proj.target : ""}` : "", month: MONTH ? `day ${MONTH.fullDays + 1}` : "" };
+  const counts = { daily: yRow ? yRow.day : "", weekly: wRow ? `w/c ${wRow.from}` : "", campaign: SNAPSHOT.campaignEnded ? "ended" : `day ${SNAPSHOT.campaignDay}`, company: COMPANY ? `${fmt(COMPANY.proj.toDate + COMPANY.proj.todaySoFar)}${COMPANY.proj.target ? " of " + COMPANY.proj.target : ""}` : "", month: MONTH ? `day ${MONTH.fullDays + 1}` : "", cmp2dec: "2 Dec" };
 
   return (
     <div className="app">
@@ -2646,6 +2719,7 @@ function MilestoneDashboard() {
         {view === "weekly" && <Period key="week" kind="week" T={T} go={go} />}
         {view === "campaign" && <Campaign T={T} go={go} />}
         {view === "company" && <Company T={T} go={go} />}
+        {view === "cmp2dec" && <CohortCompare />}
         {view === "month" && <MonthProjection T={T} />}
         {view === "details" && <Details go={go} />}
         {view === "trends" && <Overview T={T} go={go} />}
