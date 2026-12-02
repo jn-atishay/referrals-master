@@ -376,6 +376,8 @@ html, body { background: var(--page); margin: 0; }
 .app .picktoggle .lbl { font-weight: 600; flex: none; }
 .app .picktoggle .sum { color: var(--ink2); flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .app .picktoggle .act { color: var(--accent); font-size: 12.5px; flex: none; }
+.app .sectoggle { font-size: 15px; padding: 4px 0 10px; }
+.app .sectoggle .lbl { font-size: 16px; }
 .app .picktoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .app .pickrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .app .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex: none; }
@@ -1752,6 +1754,8 @@ function Period({ T, go, kind }) {
   const lastFull = fullUnits[fullUnits.length - 1];
   const [sel, setSel] = useState(() => (lastFull ? [lastFull.key] : units.length ? [units[units.length - 1].key] : []));
   const [multi, setMulti] = useState(false);
+  const [refsOpen, setRefsOpenRaw] = useState(() => { try { return localStorage.getItem("who-referred-open") === "1"; } catch (e) { return false; } });
+  const setRefsOpen = (v) => { setRefsOpenRaw(v); try { localStorage.setItem("who-referred-open", v ? "1" : "0"); } catch (e) {} };
   if (!units.length) return <section className="first"><p className="note">{kind === "day" ? "Daily" : "Weekly"} data appears after the next refresh.</p></section>;
 
   const keysOf = (n, fullOnly) => (fullOnly ? fullUnits : units).slice(-n).map((u) => u.key);
@@ -1986,8 +1990,13 @@ function Period({ T, go, kind }) {
       <section>
         <div className="grid2">
           <div>
-            <div className="sechead"><h2>Who referred</h2><span className="note">{!refsCovered ? "Lists go back 90 days." : refs.length ? `Top ${Math.min(20, refs.length)} of ${fmt(refs.length)}.` : "Nobody referred."}</span></div>
-            {refsCovered && refs.length > 0 && <div className="tablewrap short"><table className="compact" style={{ minWidth: 0 }}>
+            <button className="picktoggle sectoggle" aria-expanded={refsOpen} onClick={() => setRefsOpen(!refsOpen)}>
+              <span className="chev" aria-hidden="true">{refsOpen ? "▾" : "▸"}</span>
+              <span className="lbl">Who referred</span>
+              <span className="sum">{!refsCovered ? "Lists go back 90 days." : refs.length ? `${fmt(refs.length)} referrers${refs[0] ? `, top: ${refs[0].name || "exporter " + refs[0].id} (${refs[0].signups})` : ""}` : "Nobody referred."}</span>
+              <span className="act">{refsOpen ? "Hide" : "Show"}</span>
+            </button>
+            {refsOpen && refsCovered && refs.length > 0 && <div className="tablewrap short"><table className="compact" style={{ minWidth: 0 }}>
               <thead><tr><th>Referrer</th><th>Type</th><th className="num">Signups</th><th className="num">Companies</th>{rows.length > 1 && <th className="num">Days</th>}<th className="num">On the ladder so far</th></tr></thead>
               <tbody>{refs.slice(0, 20).map((r) => (
                 <tr key={r.id}>
