@@ -29,7 +29,7 @@ Old links keep working: `#overview` opens Trends, `#yesterday` opens Daily, `#mi
 - `raw/` (ignored by git) the script's `summary.json` for the notes writer and the job's `notes.json`.
 
 ## How a refresh works
-1. `python3 scripts/refresh.py` pulls the numbers. Credentials come from environment variables (`METABASE_URL`, `METABASE_API_KEY`, `MIXPANEL_USER`, `MIXPANEL_SECRET`, `MIXPANEL_PROJECT`) or, failing that, from the Metabase and Mixpanel MCP entries in the Claude Desktop config on the same machine. Nothing is stored in this repository.
+1. `python3 scripts/refresh.py` pulls the numbers. Credentials come from environment variables (`METABASE_URL`, `METABASE_API_KEY`, `MIXPANEL_USER`, `MIXPANEL_SECRET`, `MIXPANEL_PROJECT`) or, failing that, Metabase from the Metabase MCP entry in the Claude Desktop config and Mixpanel from `~/.config/skydo-referrals/mixpanel.json` (`{"user", "secret", "project"}`, mode 600) on the same machine. Nothing is stored in this repository.
 2. The scheduled Claude job writes `raw/notes.json` from `raw/summary.json`, merges it with `--notes-only`, runs the validator, commits `data.json` and pushes.
 3. GitHub Pages rebuilds within a minute. The page shows "Updated ... ago" in the top bar and turns amber after an hour and a half without a refresh.
 
@@ -38,7 +38,7 @@ The button opens the `Refresh data` workflow (`.github/workflows/request-refresh
 
 ## One-time setup
 1. Create a repository, add these files and push. Settings > Pages > Deploy from branch > main, folder `/ (root)`.
-2. Install the Metabase and Mixpanel MCP servers in Claude Desktop on the machine that will run the job, or export the five environment variables.
+2. Install the Metabase MCP server in Claude Desktop and write `~/.config/skydo-referrals/mixpanel.json` on the machine that will run the job, or export the five environment variables.
 3. Schedule `claude -p "$(cat ROUTINE.md)"` every hour from 9:00 to 23:00 IST from the repository folder (the launchd job on the current machine logs to `logs/refresh.log`). Run it once by hand and check the result before trusting the schedule.
 
 ## Privacy

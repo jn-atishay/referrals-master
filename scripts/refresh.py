@@ -40,9 +40,16 @@ def load_creds():
     }
     if all(creds.values()):
         return creds
+    # Mixpanel login: a private file on this Mac (never in git), {"user", "secret", "project"}.
+    mp_file = pathlib.Path.home() / ".config/skydo-referrals/mixpanel.json"
+    if mp_file.exists():
+        mp = json.loads(mp_file.read_text())
+        creds["mp_user"] = creds["mp_user"] or mp.get("user")
+        creds["mp_secret"] = creds["mp_secret"] or mp.get("secret")
+        creds["mp_project"] = creds["mp_project"] or str(mp.get("project") or "")
     cfg_path = pathlib.Path.home() / "Library/Application Support/Claude/claude_desktop_config.json"
     if not cfg_path.exists():
-        sys.exit("No credentials: set METABASE_URL, METABASE_API_KEY, MIXPANEL_USER, MIXPANEL_SECRET, MIXPANEL_PROJECT or install the Metabase and Mixpanel MCP servers in Claude Desktop.")
+        sys.exit("No credentials: set METABASE_URL, METABASE_API_KEY, MIXPANEL_USER, MIXPANEL_SECRET, MIXPANEL_PROJECT, or install the Metabase MCP server in Claude Desktop and write ~/.config/skydo-referrals/mixpanel.json.")
     servers = json.loads(cfg_path.read_text()).get("mcpServers", {})
     mb = servers.get("metabase", {}).get("env", {})
     mp_args = servers.get("mcp-mixpanel", {}).get("args", [])
