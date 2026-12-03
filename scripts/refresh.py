@@ -793,7 +793,7 @@ def main():
     hist_rows = query(src, cfg, "08_campaigns.sql")
     detail_rows = query(src, cfg, "09_referrer_detail.sql")
     month_rows = query(src, cfg, "10_month.sql")
-    cohort_rows = query(src, cfg, "13_cohorts.sql")
+    cm_rows = query(src, cfg, "13_cohorts.sql")
     company_rows = query(src, cfg, "12_company.sql")
 
     data = {k: v for k, v in old.items()}  # keep every key the current file has
@@ -812,7 +812,7 @@ def main():
     data["GOLD"] = build_gold(gold_rows, cfg, today, src)
     data["CAMPAIGNS"] = build_campaigns(hist_rows, cfg, today)
     data["MONTH"] = build_month(month_rows, cfg, today)
-    data["COHORTM"] = build_cohorts_m(cohort_rows, now)
+    data["COHORTM"] = build_cohorts_m(cm_rows, now)
     data.pop("GRID", None)
     data["COMPANY"] = build_company(company_rows, cfg, today)
     data["YESTERDAY"] = build_yesterday(company_rows, today)
