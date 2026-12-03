@@ -46,3 +46,8 @@ GitHub Pages sites are public unless the organisation has GitHub Enterprise Clou
 
 ## Adding or removing a flagged referrer
 Edit `flagged_referrers` in `config.json`. The next run excludes them from campaign metrics; their onboardings still count toward the monthly target. `always_excluded_referrers` removes a referrer from every number on the page, the target included.
+
+## Definitions
+
+- **Referral onboardings** (Daily, Weekly, month target, baselines, trends, company onboardings): every row in `aud_referral_relation` where `referral_state` became `ONBOARDING_COMPLETE`, dated by `CAST(updated_at AS date)`, with no referrer exclusions. This matches the team's Metabase question, so partner-link referrals and the affiliate referrer count, and the date is when the status changed. Changed on 3 Dec 2026; it runs about 3 to 10 percent above the old count (first account date, first referrer only).
+- **Onboardings per referrer** uses only the rows with an exporter referrer.

@@ -5,7 +5,7 @@
 -- Rows (all text): g, k, v1..v8.
 --   'day'    k = date, from three months before this month to today.
 --            v1 company signups, v2 individual signups, v3 signups with no business type yet, v4 company onboardings,
---            v5 company activations, v6 referrers who sent a company signup that day, v7 first referrers whose referees onboarded that day.
+--            v5 company activations, v6 referrers who sent a company signup that day, v7 referrers whose referees onboarded that day, v8 onboardings with an exporter referrer.
 --   'month'  k = YYYY-MM, last 13 months. v1 company onboardings, v2 Pvt Ltd, v3 LLP, v4 Partnership, v5 all referral onboardings,
 --            v6 company activations, v7 company signups, v8 company onboardings in the first N days (N = full days this month).
 --   'allco'  k = YYYY-MM. v1 every company onboarding on Skydo that month, referred or not.
@@ -50,7 +50,9 @@ rd AS (
 ob AS (SELECT exporter_id, MIN(created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date fo FROM cc_account GROUP BY 1),
 act AS (SELECT exporter_id, MIN(settlement_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date fa
         FROM public."transaction" WHERE transaction_state = 'EXPORTER_SUCCESS' GROUP BY 1),
-robs AS (SELECT ob.fo d, e.grp, e.code, rd.ref FROM rd JOIN ob ON ob.exporter_id = rd.referee JOIN ex e ON e.id = rd.referee),
+-- Onboardings: audit rows that set referral_state to ONBOARDING_COMPLETE, by updated_at date as stored (the team's Metabase definition).
+robs AS (SELECT CAST(a.updated_at AS date) d, COALESCE(e.grp, 'U') grp, COALESCE(e.code, '') code, a.referrer_exporter_id ref
+         FROM aud_referral_relation a LEFT JOIN ex e ON e.id = a.referee_exporter_id WHERE a.referral_state = 'ONBOARDING_COMPLETE'),
 racts AS (SELECT act.fa d, e.grp FROM rd JOIN act ON act.exporter_id = rd.referee JOIN ex e ON e.id = rd.referee),
 days AS (SELECT g::date d FROM m, today, generate_series(LEAST(m.m3, today.d - 126), today.d, INTERVAL '1 day') g),
 months AS (SELECT (m.m0 - (i || ' month')::interval)::date ms FROM m, generate_series(0, 12) i),
@@ -68,7 +70,7 @@ SELECT 'day' g, days.d::text k,
   (SELECT COUNT(*) FROM rr WHERE sd = days.d AND grp = 'C')::text v1, (SELECT COUNT(*) FROM rr WHERE sd = days.d AND grp = 'I')::text v2,
   (SELECT COUNT(*) FROM rr WHERE sd = days.d AND grp = 'U')::text v3, (SELECT COUNT(*) FROM robs WHERE robs.d = days.d AND grp = 'C')::text v4,
   (SELECT COUNT(*) FROM racts WHERE racts.d = days.d AND grp = 'C')::text v5,
-  (SELECT COUNT(DISTINCT ref) FROM rr WHERE sd = days.d AND grp = 'C')::text v6, (SELECT COUNT(DISTINCT ref) FROM robs WHERE robs.d = days.d)::text v7, NULL v8
+  (SELECT COUNT(DISTINCT ref) FROM rr WHERE sd = days.d AND grp = 'C')::text v6, (SELECT COUNT(DISTINCT ref) FROM robs WHERE robs.d = days.d)::text v7, (SELECT COUNT(*) FROM robs WHERE robs.d = days.d AND robs.ref IS NOT NULL)::text v8
 FROM days
 UNION ALL
 SELECT 'month', to_char(ms, 'YYYY-MM'),
@@ -122,7 +124,7 @@ SELECT 'base', pd.pk, pd.dt, COUNT(*)::text,
   ROUND((SELECT COUNT(*) FROM robs WHERE robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
   ROUND((SELECT COUNT(*) FROM robs WHERE robs.grp = 'C' AND robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
   ROUND((SELECT COUNT(DISTINCT (rr.ref, rr.sd)) FROM rr WHERE rr.sd IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
-  ROUND((SELECT COUNT(DISTINCT (robs.ref, robs.d)) FROM robs WHERE robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
-  NULL
+  ROUND((SELECT COUNT(DISTINCT (robs.ref, robs.d)) FROM robs WHERE robs.ref IS NOT NULL AND robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
+  ROUND((SELECT COUNT(*) FROM robs WHERE robs.ref IS NOT NULL AND robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text
 FROM pdays pd GROUP BY pd.pk, pd.dt
 ORDER BY 1, 2;

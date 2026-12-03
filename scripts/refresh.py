@@ -493,7 +493,7 @@ def build_company(rows, cfg, today):
     day = {r[1]: r for r in g("day")}
     def vals(iso):
         r = day.get(iso)
-        keys = ["cSignups", "iSignups", "uSignups", "cOnboardings", "cActivations", "cReferrers", "obReferrers"]
+        keys = ["cSignups", "iSignups", "uSignups", "cOnboardings", "cActivations", "cReferrers", "obReferrers", "obWithRef"]
         return {k: num(r[i + 2]) if r else 0 for i, k in enumerate(keys)}
     recent = []
     for i in range(HISTORY_DAYS - 1, -1, -1):
@@ -631,7 +631,7 @@ def build_funnel(src, cfg, today, old, base_rows):
     db = {}
     for r in base_rows:
         if r[0] == "base":
-            db.setdefault(r[1], {})[r[2]] = {"days": num(r[3]), "signups": num(r[4]), "onboardings": num(r[5]), "cOnboardings": num(r[6]), "referrers": num(r[7]), "obReferrers": num(r[8])}
+            db.setdefault(r[1], {})[r[2]] = {"days": num(r[3]), "signups": num(r[4]), "onboardings": num(r[5]), "cOnboardings": num(r[6]), "referrers": num(r[7]), "obReferrers": num(r[8]), "obWithRef": num(r[9])}
     out["mpBaselines"], out["baselineSig"] = mp_base, sig if mp_base is not None else None
     out["baselines"] = [{"key": p["key"], "label": p["label"], "period": p["period"],
                          "wd": {**((mp_base or {}).get(p["key"], {}).get("wd") or {}), **db.get(p["key"], {}).get("wd", {})},

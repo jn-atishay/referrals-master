@@ -29,7 +29,8 @@ rd AS (SELECT DISTINCT ON (referee_exporter_id) referee_exporter_id referee, ref
          AND referrer_exporter_id IS NOT NULL AND referrer_exporter_id NOT IN ({{ALWAYS_EXCLUDED}})
        ORDER BY referee_exporter_id, referral_date),
 ob AS (SELECT exporter_id, MIN(created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date fo FROM cc_account GROUP BY 1),
-robs AS (SELECT rd.ref, ob.fo d FROM rd JOIN ob ON ob.exporter_id = rd.referee WHERE rd.ref NOT IN ({{EXCLUDED}})),
+robs AS (SELECT a.referrer_exporter_id ref, CAST(a.updated_at AS date) d FROM aud_referral_relation a
+         WHERE a.referral_state = 'ONBOARDING_COMPLETE' AND a.referrer_exporter_id IS NOT NULL AND a.referrer_exporter_id NOT IN ({{EXCLUDED}})),
 ys AS (SELECT w.p, w.w, COUNT(DISTINCT rr.ref) refs, COUNT(rr.ref) sig, (w.e - w.s + 1) days
        FROM win w LEFT JOIN rr ON rr.sd BETWEEN w.s AND w.e GROUP BY w.p, w.w, w.s, w.e),
 yo AS (SELECT w.p, w.w, COUNT(DISTINCT robs.ref) refs, COUNT(robs.ref) obs

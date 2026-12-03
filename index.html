@@ -1268,7 +1268,7 @@ function Quality({ T }) {
       <section>
         <div className="grid2">
           <div>
-            <div className="sechead"><h2>Referral onboardings and activations by month</h2><span className="note">Month it happened, first referrer only. * month to date.</span></div>
+            <div className="sechead"><h2>Referral onboardings and activations by month</h2><span className="note">Onboardings: status set to onboarded that month. Activations: first referrer. * month to date.</span></div>
             <div className="chart" style={{ height: 240 }}>
               <ResponsiveContainer>
                 <ComposedChart data={tr} margin={{ top: 12, right: 8, left: -14, bottom: 0 }} barGap={2}>
@@ -1609,7 +1609,7 @@ const DAYROWS = (() => {
   return MONTH.recent.map((r) => {
     const c = co[r.date] || {}, f = fd[r.date] || {};
     return { ...r, label: r.day + (r.partial ? "*" : ""), cSignups: c.cSignups || 0, otherSignups: Math.max(0, r.signups - (c.cSignups || 0)), cOnboardings: c.cOnboardings || 0,
-      cActivations: c.cActivations || 0, obReferrers: c.obReferrers ?? null, home: f.home ?? null, refPage: f.refPage ?? null, copy: f.copy ?? null, landed: f.landed ?? null,
+      cActivations: c.cActivations || 0, obReferrers: c.obReferrers ?? null, obWithRef: c.obWithRef ?? null, home: f.home ?? null, refPage: f.refPage ?? null, copy: f.copy ?? null, landed: f.landed ?? null,
       copiers1d: f.copiers1d ?? null, landed1d: f.landed1d ?? null };
   });
 })();
@@ -1689,7 +1689,7 @@ const STEPS = [
   { k: "copy", label: "Copied their link", sub: "unique, summed by day", conv: ["refPage", "of referral page visitors"] },
   { k: "landed", label: "Referees landed on a link", sub: "link opens", conv: ["copy", "per person who copied", true] },
   { k: "signups", label: "Referees signed up", sub: "referee signups", conv: ["landed", "of link opens"] },
-  { k: "onboardings", label: "Referees onboarded", sub: "first referrer only", conv: ["signups", "of signups"] },
+  { k: "onboardings", label: "Referees onboarded", sub: "status set to onboarded that day", conv: ["signups", "of signups"] },
   { k: "cOnboardings", label: "of which companies", sub: "Pvt Ltd, LLP, Partnership", conv: ["onboardings", "of onboardings"], indent: true },
 ];
 // Conversion rates compared with the three baselines. Daily ratios, so they differ from Mixpanel's same-session funnels.
@@ -1705,7 +1705,7 @@ const BASE_SHORT = { milestone: "iPhone", gifts: "1 gift", none: "No gift" };
 // Per-referrer yields: totals over the days divided by referrers summed by day (a referrer counts once per day they referred).
 const PER_REF = [
   { n: "signups", dn: "referrers", label: "Signups per referrer", ratio: true },
-  { n: "onboardings", dn: "obReferrers", label: "Onboardings per referrer", note: "referrers with an onboarding that day", ratio: true },
+  { n: "obWithRef", dn: "obReferrers", label: "Onboardings per referrer", note: "referrers with an onboarding that day", ratio: true },
 ];
 const lc = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
 const the = (t) => (/ladder$/i.test(t) ? `the ${t}` : lc(t));
@@ -2405,7 +2405,7 @@ function Company({ T, go }) {
       <section>
         <div className="sechead">
           <h2>{C.monthName} company onboardings against the target</h2>
-          <span className="note">{status ? <span className={`pill ${status === "on track" ? "live" : status === "behind" ? "warn" : "gray"}`}>{status}</span> : null} By onboarding day, first referrer only.{P.fullDays < 5 ? " Under 5 full days: rough." : ""}</span>
+          <span className="note">{status ? <span className={`pill ${status === "on track" ? "live" : status === "behind" ? "warn" : "gray"}`}>{status}</span> : null} By the day the status was set to onboarded.{P.fullDays < 5 ? " Under 5 full days: rough." : ""}</span>
         </div>
         <TargetTrack done={P.toDate} today={P.todaySoFar} target={P.target} projected={P.projected} low={P.low} high={P.high} unit="company onboardings" monthShort={C.monthShort} />
         <div className="stats" style={{ marginTop: 22 }}>
@@ -2797,7 +2797,7 @@ function MilestoneDashboard() {
         {(view === "daily" || view === "details") && <HowTo />}
 
         <footer>
-          Last refresh {SNAPSHOT.asOf} · hourly 9 am to 11 pm IST · Activated = first settled payment · Company = Pvt Ltd, LLP, Partnership · Excluded: ids 2, 3, 4, 14, 38679 and flagged referrers (monthly target counts include flagged) · Share rate = payers who also referred
+          Last refresh {SNAPSHOT.asOf} · hourly 9 am to 11 pm IST · Onboarding = a referral's status set to onboarded (audit table, by that date) · Activated = first settled payment · Company = Pvt Ltd, LLP, Partnership · Excluded: ids 2, 3, 4, 14, 38679 and flagged referrers (monthly target counts include flagged) · Share rate = payers who also referred
         </footer>
       </div>
     </div>

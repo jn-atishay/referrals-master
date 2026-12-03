@@ -29,7 +29,9 @@ rd AS (
 ob AS (SELECT exporter_id, MIN(created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date fo FROM cc_account GROUP BY 1),
 act AS (SELECT exporter_id, MIN(settlement_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date fa
         FROM public."transaction" WHERE transaction_state = 'EXPORTER_SUCCESS' GROUP BY 1),
-robs AS (SELECT ob.fo d, COUNT(*) n FROM rd JOIN ob ON ob.exporter_id = rd.referee, m WHERE ob.fo >= m.m3 GROUP BY 1),
+-- Onboardings: audit rows that set referral_state to ONBOARDING_COMPLETE, by updated_at date as stored (the team's Metabase definition).
+robs AS (SELECT CAST(a.updated_at AS date) d, COUNT(*) n FROM aud_referral_relation a, m, today
+         WHERE a.referral_state = 'ONBOARDING_COMPLETE' AND a.updated_at >= LEAST(m.m3, today.d - 126) GROUP BY 1),
 racts AS (SELECT act.fa d, COUNT(*) n FROM rd JOIN act ON act.exporter_id = rd.referee, m WHERE act.fa >= m.m3 GROUP BY 1),
 coins AS (SELECT (claimed_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date d, referrer_exporter_id ref FROM referral_milestone_claim
           WHERE {{COIN_CLAIM}} AND is_deleted = false AND status = 'CLAIMED' AND referrer_exporter_id NOT IN ({{EXCLUDED}})),

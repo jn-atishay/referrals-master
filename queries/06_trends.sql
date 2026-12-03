@@ -20,7 +20,8 @@ rd AS (
 ),
 ob AS (SELECT exporter_id, MIN(created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata') fo FROM cc_account GROUP BY 1),
 act AS (SELECT exporter_id, MIN(settlement_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata') fa FROM public."transaction" WHERE transaction_state = 'EXPORTER_SUCCESS' GROUP BY 1),
-robs AS (SELECT date_trunc('month', ob.fo)::date ms, COUNT(*) ref_onboardings FROM rd JOIN ob ON ob.exporter_id = rd.referee GROUP BY 1),
+robs AS (SELECT date_trunc('month', a.updated_at)::date ms, COUNT(*) ref_onboardings FROM aud_referral_relation a
+         WHERE a.referral_state = 'ONBOARDING_COMPLETE' AND a.updated_at >= now() - INTERVAL '14 months' GROUP BY 1),
 racts AS (SELECT date_trunc('month', act.fa)::date ms, COUNT(*) ref_activations FROM rd JOIN act ON act.exporter_id = rd.referee GROUP BY 1),
 allob AS (SELECT date_trunc('month', fo)::date ms, COUNT(*) all_onboardings FROM ob WHERE exporter_id NOT IN ({{ALWAYS_EXCLUDED}}) GROUP BY 1),
 tx AS (SELECT date_trunc('month', settlement_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date ms, exporter_id
