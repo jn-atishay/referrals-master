@@ -639,6 +639,21 @@ def build_funnel(src, cfg, today, old, base_rows):
     return out
 
 
+def build_yield(rows):
+    """Per-referrer yield over whole campaigns (queries/14_campaign_yield.sql): the live campaign so far against each baseline
+    period over the same number of days and over its whole period, and how spread out repeat referrers' signups and onboardings were."""
+    out = {"yield": {}, "spread": {}, "n": None}
+    for r in rows:
+        if r[0] == "yield":
+            refs, sig, orefs, obs, days = (num(x) for x in r[3:8])
+            out["yield"].setdefault(r[1], {})[r[2]] = {"referrers": refs, "signups": sig, "obReferrers": orefs, "onboardings": obs, "days": days}
+            if r[1] == "live":
+                out["n"] = days
+        elif r[0] == "spread":
+            out["spread"].setdefault(r[1], {})[r[2]] = [num(x) for x in r[3:8]]
+    return out
+
+
 def company_summary(C, Y, F, M):
     """The slice of the new blocks the notes writer needs."""
     rec = [r for r in C["recent"] if not r["partial"]]
@@ -752,6 +767,7 @@ def summarise(data, top24h, cfg, today):
         "campaigns": data["CAMPAIGNS"],
         "cohortGrid": cohort_summary(data["COHORTM"]),
         "dailyRead": daily_summary(data["MONTH"]),
+        "campaignYield": data.get("YIELD"),
         "company": company_summary(data["COMPANY"], data.get("YESTERDAY"), data.get("FUNNEL") or {}, data["MONTH"]),
         "month": {k: v for k, v in data["MONTH"].items() if k not in ("daily", "prev", "recent", "widgetDaily")} | {
             "lastDays": [{k2: v2 for k2, v2 in x.items() if k2 != "date"} for x in data["MONTH"]["daily"][-8:]],
@@ -794,6 +810,7 @@ def main():
     detail_rows = query(src, cfg, "09_referrer_detail.sql")
     month_rows = query(src, cfg, "10_month.sql")
     cm_rows = query(src, cfg, "13_cohorts.sql")
+    yield_rows = query(src, cfg, "14_campaign_yield.sql")
     company_rows = query(src, cfg, "12_company.sql")
 
     data = {k: v for k, v in old.items()}  # keep every key the current file has
@@ -813,6 +830,7 @@ def main():
     data["CAMPAIGNS"] = build_campaigns(hist_rows, cfg, today)
     data["MONTH"] = build_month(month_rows, cfg, today)
     data["COHORTM"] = build_cohorts_m(cm_rows, now)
+    data["YIELD"] = build_yield(yield_rows)
     data.pop("GRID", None)
     data["COMPANY"] = build_company(company_rows, cfg, today)
     data["YESTERDAY"] = build_yesterday(company_rows, today)

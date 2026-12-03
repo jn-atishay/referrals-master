@@ -1796,6 +1796,50 @@ function Picker({ kind, units, sel, setSel, multi, setMulti, presets, summary })
   );
 }
 
+// Per referrer over whole campaigns: the live campaign so far against the baselines over the same days and over their whole period,
+// and how far apart repeat referrers' signups and onboardings came (queries/14_campaign_yield.sql).
+const YIELD = D.YIELD || null;
+function CampaignYield() {
+  if (!YIELD || !YIELD.yield.live) return null;
+  const Y = YIELD.yield, n = YIELD.n;
+  const per = (x, k, d) => (x && x[d] ? x[k] / x[d] : null);
+  const cols = [["live", "first_n", `Thailand, ${n} days`], ["milestone", "first_n", `iPhone, first ${n} days`], ["milestone", "full", `iPhone, all ${(Y.milestone && Y.milestone.full.days) || 61} days`],
+    ["gifts", "first_n", `1 gift, first ${n} days`], ["none", "first_n", `No gift, first ${n} days`]];
+  const metrics = [["Signups per referrer", "signups", "referrers"], ["Onboardings per referrer", "onboardings", "obReferrers"]];
+  const sp = YIELD.spread || {};
+  const spreadRows = [["milestone", "signups", "iPhone, signups"], ["milestone", "onboardings", "iPhone, onboardings"], ["live", "signups", "Thailand so far, signups"], ["live", "onboardings", "Thailand so far, onboardings"]];
+  const bk = ["Same day", "1 to 2 days", "3 to 7 days", "8 to 30 days", "30+ days"];
+  const ms = sp.milestone && sp.milestone.onboardings, msT = ms ? ms.reduce((a, b) => a + b, 0) : 0;
+  const lo = per(Y.live.first_n, "onboardings", "obReferrers"), mo = per(Y.milestone && Y.milestone.first_n, "onboardings", "obReferrers"), mf = per(Y.milestone && Y.milestone.full, "onboardings", "obReferrers");
+  return (
+    <section>
+      <div className="sechead"><h2>Per referrer, whole campaign</h2><span className="note">Referrers counted once over the days, not per day.</span></div>
+      <ul className="bul">
+        {lo != null && mo != null && <li>Day {n}: Thailand <b>{lo.toFixed(2)}</b> onboardings per referrer vs iPhone <b>{mo.toFixed(2)}</b> at the same point.</li>}
+        {mf != null && <li>iPhone reached {mf.toFixed(2)} only after {Y.milestone.full.days} days: repeat referrals build up over weeks.</li>}
+        {msT > 0 && <li>{Math.round((100 * (ms[3] + ms[4])) / msT)}% of iPhone referrers with 2+ onboardings got them more than a week apart; {Math.round((100 * ms[0]) / msT)}% on the same day.</li>}
+      </ul>
+      <div className="tablewrap short" style={{ marginTop: 10 }}><table className="projtable" style={{ minWidth: 760 }}>
+        <thead><tr><th>Per referrer</th>{cols.map(([p, w, l]) => <th key={p + w} className="num">{l}</th>)}</tr></thead>
+        <tbody>
+          {metrics.map(([label, k, dk]) => (
+            <tr key={k}><td>{label}</td>{cols.map(([p, w], i) => { const x = Y[p] && Y[p][w]; const v = per(x, k, dk);
+              return <td key={p + w} className="num" style={i === 0 ? { fontWeight: 600 } : undefined}>{v == null ? "n/a" : v.toFixed(2)}<small style={{ display: "block", color: "var(--muted)", fontSize: 11 }}>{x ? `${fmt(x[k])} / ${fmt(x[dk])}` : ""}</small></td>; })}</tr>
+          ))}
+        </tbody>
+      </table></div>
+      <div className="sechead" style={{ marginTop: 18 }}><h3 style={{ margin: 0, fontSize: 14 }}>Referrers with 2+: how far apart</h3><span className="note">Days between their first and last in the period.</span></div>
+      <div className="tablewrap short"><table className="projtable" style={{ minWidth: 700 }}>
+        <thead><tr><th></th><th className="num">Referrers</th>{bk.map((b) => <th key={b} className="num">{b}</th>)}</tr></thead>
+        <tbody>
+          {spreadRows.map(([p, m, l]) => { const v = sp[p] && sp[p][m]; if (!v) return null; const t = v.reduce((a, b) => a + b, 0);
+            return <tr key={p + m}><td>{l}</td><td className="num">{fmt(t)}</td>{v.map((x, i) => <td key={i} className="num">{t ? `${Math.round((100 * x) / t)}%` : "n/a"}<small style={{ display: "block", color: "var(--muted)", fontSize: 11 }}>{x}</small></td>)}</tr>; })}
+        </tbody>
+      </table></div>
+    </section>
+  );
+}
+
 function Period({ T, go, kind }) {
   const units = kind === "day" ? DAY_UNITS : WEEK_UNITS;
   const fullUnits = units.filter((u) => !u.partial);
@@ -1922,6 +1966,8 @@ function Period({ T, go, kind }) {
         </div>}
         <p className="note" style={{ marginTop: 10 }}>Baselines: average weekday or weekend day of {bases.map((b) => `${b.label} (${b.period})`).join(", ")}.</p>
       </section>
+
+      {kind === "day" && <CampaignYield />}
 
       <section>
         <div className="sechead">
