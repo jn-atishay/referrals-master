@@ -5,7 +5,7 @@
 -- Rows (all text): g, k, v1..v8.
 --   'day'    k = date, from three months before this month to today.
 --            v1 company signups, v2 individual signups, v3 signups with no business type yet, v4 company onboardings,
---            v5 company activations, v6 referrers who sent a company signup that day.
+--            v5 company activations, v6 referrers who sent a company signup that day, v7 first referrers whose referees onboarded that day.
 --   'month'  k = YYYY-MM, last 13 months. v1 company onboardings, v2 Pvt Ltd, v3 LLP, v4 Partnership, v5 all referral onboardings,
 --            v6 company activations, v7 company signups, v8 company onboardings in the first N days (N = full days this month).
 --   'allco'  k = YYYY-MM. v1 every company onboarding on Skydo that month, referred or not.
@@ -20,7 +20,8 @@
 --            signups that day, v3 first ever referral that day (t/f), v4 business type code, v5 name (blank unless {{SHOW_NAMES}}),
 --            v6 signups on the live campaign so far, v7 the date.
 --   'base'   k = baseline period key. v1 wd | we (Mon-Fri / Sat-Sun), v2 days, v3 signups per day, v4 onboardings per day,
---            v5 company onboardings per day, v6 referrers per day (distinct referrers each day, averaged).
+--            v5 company onboardings per day, v6 referrers per day (distinct referrers each day, averaged),
+--            v7 first referrers with a referee onboarding, per day.
 WITH today AS (SELECT (now() AT TIME ZONE 'Asia/Kolkata')::date d),
 m AS (SELECT date_trunc('month', d)::date m0, (date_trunc('month', d) - INTERVAL '3 months')::date m3,
              (date_trunc('month', d) - INTERVAL '12 months')::date m12, EXTRACT(day FROM d)::int - 1 AS n FROM today),
@@ -41,7 +42,7 @@ rr AS (
 ),
 firsts AS (SELECT ref, MIN(sd) first_sd FROM rr GROUP BY 1),
 rd AS (
-  SELECT DISTINCT ON (referee_exporter_id) referee_exporter_id referee FROM referral_relation
+  SELECT DISTINCT ON (referee_exporter_id) referee_exporter_id referee, referrer_exporter_id ref FROM referral_relation
   WHERE referral_state IN ('ONBOARDING_COMPLETE','ACHIEVED') AND is_deleted = false
     AND referrer_exporter_id IS NOT NULL AND referrer_exporter_id NOT IN ({{ALWAYS_EXCLUDED}})
   ORDER BY referee_exporter_id, referral_date
@@ -49,7 +50,7 @@ rd AS (
 ob AS (SELECT exporter_id, MIN(created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date fo FROM cc_account GROUP BY 1),
 act AS (SELECT exporter_id, MIN(settlement_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')::date fa
         FROM public."transaction" WHERE transaction_state = 'EXPORTER_SUCCESS' GROUP BY 1),
-robs AS (SELECT ob.fo d, e.grp, e.code FROM rd JOIN ob ON ob.exporter_id = rd.referee JOIN ex e ON e.id = rd.referee),
+robs AS (SELECT ob.fo d, e.grp, e.code, rd.ref FROM rd JOIN ob ON ob.exporter_id = rd.referee JOIN ex e ON e.id = rd.referee),
 racts AS (SELECT act.fa d, e.grp FROM rd JOIN act ON act.exporter_id = rd.referee JOIN ex e ON e.id = rd.referee),
 days AS (SELECT g::date d FROM m, today, generate_series(LEAST(m.m3, today.d - 126), today.d, INTERVAL '1 day') g),
 months AS (SELECT (m.m0 - (i || ' month')::interval)::date ms FROM m, generate_series(0, 12) i),
@@ -67,7 +68,7 @@ SELECT 'day' g, days.d::text k,
   (SELECT COUNT(*) FROM rr WHERE sd = days.d AND grp = 'C')::text v1, (SELECT COUNT(*) FROM rr WHERE sd = days.d AND grp = 'I')::text v2,
   (SELECT COUNT(*) FROM rr WHERE sd = days.d AND grp = 'U')::text v3, (SELECT COUNT(*) FROM robs WHERE robs.d = days.d AND grp = 'C')::text v4,
   (SELECT COUNT(*) FROM racts WHERE racts.d = days.d AND grp = 'C')::text v5,
-  (SELECT COUNT(DISTINCT ref) FROM rr WHERE sd = days.d AND grp = 'C')::text v6, NULL v7, NULL v8
+  (SELECT COUNT(DISTINCT ref) FROM rr WHERE sd = days.d AND grp = 'C')::text v6, (SELECT COUNT(DISTINCT ref) FROM robs WHERE robs.d = days.d)::text v7, NULL v8
 FROM days
 UNION ALL
 SELECT 'month', to_char(ms, 'YYYY-MM'),
@@ -121,6 +122,7 @@ SELECT 'base', pd.pk, pd.dt, COUNT(*)::text,
   ROUND((SELECT COUNT(*) FROM robs WHERE robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
   ROUND((SELECT COUNT(*) FROM robs WHERE robs.grp = 'C' AND robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
   ROUND((SELECT COUNT(DISTINCT (rr.ref, rr.sd)) FROM rr WHERE rr.sd IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
-  NULL, NULL
+  ROUND((SELECT COUNT(DISTINCT (robs.ref, robs.d)) FROM robs WHERE robs.d IN (SELECT d FROM pdays x WHERE x.pk = pd.pk AND x.dt = pd.dt))::numeric / COUNT(*), 2)::text,
+  NULL
 FROM pdays pd GROUP BY pd.pk, pd.dt
 ORDER BY 1, 2;
