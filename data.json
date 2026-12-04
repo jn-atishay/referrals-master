@@ -1,7 +1,7 @@
 {
  "SNAPSHOT": {
-  "asOf": "4 Dec 2026, 11:00 IST",
-  "asOfIso": "2026-12-04T11:00+05:30",
+  "asOf": "4 Dec 2026, 12:00 IST",
+  "asOfIso": "2026-12-04T12:00+05:30",
   "campaignStart": "2026-11-23",
   "campaignEnd": "2026-12-31",
   "campaignDay": 12,
@@ -38,7 +38,7 @@
    21
   ],
   "sepToDate": 69,
-  "todaySoFar": 1,
+  "todaySoFar": 6,
   "monthName": "December",
   "monthShort": "Dec",
   "daysInMonth": 31
@@ -253,8 +253,8 @@
   {
    "week": "30 Nov",
    "period": "campaign",
-   "signups": 133,
-   "referrers": 115,
+   "signups": 134,
+   "referrers": 116,
    "perRef": 1.16
   }
  ],
@@ -296,7 +296,7 @@
    "id": "1.1",
    "label": "transacted this month",
    "indent": 1,
-   "base": 3311,
+   "base": 3318,
    "refNow": 17,
    "rateNow": 0.51,
    "refPrev": 7,
@@ -307,7 +307,7 @@
    "id": "1.2",
    "label": "recently dormant (txn in prev 3 mo)",
    "indent": 1,
-   "base": 11646,
+   "base": 11639,
    "refNow": 42,
    "rateNow": 0.36,
    "refPrev": 28,
@@ -329,29 +329,29 @@
    "id": "2",
    "label": "New activations this month (M0)",
    "indent": 0,
-   "base": 220,
+   "base": 253,
    "refNow": 1,
-   "rateNow": 0.45,
+   "rateNow": 0.4,
    "refPrev": 5,
-   "ratePrev": 0.5,
-   "delta": -10.0
+   "ratePrev": 0.49,
+   "delta": -18.4
   },
   {
    "id": "3",
    "label": "Not activated, onboarded this month",
    "indent": 0,
-   "base": 268,
+   "base": 264,
    "refNow": 1,
-   "rateNow": 0.37,
+   "rateNow": 0.38,
    "refPrev": 1,
    "ratePrev": 0.49,
-   "delta": -24.5
+   "delta": -22.4
   },
   {
    "id": "4",
    "label": "Not activated, old onboarder",
    "indent": 0,
-   "base": 38659,
+   "base": 38627,
    "refNow": 6,
    "rateNow": 0.02,
    "refPrev": 9,
@@ -375,12 +375,12 @@
   },
   {
    "week": "30 Nov",
-   "signups": 132,
-   "ob1d": 41.7,
-   "ob7d": 48.5,
-   "obSoFar": 48.5,
-   "actOfOb": 9.4,
-   "medianDays": 0.9
+   "signups": 133,
+   "ob1d": 43.6,
+   "ob7d": 51.1,
+   "obSoFar": 51.1,
+   "actOfOb": 11.8,
+   "medianDays": 1.0
   }
  ],
  "FX": 93,
@@ -528,6 +528,30 @@
    2,
    "",
    "RN"
+  ],
+  [
+   276467,
+   "Onkar Kumar Sinha",
+   "F",
+   "2026-11-07",
+   "2026-11-19",
+   4,
+   3,
+   1,
+   "",
+   "R1"
+  ],
+  [
+   2120,
+   "Seshadrinathan Krishnan",
+   "C",
+   "2023-11-24",
+   null,
+   1,
+   1,
+   1,
+   "",
+   "FT"
   ],
   [
    76464,
@@ -732,18 +756,6 @@
    0,
    "",
    "R3"
-  ],
-  [
-   276467,
-   "Onkar Kumar Sinha",
-   "F",
-   "2026-11-07",
-   "2026-11-19",
-   4,
-   3,
-   0,
-   "",
-   "R1"
   ],
   [
    218445,
@@ -967,18 +979,6 @@
    "SP",
    "2023-08-25",
    "2023-11-07",
-   1,
-   1,
-   0,
-   "",
-   "FT"
-  ],
-  [
-   2120,
-   "Seshadrinathan Krishnan",
-   "C",
-   "2023-11-24",
-   null,
    1,
    1,
    0,
@@ -2546,6 +2546,18 @@
    "FT"
   ],
   [
+   192673,
+   "Karri Jayanth",
+   "SP",
+   "2026-04-21",
+   "2026-05-06",
+   1,
+   0,
+   0,
+   "",
+   "FT"
+  ],
+  [
    193270,
    "Korat Vivek Rameshbhai",
    "F",
@@ -2957,34 +2969,36 @@
  "qualityRefreshedOn": "2026-12-04",
  "notes": {
   "pace": [
-   "622 onboardings projected: below the 700 target, range 513 to 911.",
-   "631 still needed over 28 days left: 22.5 a day.",
+   "69 onboardings + 6 today: projection midpoint 622, range 513 to 911.",
+   "631 needed over 28 days left: 22.5 a day to reach 700.",
    "23 a day last week: just above the 22.5 daily pace needed."
   ],
   "daily": [
-   "133 campaign signups each in the weeks of 23 and 30 Nov.",
+   "134 campaign signups week of 30 Nov, 116 referrers; steady on prior 133.",
    "44 signups on 3 Dec: the best campaign day so far.",
    "No referrer sent more than 25 signups in the last 24 hours."
   ],
   "ladder": [
-   "17 referrers reached rung 1: the Mokobara suitcase, 6 gifts claimed.",
-   "186 referrers one activation away; none yet at rung 4 or 10.",
-   "136 referrers have referees signed up but none activated yet.",
-   "4 referrers' first referral is a company (counts double); 40 company referees on ladder."
+   "19 of 204 referrers reached rung 1, the Mokobara suitcase; 6 gifts claimed.",
+   "185 referrers one activation away; none yet at rung 4 or 10.",
+   "132 referrers have referees signed up but none activated yet.",
+   "4 referrers' first referral is a company; 40 company referees on ladder."
   ],
   "cohorts": [
    "Activated cohort share up 67%: 0.30% now vs 0.18% in November.",
    "Past referrers (1b) carry it: 0.89%, up 78%, 43 referring.",
-   "Never-referrers (1a) moving: 0.15% vs 0.09%, 29 referred this month."
+   "Never-referrers (1a) moving: 0.15% vs 0.09%, 29 referred this month.",
+   "Dormant 3+ months (1.3) up 150% off a tiny base."
   ],
   "mix": [
-   "First-timers lead: 119 referrers, 134 signups, 60% onboarded.",
+   "First-timers lead: 120 referrers, 135 signups, 60% onboarded.",
    "Repeat 3+ referrers send most each: 2.45 signups, 48% onboarded.",
    "Once-before referrers onboard best: 71% of 48 signups."
   ],
   "weeklyQuality": [
    "23 Nov cohort: 68% onboarded so far, 67% within 7 days.",
-   "30 Nov cohort: 49% onboarded, still immature."
+   "30 Nov cohort: 51% onboarded, still immature.",
+   "Median onboarding 6.5 days then 1 day; newest week early."
   ],
   "claims": [
    "6 first-rung gifts claimed: 5 Mokobara bags, 1 three-piece set.",
@@ -2996,11 +3010,11 @@
    "24 clicked claim, 22 confirmed, 2 kept referring."
   ],
   "referrers": [
-   "203 referrers this campaign: 258 signups, 154 onboarded.",
-   "181 single-signup referrers onboard at 64%.",
+   "204 referrers this campaign: 259 signups, 154 onboarded.",
+   "182 single-signup referrers onboard at 64%.",
    "22 multi-signup referrers: 77 signups, 49% onboarded.",
-   "Top referrer 202727: 19 signups, 10 onboarded.",
-   "70 referrers have no onboarding yet from 79 signups.",
+   "Top referrer 202727: 19 signups, 10 onboarded, none activated.",
+   "71 referrers have no onboarding yet from 80 signups.",
    "22 referrers never activated themselves: 35 signups."
   ],
   "refereeQuality": [
@@ -3017,33 +3031,33 @@
    "Exporter 272788 excluded: 1,067 October signups; onboardings still count toward target."
   ],
   "overview": [
-   "December partial: 106 signups, 74 referral onboardings in 3 days.",
-   "Referral share of onboardings at 22.4%, up from 16% in November.",
+   "December partial: 107 signups, 75 referral onboardings in 3 days.",
+   "Referral share of onboardings at 22.3%, up from 16% in November.",
    "Share rate slipping: 2.09% in November after 2.78% in October; watch December."
   ],
   "gold": [
    "379 referrers and 495 signups since the 16 Oct pin; 263 first-ever.",
    "Weekly share rate rose from 0.43% before the pin to over 1% after.",
-   "123 reached the coin, 113 claimed; first referrals mostly within 5 to 20 days."
+   "125 reached the coin, 115 claimed; first referrals mostly within 5 to 20 days."
   ],
   "campaigns": [
-   "Thailand ladder: 21.5 signups a day, below Moonshot's 30, above gold coin's 13.",
-   "Ladder onboarding 60%, but only 12% activated and 33% claimed, still early."
+   "Thailand ladder: 21.6 signups a day, below Moonshot's 30, above gold coin's 13.",
+   "Ladder onboarding 60%, but only 13% activated and 30% claimed, still early."
   ],
   "month": [
    "On 3 full days: 949 signups, 622 onboardings, 243 first gifts projected.",
-   "69 onboardings beat Oct (54) and Nov (56) at day 3; ladder tagged 105.",
-   "65 open referrers outpace 26 pinned pilot; 315 referees waiting, 381 coins estimated."
+   "69 onboardings beat Oct (54) and Nov (56) at day 3; ladder tagged 106.",
+   "56 open repeat referrers outpace 28 pinned pilot signups; 311 referees waiting, 382 coins estimated."
   ],
   "dailyRead": [
    "45 signups: above iPhone ladder (37), single gifts (24), no gifts (12).",
    "21 onboardings: onboarding rate 47%, well below the ladder's 73%.",
    "45 vs 27 signups the same weekday last week; 6 company signups.",
-   "52 copied vs 35 prior-weekday average; the soft onboarding rate is the watch."
+   "52 copied near 55 prior-weekday average; the soft onboarding rate is the watch."
   ],
   "cohortGrid": [
    "Month-to-date share rates up slightly: cohort 1 at 0.31% vs 0.25% prior.",
-   "Never-referrers (1a) edging up: 0.17% vs 0.12%, 36 referring.",
+   "Never-referrers (1a) edging up: 0.17% vs 0.12%, 37 referring.",
    "November full month trailed: 1a at 0.73% vs 1.2% prior average."
   ],
   "company": [
@@ -3052,7 +3066,7 @@
    "Partnerships refer most companies (40%); company referees onboard 91% vs individuals' 77%."
   ],
   "guardrail": [
-   "Onboarding guardrail holding: 60% signup-to-onboarded, 68% for the mature 23 Nov week.",
+   "Onboarding guardrail holding: 59% signup-to-onboarded, 68% for the mature 23 Nov week.",
    "Activation guardrail holding: company 51%, individual 54% activate; newest weeks too early."
   ]
  },
@@ -3240,16 +3254,16 @@
   {
    "ym": "2026-12",
    "month": "Dec 26",
-   "signups": 106,
-   "referrers": 91,
-   "firstTimers": 42,
-   "refOnboardings": 74,
-   "refActivations": 58,
-   "allOnboardings": 331,
-   "transactors": 4193,
-   "sharers": 23,
-   "shareRate": 0.55,
-   "refShare": 22.4,
+   "signups": 107,
+   "referrers": 92,
+   "firstTimers": 43,
+   "refOnboardings": 75,
+   "refActivations": 67,
+   "allOnboardings": 337,
+   "transactors": 4500,
+   "sharers": 25,
+   "shareRate": 0.56,
+   "refShare": 22.3,
    "partial": true
   }
  ],
@@ -3275,8 +3289,8 @@
    "signups": 495,
    "referrers": 379,
    "onboarded": 302,
-   "achieved": 123,
-   "claimed": 113,
+   "achieved": 125,
+   "claimed": 115,
    "firstEverReferrers": 263
   },
   "daily": [
@@ -3565,7 +3579,7 @@
     "signups": 34,
     "referrers": 31,
     "onboarded": 24,
-    "achieved": 9,
+    "achieved": 10,
     "partial": false
    },
    {
@@ -3574,7 +3588,7 @@
     "signups": 27,
     "referrers": 22,
     "onboarded": 19,
-    "achieved": 6,
+    "achieved": 7,
     "partial": false
    },
    {
@@ -3896,7 +3910,7 @@
     "referrers": 24,
     "signups": 26,
     "onboarded": 16,
-    "achieved": 3,
+    "achieved": 4,
     "transactors": 2113,
     "shareRate": 1.14
    },
@@ -3921,20 +3935,20 @@
     "signups": 48,
     "onboarded": 28,
     "achieved": 0,
-    "transactors": 3428,
-    "shareRate": 1.2
+    "transactors": 3432,
+    "shareRate": 1.19
    },
    {
     "week": "4 Dec",
     "ws": "2026-12-04",
     "post": true,
     "partial": true,
-    "referrers": 3,
-    "signups": 3,
+    "referrers": 4,
+    "signups": 4,
     "onboarded": 1,
     "achieved": 0,
-    "transactors": 1,
-    "shareRate": 300.0
+    "transactors": 223,
+    "shareRate": 1.79
    }
   ],
   "claims": [
@@ -4270,13 +4284,13 @@
    },
    {
     "date": "18 Nov",
-    "id": 211071,
+    "id": 151795,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "18 Nov",
-    "id": 151795,
+    "id": 211071,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4300,7 +4314,7 @@
    },
    {
     "date": "19 Nov",
-    "id": 260681,
+    "id": 35392,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4312,13 +4326,7 @@
    },
    {
     "date": "19 Nov",
-    "id": 35392,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "20 Nov",
-    "id": 194563,
+    "id": 260681,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4329,8 +4337,8 @@
     "source": "AUTO"
    },
    {
-    "date": "23 Nov",
-    "id": 238451,
+    "date": "20 Nov",
+    "id": 194563,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4359,8 +4367,8 @@
     "source": "AUTO"
    },
    {
-    "date": "25 Nov",
-    "id": 219634,
+    "date": "23 Nov",
+    "id": 238451,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4372,13 +4380,25 @@
    },
    {
     "date": "25 Nov",
-    "id": 161956,
+    "id": 23359,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "25 Nov",
-    "id": 5561,
+    "id": 230467,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "25 Nov",
+    "id": 219634,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "25 Nov",
+    "id": 286815,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4414,31 +4434,25 @@
    },
    {
     "date": "25 Nov",
-    "id": 23359,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "25 Nov",
-    "id": 230467,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "25 Nov",
-    "id": 286815,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "25 Nov",
     "id": 252071,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
+    "date": "25 Nov",
+    "id": 5561,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "25 Nov",
+    "id": 161956,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
     "date": "26 Nov",
-    "id": 278042,
+    "id": 168421,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4450,13 +4464,25 @@
    },
    {
     "date": "26 Nov",
-    "id": 168421,
+    "id": 278042,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "27 Nov",
+    "id": 133487,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "27 Nov",
     "id": 282981,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "27 Nov",
+    "id": 230319,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4473,44 +4499,8 @@
     "source": "AUTO"
    },
    {
-    "date": "27 Nov",
-    "id": 133487,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "27 Nov",
-    "id": 230319,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
     "date": "30 Nov",
     "id": 213957,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "1 Dec",
-    "id": 279536,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "1 Dec",
-    "id": 236367,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "1 Dec",
-    "id": 264924,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "1 Dec",
-    "id": 764,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4527,14 +4517,26 @@
     "source": "AUTO"
    },
    {
-    "date": "2 Dec",
-    "id": 255913,
+    "date": "1 Dec",
+    "id": 764,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
-    "date": "2 Dec",
-    "id": 210242,
+    "date": "1 Dec",
+    "id": 264924,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "1 Dec",
+    "id": 279536,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "1 Dec",
+    "id": 236367,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4552,13 +4554,19 @@
    },
    {
     "date": "2 Dec",
-    "id": 42949,
+    "id": 210242,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "2 Dec",
-    "id": 210512,
+    "id": 255913,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "2 Dec",
+    "id": 285939,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4570,13 +4578,13 @@
    },
    {
     "date": "2 Dec",
-    "id": 285939,
+    "id": 210512,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
-    "date": "3 Dec",
-    "id": 30119,
+    "date": "2 Dec",
+    "id": 42949,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4588,13 +4596,19 @@
    },
    {
     "date": "3 Dec",
-    "id": 288140,
+    "id": 139175,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "3 Dec",
-    "id": 139175,
+    "id": 30119,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "3 Dec",
+    "id": 288140,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -4619,6 +4633,18 @@
    {
     "date": "3 Dec",
     "id": 231164,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "4 Dec",
+    "id": 157094,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "4 Dec",
+    "id": 168659,
     "status": "CLAIMED",
     "source": "AUTO"
    }
@@ -4781,11 +4807,11 @@
    "signups": 3810,
    "referrers": 2554,
    "onboarded": 2744,
-   "achieved": 2034,
+   "achieved": 2035,
    "claimed": 0,
    "perDay": 6.89,
    "obRate": 72.0,
-   "actRate": 74.1,
+   "actRate": 74.2,
    "claimRate": 0.0
   },
   {
@@ -4891,12 +4917,12 @@
    "signups": 313,
    "referrers": 285,
    "onboarded": 226,
-   "achieved": 168,
-   "claimed": 159,
+   "achieved": 169,
+   "claimed": 160,
    "perDay": 11.59,
    "obRate": 72.2,
-   "actRate": 74.3,
-   "claimRate": 94.6
+   "actRate": 74.8,
+   "claimRate": 94.7
   },
   {
    "id": 25,
@@ -4913,11 +4939,11 @@
    "signups": 688,
    "referrers": 593,
    "onboarded": 484,
-   "achieved": 338,
-   "claimed": 313,
+   "achieved": 339,
+   "claimed": 314,
    "perDay": 17.2,
    "obRate": 70.3,
-   "actRate": 69.8,
+   "actRate": 70.0,
    "claimRate": 92.6
   },
   {
@@ -4935,12 +4961,12 @@
    "signups": 1832,
    "referrers": 995,
    "onboarded": 1142,
-   "achieved": 689,
-   "claimed": 322,
+   "achieved": 690,
+   "claimed": 323,
    "perDay": 29.55,
    "obRate": 62.3,
-   "actRate": 60.3,
-   "claimRate": 46.7
+   "actRate": 60.4,
+   "claimRate": 46.8
   },
   {
    "id": 27,
@@ -5001,12 +5027,12 @@
    "signups": 495,
    "referrers": 379,
    "onboarded": 302,
-   "achieved": 123,
-   "claimed": 113,
+   "achieved": 125,
+   "claimed": 115,
    "perDay": 12.69,
    "obRate": 61.0,
-   "actRate": 40.7,
-   "claimRate": 91.9
+   "actRate": 41.4,
+   "claimRate": 92.0
   },
   {
    "id": 30,
@@ -5174,118 +5200,18 @@
    "endLabel": "live",
    "live": true,
    "days": 12,
-   "signups": 258,
-   "referrers": 203,
+   "signups": 259,
+   "referrers": 204,
    "onboarded": 154,
-   "achieved": 18,
+   "achieved": 20,
    "claimed": 6,
-   "perDay": 21.5,
-   "obRate": 59.7,
-   "actRate": 11.7,
-   "claimRate": 33.3
+   "perDay": 21.58,
+   "obRate": 59.5,
+   "actRate": 13.0,
+   "claimRate": 30.0
   }
  ],
  "REFERRER_DETAIL": {
-  "283156": [
-   "Ksenia Bagaeva",
-   "F",
-   "2026-11-03",
-   "2026-12-02",
-   "UNDER_10L_INR",
-   1,
-   65744,
-   "2026-12-02",
-   "2026-12-02",
-   [
-    [
-     14298,
-     "",
-     "",
-     "2026-11-24",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "49110": [
-   "Aryan Sethi",
-   "C",
-   "2024-12-17",
-   "2025-01-03",
-   "",
-   439,
-   34703365,
-   "2025-01-03",
-   "2026-11-30",
-   [
-    [
-     289503,
-     "Aryan Sethi",
-     "PT",
-     "2026-11-25",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "898": [
-   "Phalgun Guduthur",
-   "SP",
-   "2023-08-25",
-   "2023-11-07",
-   "",
-   7,
-   2617492,
-   "2023-11-07",
-   "2024-10-21",
-   [
-    [
-     290231,
-     "Soumya Khandelwal",
-     "C",
-     "2026-11-27",
-     "2026-11-27",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "278579": [
-   "Sathappan Annamalai",
-   "C",
-   "2026-10-23",
-   "2026-10-28",
-   "",
-   20,
-   46844000,
-   "2026-10-28",
-   "2026-11-25",
-   [
-    [
-     289804,
-     "Ulagammai Arunachalam Palaniappan",
-     "C",
-     "2026-11-26",
-     "2026-11-26",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "291475": [
    "Kinjal Sunny Kanakhara",
    "SP",
@@ -5308,93 +5234,6 @@
      0,
      0,
      "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "253236": [
-   "Garima Maheshwari",
-   "F",
-   "2026-09-29",
-   "2026-10-05",
-   "UNDER_10L_INR",
-   2,
-   570988,
-   "2026-10-05",
-   "2026-11-05",
-   [
-    [
-     288978,
-     "Garima Bhardwaj",
-     "F",
-     "2026-11-23",
-     "2026-12-01",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "91037": [
-   "Ankit Agarwal",
-   "C",
-   "2025-05-21",
-   "2025-06-02",
-   "",
-   96,
-   47472703,
-   "2025-06-02",
-   "2026-12-03",
-   [
-    [
-     290038,
-     "Ashutosh Mahajan",
-     "C",
-     "2026-11-27",
-     "2026-11-27",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ],
-    [
-     289444,
-     "Sagar Gupta",
-     "PT",
-     "2026-11-30",
-     "2026-11-25",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "120156": [
-   "Rajarshi Biswas",
-   "LLP",
-   "2025-09-03",
-   "2025-11-14",
-   "",
-   12,
-   2530406,
-   "2025-11-14",
-   "2026-11-09",
-   [
-    [
-     291179,
-     "Rajarshi Biswas",
-     "F",
-     "2026-12-01",
-     "2026-12-01",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -5445,31 +5284,6 @@
      1,
      626312,
      "ACHIEVED"
-    ]
-   ]
-  ],
-  "2314": [
-   "Vishal Prabhakar",
-   "SP",
-   "2023-12-03",
-   "2024-01-05",
-   "",
-   41,
-   18768049,
-   "2024-01-05",
-   "2026-11-30",
-   [
-    [
-     289811,
-     "Abhishek Awasthi",
-     "F",
-     "2026-11-26",
-     "2026-11-26",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -5739,56 +5553,6 @@
     ]
    ]
   ],
-  "264120": [
-   "Priyansh Chetan Kothari",
-   "LLP",
-   "2026-09-24",
-   "2026-10-06",
-   "",
-   3,
-   1363581,
-   "2026-10-06",
-   "2026-11-30",
-   [
-    [
-     291474,
-     "Charit Prakash Shetty",
-     "F",
-     "2026-12-02",
-     "2026-12-02",
-     "2026-12-03",
-     "UNDER_10L_INR",
-     2,
-     250285,
-     "ACHIEVED"
-    ]
-   ]
-  ],
-  "252110": [
-   "Deepak Chauhan",
-   "F",
-   "2026-09-01",
-   "2026-09-03",
-   "0_10K_USD",
-   5,
-   1253687,
-   "2026-09-03",
-   "2026-12-02",
-   [
-    [
-     291882,
-     "",
-     "",
-     "2026-12-03",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
   "182444": [
    "Ritesh Kumar",
    "F",
@@ -5830,31 +5594,6 @@
      "Abhinav Chittora",
      "C",
      "2026-12-01",
-     "2026-12-03",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "184677": [
-   "Ekta Agrawal",
-   "F",
-   "2026-03-22",
-   "2026-03-27",
-   "0_10K_USD",
-   7,
-   515225,
-   "2026-03-27",
-   "2026-11-04",
-   [
-    [
-     291682,
-     "Shubham Mishra",
-     "C",
-     "2026-12-02",
      "2026-12-03",
      null,
      "",
@@ -5914,31 +5653,6 @@
     ]
    ]
   ],
-  "83243": [
-   "Shrey Sharma",
-   "SP",
-   "2025-04-27",
-   "2025-05-08",
-   "",
-   24,
-   2070689,
-   "2025-05-08",
-   "2026-08-04",
-   [
-    [
-     289011,
-     "Naveesha Gupta",
-     "SP",
-     "2026-11-23",
-     "2026-11-23",
-     "2026-12-02",
-     "",
-     1,
-     199923,
-     "ACHIEVED"
-    ]
-   ]
-  ],
   "211342": [
    "Gangesh Gunjan",
    "SP",
@@ -5970,56 +5684,6 @@
      null,
      null,
      "OVER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "289600": [
-   "Mayur Kailas Kalke",
-   "SP",
-   null,
-   null,
-   "UNDER_10L_INR",
-   0,
-   0,
-   null,
-   null,
-   [
-    [
-     156008,
-     "",
-     "",
-     "2026-11-26",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "78534": [
-   "Prateek Kumar Tiwari",
-   "C",
-   "2025-04-08",
-   "2025-04-15",
-   "",
-   53,
-   5623368,
-   "2025-04-15",
-   "2026-11-27",
-   [
-    [
-     289641,
-     "Md Mudassir Yameen",
-     "F",
-     "2026-11-25",
-     null,
-     null,
-     "",
      0,
      0,
      "SIGNUP_COMPLETE"
@@ -6125,31 +5789,6 @@
     ]
    ]
   ],
-  "267484": [
-   "Balla Sai Aravind",
-   "F",
-   "2026-10-06",
-   "2026-11-02",
-   "UNDER_10L_INR",
-   1,
-   379280,
-   "2026-11-02",
-   "2026-11-02",
-   [
-    [
-     290792,
-     "Tula Krushi Raj",
-     "SP",
-     "2026-11-30",
-     "2026-11-30",
-     "2026-12-03",
-     "",
-     1,
-     203850,
-     "ACHIEVED"
-    ]
-   ]
-  ],
   "57807": [
    "Siddharth Naithani",
    "SP",
@@ -6172,56 +5811,6 @@
      0,
      0,
      "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "262639": [
-   "Ajita Thakur",
-   "SP",
-   "2026-09-22",
-   "2026-10-19",
-   "",
-   6,
-   571961,
-   "2026-10-19",
-   "2026-11-19",
-   [
-    [
-     291936,
-     "",
-     "",
-     "2026-12-03",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "167301": [
-   "Vanshika Kakkar",
-   "SP",
-   "2026-01-28",
-   "2026-03-17",
-   "",
-   3,
-   3296343,
-   "2026-03-17",
-   "2026-04-16",
-   [
-    [
-     291900,
-     "Mayank Kakkar",
-     "F",
-     "2026-12-03",
-     null,
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
     ]
    ]
   ],
@@ -6254,31 +5843,6 @@
      "LLP",
      "2026-11-30",
      "2026-11-30",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "291": [
-   "Aravind Sanal",
-   "C",
-   "2023-04-09",
-   "2023-06-01",
-   "",
-   67,
-   42985217,
-   "2023-06-01",
-   "2026-10-30",
-   [
-    [
-     291136,
-     "Prinu Sebin George",
-     "C",
-     "2026-12-01",
-     "2026-12-01",
      null,
      "",
      0,
@@ -6337,106 +5901,6 @@
     ]
    ]
   ],
-  "188781": [
-   "Dobariya Jay Girishbhai",
-   "F",
-   "2026-04-02",
-   null,
-   "0_10K_USD",
-   0,
-   0,
-   null,
-   null,
-   [
-    [
-     289317,
-     "Godhani Shyam Chandubhai",
-     "F",
-     "2026-11-24",
-     "2026-11-24",
-     "2026-11-30",
-     "UNDER_10L_INR",
-     1,
-     192650,
-     "ACHIEVED"
-    ]
-   ]
-  ],
-  "263146": [
-   "Sumanta Chanda",
-   "F",
-   "2026-09-23",
-   "2026-09-29",
-   "UNDER_10L_INR",
-   3,
-   1062263,
-   "2026-09-29",
-   "2026-11-30",
-   [
-    [
-     286139,
-     "Anirban Das",
-     "F",
-     "2026-11-26",
-     "2026-11-13",
-     "2026-12-01",
-     "UNDER_10L_INR",
-     1,
-     210997,
-     "ACHIEVED"
-    ]
-   ]
-  ],
-  "210865": [
-   "Nitin Kumar Solanki",
-   "SP",
-   "2026-05-28",
-   "2026-06-04",
-   "",
-   7,
-   2476251,
-   "2026-06-04",
-   "2026-12-02",
-   [
-    [
-     290719,
-     "Subhashis Ray",
-     "SP",
-     "2026-11-30",
-     "2026-11-30",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "287905": [
-   "Aishvarj Gupta",
-   "SP",
-   "2026-11-19",
-   "2026-12-02",
-   "",
-   1,
-   246198,
-   "2026-12-02",
-   "2026-12-02",
-   [
-    [
-     291407,
-     "Utkarsh Jindal",
-     "F",
-     "2026-12-02",
-     "2026-12-02",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "266225": [
    "Kurumella Vineel Naidu",
    "F",
@@ -6456,79 +5920,6 @@
      null,
      null,
      "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "219590": [
-   "Kushal Poddar",
-   "C",
-   "2026-07-13",
-   "2026-07-21",
-   "",
-   10,
-   3990478,
-   "2026-07-21",
-   "2026-11-19",
-   [
-    [
-     291614,
-     "Sanjay Kumar Poddar",
-     "SP",
-     "2026-12-02",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ],
-    [
-     291662,
-     "",
-     "",
-     "2026-12-02",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ],
-    [
-     291846,
-     "",
-     "",
-     "2026-12-03",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ],
-    [
-     291867,
-     "Rahul Kumar",
-     "F",
-     "2026-12-03",
-     null,
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ],
-    [
-     291906,
-     "Rishabh Jain",
-     "F",
-     "2026-12-03",
-     null,
-     null,
-     "UNDER_10L_INR",
      0,
      0,
      "SIGNUP_COMPLETE"
@@ -6557,81 +5948,6 @@
      0,
      0,
      "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "206580": [
-   "Jessy Varghese",
-   "F",
-   "2026-05-19",
-   "2026-05-22",
-   "0_10K_USD",
-   8,
-   1666175,
-   "2026-05-22",
-   "2026-10-23",
-   [
-    [
-     290032,
-     "Cyril J",
-     "C",
-     "2026-11-27",
-     "2026-11-29",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "119852": [
-   "Makka Venu",
-   "SP",
-   "2025-09-02",
-   "2025-09-09",
-   "0_10K_USD",
-   16,
-   9414655,
-   "2025-09-09",
-   "2026-11-09",
-   [
-    [
-     289462,
-     "Makka Venu",
-     "C",
-     "2026-11-25",
-     "2026-11-25",
-     "2026-12-01",
-     "",
-     1,
-     923400,
-     "ACHIEVED"
-    ]
-   ]
-  ],
-  "78284": [
-   "Samir Hayat Khan",
-   "SP",
-   "2025-04-24",
-   "2025-09-29",
-   "10_20K_USD",
-   44,
-   664985,
-   "2025-09-29",
-   "2026-11-30",
-   [
-    [
-     289569,
-     "Arjit Jain",
-     "C",
-     "2026-11-25",
-     "2026-11-25",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -6747,93 +6063,6 @@
     ]
    ]
   ],
-  "247807": [
-   "Prince Rai",
-   "F",
-   "2026-08-24",
-   "2026-09-10",
-   "0_10K_USD",
-   2,
-   150978,
-   "2026-09-10",
-   "2026-10-09",
-   [
-    [
-     290363,
-     "Kamal Kishor Shrivastava",
-     "F",
-     "2026-11-28",
-     null,
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ],
-    [
-     291145,
-     "Nihal Patidar",
-     "F",
-     "2026-12-01",
-     null,
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "77131": [
-   "Praveen Kumar Bharti",
-   "F",
-   "2025-04-02",
-   "2025-04-11",
-   "0_10K_USD",
-   9,
-   2465330,
-   "2025-04-11",
-   "2026-08-07",
-   [
-    [
-     291176,
-     "Patel Trushal Maheshbhai",
-     "F",
-     "2026-12-01",
-     "2026-12-01",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "78359": [
-   "Avinash Doba",
-   "C",
-   "2025-04-07",
-   "2025-05-13",
-   "",
-   42,
-   36893014,
-   "2025-05-13",
-   "2026-12-02",
-   [
-    [
-     291776,
-     "",
-     "",
-     "2026-12-03",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
   "197112": [
    "Aman Tiwari",
    "SP",
@@ -6884,31 +6113,6 @@
     ]
    ]
   ],
-  "191241": [
-   "Ponnuru Mani Dheeraj",
-   "F",
-   "2026-04-13",
-   null,
-   "0_10K_USD",
-   0,
-   0,
-   null,
-   null,
-   [
-    [
-     291880,
-     "Madhuri Lakshmi Vanga",
-     "C",
-     "2026-12-03",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
   "283900": [
    "Aditya Vishal Joshi",
    "SP",
@@ -6931,31 +6135,6 @@
      0,
      0,
      "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "252314": [
-   "Thomas Mathew",
-   "SP",
-   "2026-09-24",
-   "2026-10-23",
-   "",
-   2,
-   1139377,
-   "2026-10-23",
-   "2026-11-18",
-   [
-    [
-     291954,
-     "Chudasama Chirag Pravinbhai",
-     "F",
-     "2026-12-03",
-     "2026-12-04",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -7059,41 +6238,16 @@
     ]
    ]
   ],
-  "46448": [
-   "Robin Dhanwani",
-   "C",
-   "2024-12-05",
-   "2024-12-19",
-   "",
-   102,
-   76211277,
-   "2024-12-19",
-   "2026-11-30",
-   [
-    [
-     291932,
-     "Amit Kumar Dubey",
-     "SP",
-     "2026-12-03",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
   "184564": [
    "Bhoomish Dilip Atha",
    "SP",
    "2026-03-20",
    "2026-03-27",
    "",
-   7,
-   5687556,
+   8,
+   6495506,
    "2026-03-27",
-   "2026-10-16",
+   "2026-12-04",
    [
     [
      291655,
@@ -7126,81 +6280,6 @@
      "F",
      "2026-12-02",
      "2026-12-03",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "219355": [
-   "Yogesh",
-   "F",
-   "2026-06-16",
-   "2026-06-29",
-   "0_10K_USD",
-   9,
-   2035515,
-   "2026-06-29",
-   "2026-11-28",
-   [
-    [
-     290191,
-     "",
-     "",
-     "2026-11-27",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "36057": [
-   "Rajiv Gopal Iyengar",
-   "F",
-   "2024-11-05",
-   "2024-12-19",
-   "0_10K_USD",
-   2,
-   544652,
-   "2024-12-19",
-   "2024-12-31",
-   [
-    [
-     291258,
-     "Kavin Raj Iyengar",
-     "F",
-     "2026-12-01",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "177518": [
-   "Prahladsinh Chudasama",
-   "SP",
-   "2026-03-16",
-   "2026-04-02",
-   "",
-   3,
-   920808,
-   "2026-04-02",
-   "2026-10-15",
-   [
-    [
-     291911,
-     "Meruraj Chudasama",
-     "SP",
-     "2026-12-03",
-     "2026-12-04",
      null,
      "UNDER_10L_INR",
      0,
@@ -7259,56 +6338,6 @@
     ]
    ]
   ],
-  "224027": [
-   "Vaibhav Agarwal",
-   "F",
-   "2026-07-01",
-   "2026-08-03",
-   "10_20K_USD",
-   8,
-   5361697,
-   "2026-08-03",
-   "2026-12-02",
-   [
-    [
-     292011,
-     "",
-     "",
-     "2026-12-04",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "76464": [
-   "Bijoy M. B",
-   "SP",
-   "2025-03-31",
-   "2025-06-03",
-   "0_10K_USD",
-   14,
-   2449305,
-   "2025-06-03",
-   "2026-06-23",
-   [
-    [
-     290095,
-     "Mohamed Ibrahim Mohammed Rafeeq",
-     "C",
-     "2026-12-01",
-     "2026-11-27",
-     "2026-12-02",
-     "",
-     1,
-     147996,
-     "ACHIEVED"
-    ]
-   ]
-  ],
   "219678": [
    "Soma Kapoor",
    "LLP",
@@ -7331,56 +6360,6 @@
      0,
      0,
      "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "267520": [
-   "Shilpa Popli",
-   "SP",
-   "2026-09-29",
-   "2026-10-05",
-   "",
-   1,
-   1212863,
-   "2026-10-05",
-   "2026-10-05",
-   [
-    [
-     291809,
-     "Sujit Rupert Baliga",
-     "SP",
-     "2026-12-03",
-     "2026-12-03",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "287095": [
-   "Vikram Vinay Jirgale",
-   "C",
-   "2026-11-17",
-   "2026-11-18",
-   "",
-   1,
-   261324,
-   "2026-11-18",
-   "2026-11-18",
-   [
-    [
-     290040,
-     "Vinay Ashok Jirgale",
-     "SP",
-     "2026-11-27",
-     "2026-12-03",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -7409,31 +6388,6 @@
     ]
    ]
   ],
-  "238412": [
-   "Meghna Motwani",
-   "F",
-   "2026-08-05",
-   "2026-09-16",
-   "0_10K_USD",
-   3,
-   392330,
-   "2026-09-16",
-   "2026-11-13",
-   [
-    [
-     288998,
-     "Aluri Luke Leonard",
-     "F",
-     "2026-11-23",
-     "2026-11-23",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "271248": [
    "Janmesh Singh",
    "SP",
@@ -7456,31 +6410,6 @@
      1,
      121961,
      "ACHIEVED"
-    ]
-   ]
-  ],
-  "244441": [
-   "Pratik Prakash Bhise",
-   "SP",
-   "2026-08-18",
-   "2026-09-30",
-   "",
-   3,
-   1255010,
-   "2026-09-30",
-   "2026-11-27",
-   [
-    [
-     291092,
-     "J Giriprasad",
-     "SP",
-     "2026-12-01",
-     "2026-12-01",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -7584,81 +6513,6 @@
     ]
    ]
   ],
-  "268449": [
-   "Shricha Santosh",
-   "F",
-   "2026-10-08",
-   "2026-11-03",
-   "UNDER_10L_INR",
-   1,
-   199006,
-   "2026-11-03",
-   "2026-11-03",
-   [
-    [
-     289244,
-     "Kuttanda Somaiah Praveen",
-     "F",
-     "2026-11-24",
-     "2026-11-30",
-     null,
-     "OVER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "279401": [
-   "Trilok Dhaked",
-   "C",
-   "2026-10-26",
-   "2026-11-25",
-   "",
-   2,
-   491505,
-   "2026-11-25",
-   "2026-11-30",
-   [
-    [
-     289382,
-     "Shriram Dhaked",
-     "F",
-     "2026-11-25",
-     null,
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "239289": [
-   "Harry Monse",
-   "F",
-   "2026-08-06",
-   "2026-08-07",
-   "20_50K_USD",
-   8,
-   368570,
-   "2026-08-07",
-   "2026-10-26",
-   [
-    [
-     289597,
-     "Abhishek P S",
-     "F",
-     "2026-11-25",
-     "2026-11-26",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "131551": [
    "Bhambhana Abhishek Narendrabhai",
    "F",
@@ -7681,43 +6535,6 @@
      0,
      0,
      "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "283734": [
-   "Rajini N",
-   "C",
-   "2026-11-24",
-   "2026-11-27",
-   "",
-   1,
-   185720,
-   "2026-11-27",
-   "2026-11-27",
-   [
-    [
-     289598,
-     "Duraipandiyan Arumugam",
-     "C",
-     "2026-11-25",
-     "2026-12-01",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ],
-    [
-     291252,
-     "Narayanappa C",
-     "C",
-     "2026-12-01",
-     "2026-12-01",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -7746,93 +6563,6 @@
     ]
    ]
   ],
-  "230481": [
-   "Ashwini Kumar",
-   "F",
-   "2026-07-15",
-   "2026-07-29",
-   "0_10K_USD",
-   5,
-   964912,
-   "2026-07-29",
-   "2026-12-01",
-   [
-    [
-     290208,
-     "Naresh Kumar",
-     "F",
-     "2026-11-27",
-     null,
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "210505": [
-   "Prem Pal Papreja",
-   "C",
-   "2026-05-28",
-   "2026-06-01",
-   "",
-   5,
-   8167265,
-   "2026-06-01",
-   "2026-11-25",
-   [
-    [
-     178718,
-     "Porav Papreja",
-     "SP",
-     "2026-11-23",
-     "2026-11-23",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "288140": [
-   "Adithyan R",
-   "SP",
-   "2026-11-20",
-   "2026-11-23",
-   "",
-   2,
-   2749199,
-   "2026-11-23",
-   "2026-12-01",
-   [
-    [
-     289923,
-     "Sethuraman",
-     "F",
-     "2026-11-26",
-     "2026-11-26",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ],
-    [
-     290887,
-     "J Deepti",
-     "SP",
-     "2026-11-30",
-     "2026-11-30",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "49170": [
    "Jimit Dattani",
    "SP",
@@ -7849,31 +6579,6 @@
      "Nisha Dattani",
      "LLP",
      "2026-11-28",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "228914": [
-   "Neeraj Khanna",
-   "C",
-   "2026-07-12",
-   "2026-08-21",
-   "",
-   7,
-   1088333,
-   "2026-08-21",
-   "2026-10-28",
-   [
-    [
-     289152,
-     "",
-     "",
-     "2026-11-24",
      null,
      null,
      "",
@@ -7902,31 +6607,6 @@
      "2026-12-01",
      null,
      "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "210242": [
-   "Sumit Jain",
-   "SP",
-   "2026-06-11",
-   "2026-06-29",
-   "",
-   13,
-   4668780,
-   "2026-06-29",
-   "2026-12-03",
-   [
-    [
-     290955,
-     "Sumit Jain",
-     "LLP",
-     "2026-12-02",
-     "2026-12-02",
-     null,
-     "",
      0,
      0,
      "ONBOARDING_COMPLETE"
@@ -7983,31 +6663,6 @@
     ]
    ]
   ],
-  "196051": [
-   "Khushal Pawan Anand",
-   "F",
-   "2026-04-23",
-   null,
-   "0_10K_USD",
-   0,
-   0,
-   null,
-   null,
-   [
-    [
-     290910,
-     "Pooja Dineshkumar Hiragar",
-     "F",
-     "2026-11-30",
-     "2026-12-02",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "277573": [
    "Aamir Imam",
    "F",
@@ -8025,68 +6680,6 @@
      "F",
      "2026-11-25",
      "2026-11-25",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "29410": [
-   "Mandar Yashvant Nirantar",
-   "SP",
-   "2024-09-18",
-   "2025-03-24",
-   "0_10K_USD",
-   8,
-   1390354,
-   "2025-03-24",
-   "2026-05-19",
-   [
-    [
-     291465,
-     "Dhruv Kumar",
-     "F",
-     "2026-12-02",
-     "2026-12-02",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ],
-    [
-     291847,
-     "Dilip Shantaram Salvi",
-     "F",
-     "2026-12-03",
-     null,
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "103045": [
-   "Mandeep Jangra",
-   "F",
-   "2025-07-05",
-   "2025-07-17",
-   "0_10K_USD",
-   18,
-   5471372,
-   "2025-07-17",
-   "2026-11-11",
-   [
-    [
-     289924,
-     "Kuldeep",
-     "F",
-     "2026-11-26",
-     "2026-11-26",
      null,
      "UNDER_10L_INR",
      0,
@@ -8114,31 +6707,6 @@
      "2026-11-24",
      null,
      "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "267621": [
-   "Yash Kimtani",
-   "SP",
-   "2026-10-17",
-   "2026-11-05",
-   "",
-   2,
-   745689,
-   "2026-11-05",
-   "2026-11-06",
-   [
-    [
-     289900,
-     "Nishant Kumar",
-     "F",
-     "2026-11-26",
-     "2026-11-27",
-     null,
-     "UNDER_10L_INR",
      0,
      0,
      "ONBOARDING_COMPLETE"
@@ -8182,31 +6750,6 @@
     ]
    ]
   ],
-  "255696": [
-   "Mohit Jain",
-   "F",
-   "2026-09-08",
-   "2026-09-15",
-   "0_10K_USD",
-   3,
-   187663,
-   "2026-09-15",
-   "2026-12-02",
-   [
-    [
-     291627,
-     "",
-     "C",
-     "2026-12-02",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
   "75242": [
    "Venkata Subbramanyam Aditya Khambampati",
    "F",
@@ -8232,31 +6775,6 @@
     ]
    ]
   ],
-  "290306": [
-   "Rahil Deepak Parikh",
-   "SP",
-   "2026-11-28",
-   null,
-   "",
-   0,
-   0,
-   null,
-   null,
-   [
-    [
-     290652,
-     "",
-     "",
-     "2026-11-30",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
   "26792": [
    "Mukesh Soni",
    "F",
@@ -8276,31 +6794,6 @@
      null,
      null,
      "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "190738": [
-   "Satyam Pandey",
-   "F",
-   "2026-04-08",
-   "2026-06-03",
-   "0_10K_USD",
-   8,
-   933682,
-   "2026-06-03",
-   "2026-11-04",
-   [
-    [
-     289248,
-     "Samarth Upadhyay",
-     "F",
-     "2026-11-24",
-     null,
-     null,
-     "UNDER_10L_INR",
      0,
      0,
      "SIGNUP_COMPLETE"
@@ -8332,31 +6825,6 @@
     ]
    ]
   ],
-  "212025": [
-   "Jai Kumar Singh",
-   "SP",
-   "2026-05-30",
-   "2026-09-03",
-   "",
-   4,
-   1745394,
-   "2026-09-03",
-   "2026-12-01",
-   [
-    [
-     291815,
-     "",
-     "",
-     "2026-12-03",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
   "280403": [
    "Suman Kant",
    "SP",
@@ -8379,31 +6847,6 @@
      0,
      0,
      "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "173581": [
-   "Hitesh Bhargava",
-   "SP",
-   "2026-02-18",
-   "2026-03-04",
-   "",
-   42,
-   7828260,
-   "2026-03-04",
-   "2026-11-25",
-   [
-    [
-     290944,
-     "",
-     "",
-     "2026-11-30",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
     ]
    ]
   ],
@@ -8478,31 +6921,6 @@
      0,
      0,
      "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "129831": [
-   "Alapati Kranthi Teja",
-   "C",
-   "2025-10-07",
-   "2025-10-16",
-   "",
-   326,
-   19323911,
-   "2025-10-16",
-   "2026-12-03",
-   [
-    [
-     289761,
-     "",
-     "",
-     "2026-11-26",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
     ]
    ]
   ],
@@ -8681,6 +7099,2401 @@
     ]
    ]
   ],
+  "191683": [
+   "Naman Malhotra",
+   "C",
+   "2026-04-11",
+   "2026-06-05",
+   "",
+   17,
+   6718350,
+   "2026-06-05",
+   "2026-12-03",
+   [
+    [
+     292014,
+     "Vedanshu Jain",
+     "SP",
+     "2026-12-04",
+     "2026-12-04",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "15462": [
+   "Shah Smit Sanjaybhai",
+   "SP",
+   "2024-06-20",
+   "2024-06-27",
+   "",
+   19,
+   6066095,
+   "2024-06-27",
+   "2026-09-30",
+   [
+    [
+     288919,
+     "Gurpreet Singh",
+     "SP",
+     "2026-11-23",
+     "2026-11-23",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "210331": [
+   "Sudipta Patra",
+   "F",
+   "2026-06-19",
+   "2026-06-23",
+   "0_10K_USD",
+   6,
+   315005,
+   "2026-06-23",
+   "2026-11-05",
+   [
+    [
+     291020,
+     "Tonumay Dutta",
+     "F",
+     "2026-12-01",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "181338": [
+   "Dilip Teckchand Merani",
+   "SP",
+   "2026-03-16",
+   "2026-03-20",
+   "",
+   13,
+   10098696,
+   "2026-03-20",
+   "2026-11-06",
+   [
+    [
+     291317,
+     "Maheshkumar Amrutlal Valu",
+     "F",
+     "2026-12-01",
+     "2026-12-01",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "229898": [
+   "Nasir Iqbal",
+   "PT",
+   "2026-07-14",
+   "2026-10-23",
+   "",
+   3,
+   390838,
+   "2026-10-23",
+   "2026-12-02",
+   [
+    [
+     268358,
+     "Sheeri Maharukh",
+     "SP",
+     "2026-11-24",
+     "2026-10-01",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "239848": [
+   "A Dwarika Nath Subudhi",
+   "F",
+   "2026-08-07",
+   "2026-11-25",
+   "0_10K_USD",
+   1,
+   289963,
+   "2026-11-25",
+   "2026-11-25",
+   [
+    [
+     289113,
+     "Benjamin Leo Raj D",
+     "C",
+     "2026-11-24",
+     "2026-11-24",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "253573": [
+   "Kamal Kukreja",
+   "SP",
+   "2026-09-03",
+   "2026-11-04",
+   "",
+   2,
+   2227776,
+   "2026-11-04",
+   "2026-11-27",
+   [
+    [
+     288952,
+     "Hariani Vinita Gobind",
+     "SP",
+     "2026-11-23",
+     "2026-11-23",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "256323": [
+   "Harshita Khetarpal",
+   "SP",
+   "2026-09-10",
+   "2026-09-25",
+   "0_10K_USD",
+   5,
+   2701654,
+   "2026-09-25",
+   "2026-12-03",
+   [
+    [
+     260277,
+     "",
+     "",
+     "2026-12-01",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "80309": [
+   "Meet Sodvadiya",
+   "SP",
+   "2025-04-15",
+   "2025-05-05",
+   "",
+   26,
+   3447223,
+   "2025-05-05",
+   "2026-12-04",
+   [
+    [
+     291456,
+     "",
+     "",
+     "2026-12-02",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "235333": [
+   "Arun Venkatesh Murthy",
+   "SP",
+   "2026-07-29",
+   "2026-08-12",
+   "",
+   5,
+   4832763,
+   "2026-08-12",
+   "2026-11-19",
+   [
+    [
+     290791,
+     "Rashmi Arakalgud Satyanarayana",
+     "SP",
+     "2026-11-30",
+     "2026-12-03",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "77133": [
+   "Biswarup Adhikari",
+   "C",
+   "2026-06-02",
+   "2026-06-09",
+   "",
+   13,
+   4604575,
+   "2026-06-09",
+   "2026-12-02",
+   [
+    [
+     291450,
+     "Biswarup Adhikari",
+     "F",
+     "2026-12-02",
+     "2026-12-03",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "203434": [
+   "Ehatesham Shahenshah Huseni",
+   "C",
+   "2026-07-15",
+   "2026-07-20",
+   "",
+   5,
+   1668559,
+   "2026-07-20",
+   "2026-11-04",
+   [
+    [
+     288972,
+     "Lucas James Swamy",
+     "SP",
+     "2026-11-23",
+     "2026-11-23",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "119592": [
+   "Chirasha Wadhwa",
+   "F",
+   "2025-09-04",
+   "2025-09-17",
+   "0_10K_USD",
+   21,
+   1366380,
+   "2025-09-17",
+   "2026-11-06",
+   [
+    [
+     291221,
+     "Kshantu Syon",
+     "F",
+     "2026-12-01",
+     "2026-12-01",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "39713": [
+   "Tejbir Singh Bhatia",
+   "C",
+   "2024-11-08",
+   "2025-06-02",
+   "",
+   9,
+   210263,
+   "2025-06-02",
+   "2026-11-02",
+   [
+    [
+     288898,
+     "Puneet Chopra",
+     "SP",
+     "2026-11-23",
+     "2026-11-23",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "80925": [
+   "Rahul Agrawal",
+   "C",
+   "2025-04-18",
+   "2025-06-11",
+   "",
+   14,
+   13549255,
+   "2025-06-11",
+   "2026-10-12",
+   [
+    [
+     289877,
+     "Rahul Gupta",
+     "LLP",
+     "2026-11-26",
+     "2026-11-26",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "287510": [
+   "Anubhav Bansal",
+   "F",
+   "2026-11-18",
+   "2026-11-25",
+   "UNDER_10L_INR",
+   1,
+   93400,
+   "2026-11-25",
+   "2026-11-25",
+   [
+    [
+     289260,
+     "",
+     "",
+     "2026-11-24",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ],
+    [
+     289262,
+     "Anand Sinha",
+     "F",
+     "2026-11-24",
+     "2026-11-24",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "233897": [
+   "Surjith Shanmuga Rajan P",
+   "F",
+   "2026-07-24",
+   "2026-08-03",
+   "10_20K_USD",
+   3,
+   322262,
+   "2026-08-03",
+   "2026-11-05",
+   [
+    [
+     290119,
+     "Sandhya R",
+     "F",
+     "2026-11-27",
+     "2026-11-30",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "203135": [
+   "Ritik Soni",
+   "SP",
+   "2026-05-20",
+   "2026-07-03",
+   "",
+   14,
+   3057323,
+   "2026-07-03",
+   "2026-11-30",
+   [
+    [
+     289682,
+     "Gautam Malhotra",
+     "SP",
+     "2026-11-25",
+     "2026-11-26",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "258529": [
+   "Raparthi Sreekar",
+   "F",
+   "2026-09-13",
+   "2026-10-09",
+   "UNDER_10L_INR",
+   2,
+   785840,
+   "2026-10-09",
+   "2026-11-04",
+   [
+    [
+     291750,
+     "Dwarapu Venkata Harsha Vardhan",
+     "F",
+     "2026-12-03",
+     "2026-12-03",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "108624": [
+   "Annu Anna Itty",
+   "SP",
+   "2026-01-19",
+   null,
+   "",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     290775,
+     "Karna Dileep Vardhan Reddy",
+     "SP",
+     "2026-11-30",
+     "2026-11-30",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "233515": [
+   "Rahul Kumar Meena",
+   "SP",
+   "2026-07-23",
+   "2026-08-13",
+   "0_10K_USD",
+   14,
+   5575133,
+   "2026-08-13",
+   "2026-11-26",
+   [
+    [
+     289184,
+     "Priyanka Singh",
+     "SP",
+     "2026-11-24",
+     "2026-11-24",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "191109": [
+   "Pradeepkumar T",
+   "C",
+   "2026-04-13",
+   "2026-04-30",
+   "",
+   13,
+   19012840,
+   "2026-04-30",
+   "2026-11-12",
+   [
+    [
+     291907,
+     "Terykson T",
+     "F",
+     "2026-12-03",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "114540": [
+   "Saifuddin Kuresh Khambhati",
+   "SP",
+   "2025-08-14",
+   "2025-08-25",
+   "",
+   49,
+   1071191,
+   "2025-08-25",
+   "2026-11-27",
+   [
+    [
+     289325,
+     "",
+     "",
+     "2026-11-24",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "249832": [
+   "Bhavitha G J",
+   "F",
+   "2026-08-28",
+   "2026-09-16",
+   "0_10K_USD",
+   4,
+   914164,
+   "2026-09-16",
+   "2026-11-13",
+   [
+    [
+     289315,
+     "Pankaj Biyani",
+     "F",
+     "2026-11-24",
+     "2026-12-01",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "227707": [
+   "Sunny Jadwani",
+   "SP",
+   "2026-07-14",
+   "2026-09-10",
+   "",
+   5,
+   6518661,
+   "2026-09-10",
+   "2026-12-03",
+   [
+    [
+     237051,
+     "Sunny Jadwani",
+     "C",
+     "2026-11-24",
+     "2026-11-24",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "213500": [
+   "Apoorva Saxena",
+   "SP",
+   "2026-06-02",
+   "2026-08-10",
+   "",
+   5,
+   2713300,
+   "2026-08-10",
+   "2026-10-09",
+   [
+    [
+     290094,
+     "Antriksh Saxena",
+     "SP",
+     "2026-11-27",
+     "2026-11-27",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "238138": [
+   "Anas Khan",
+   "SP",
+   "2026-08-07",
+   "2026-09-17",
+   "",
+   2,
+   185480,
+   "2026-09-17",
+   "2026-10-15",
+   [
+    [
+     289231,
+     "Zia Para",
+     "SP",
+     "2026-11-24",
+     "2026-11-24",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "259581": [
+   "Uppoji Adarsh",
+   "SP",
+   "2026-09-15",
+   "2026-09-30",
+   "",
+   3,
+   1586095,
+   "2026-09-30",
+   "2026-12-01",
+   [
+    [
+     289443,
+     "Anil Chidanand Nasi",
+     "F",
+     "2026-11-25",
+     "2026-11-26",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "156998": [
+   "Dheeshaan Noor",
+   "F",
+   "2026-01-05",
+   "2026-04-02",
+   "0_10K_USD",
+   3,
+   1087450,
+   "2026-04-02",
+   "2026-09-08",
+   [
+    [
+     290427,
+     "Dheeshaan Noor",
+     "C",
+     "2026-11-28",
+     "2026-11-28",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "175552": [
+   "Boda Mutya Sravan Satya Dinesh",
+   "SP",
+   "2026-02-24",
+   "2026-03-04",
+   "",
+   11,
+   4435477,
+   "2026-03-04",
+   "2026-12-01",
+   [
+    [
+     291641,
+     "",
+     "",
+     "2026-12-02",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "213776": [
+   "Kanishka Chowdhury",
+   "SP",
+   "2026-06-03",
+   "2026-06-15",
+   "",
+   10,
+   5556723,
+   "2026-06-15",
+   "2026-10-29",
+   [
+    [
+     291958,
+     "Kanishka Chowdhury",
+     "PT",
+     "2026-12-04",
+     "2026-12-04",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "283156": [
+   "Ksenia Bagaeva",
+   "F",
+   "2026-11-03",
+   "2026-12-02",
+   "UNDER_10L_INR",
+   1,
+   65744,
+   "2026-12-02",
+   "2026-12-02",
+   [
+    [
+     14298,
+     "",
+     "",
+     "2026-11-24",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "898": [
+   "Phalgun Guduthur",
+   "SP",
+   "2023-08-25",
+   "2023-11-07",
+   "",
+   7,
+   2617492,
+   "2023-11-07",
+   "2024-10-21",
+   [
+    [
+     290231,
+     "Soumya Khandelwal",
+     "C",
+     "2026-11-27",
+     "2026-11-27",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "278579": [
+   "Sathappan Annamalai",
+   "C",
+   "2026-10-23",
+   "2026-10-28",
+   "",
+   20,
+   46844000,
+   "2026-10-28",
+   "2026-11-25",
+   [
+    [
+     289804,
+     "Ulagammai Arunachalam Palaniappan",
+     "C",
+     "2026-11-26",
+     "2026-11-26",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "253236": [
+   "Garima Maheshwari",
+   "F",
+   "2026-09-29",
+   "2026-10-05",
+   "UNDER_10L_INR",
+   2,
+   570988,
+   "2026-10-05",
+   "2026-11-05",
+   [
+    [
+     288978,
+     "Garima Bhardwaj",
+     "F",
+     "2026-11-23",
+     "2026-12-01",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "91037": [
+   "Ankit Agarwal",
+   "C",
+   "2025-05-21",
+   "2025-06-02",
+   "",
+   96,
+   47472703,
+   "2025-06-02",
+   "2026-12-03",
+   [
+    [
+     290038,
+     "Ashutosh Mahajan",
+     "C",
+     "2026-11-27",
+     "2026-11-27",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ],
+    [
+     289444,
+     "Sagar Gupta",
+     "PT",
+     "2026-11-30",
+     "2026-11-25",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "120156": [
+   "Rajarshi Biswas",
+   "LLP",
+   "2025-09-03",
+   "2025-11-14",
+   "",
+   12,
+   2530406,
+   "2025-11-14",
+   "2026-11-09",
+   [
+    [
+     291179,
+     "Rajarshi Biswas",
+     "F",
+     "2026-12-01",
+     "2026-12-01",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "2314": [
+   "Vishal Prabhakar",
+   "SP",
+   "2023-12-03",
+   "2024-01-05",
+   "",
+   41,
+   18768049,
+   "2024-01-05",
+   "2026-11-30",
+   [
+    [
+     289811,
+     "Abhishek Awasthi",
+     "F",
+     "2026-11-26",
+     "2026-11-26",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "264120": [
+   "Priyansh Chetan Kothari",
+   "LLP",
+   "2026-09-24",
+   "2026-10-06",
+   "",
+   3,
+   1363581,
+   "2026-10-06",
+   "2026-11-30",
+   [
+    [
+     291474,
+     "Charit Prakash Shetty",
+     "F",
+     "2026-12-02",
+     "2026-12-02",
+     "2026-12-03",
+     "UNDER_10L_INR",
+     2,
+     250285,
+     "ACHIEVED"
+    ]
+   ]
+  ],
+  "252110": [
+   "Deepak Chauhan",
+   "F",
+   "2026-09-01",
+   "2026-09-03",
+   "0_10K_USD",
+   5,
+   1253687,
+   "2026-09-03",
+   "2026-12-02",
+   [
+    [
+     291882,
+     "",
+     "",
+     "2026-12-03",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "184677": [
+   "Ekta Agrawal",
+   "F",
+   "2026-03-22",
+   "2026-03-27",
+   "0_10K_USD",
+   7,
+   515225,
+   "2026-03-27",
+   "2026-11-04",
+   [
+    [
+     291682,
+     "Shubham Mishra",
+     "C",
+     "2026-12-02",
+     "2026-12-03",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "83243": [
+   "Shrey Sharma",
+   "SP",
+   "2025-04-27",
+   "2025-05-08",
+   "",
+   24,
+   2070689,
+   "2025-05-08",
+   "2026-08-04",
+   [
+    [
+     289011,
+     "Naveesha Gupta",
+     "SP",
+     "2026-11-23",
+     "2026-11-23",
+     "2026-12-02",
+     "",
+     1,
+     199923,
+     "ACHIEVED"
+    ]
+   ]
+  ],
+  "289600": [
+   "Mayur Kailas Kalke",
+   "SP",
+   null,
+   null,
+   "UNDER_10L_INR",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     156008,
+     "",
+     "",
+     "2026-11-26",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "78534": [
+   "Prateek Kumar Tiwari",
+   "C",
+   "2025-04-08",
+   "2025-04-15",
+   "",
+   53,
+   5623368,
+   "2025-04-15",
+   "2026-11-27",
+   [
+    [
+     289641,
+     "Md Mudassir Yameen",
+     "F",
+     "2026-11-25",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "267484": [
+   "Balla Sai Aravind",
+   "F",
+   "2026-10-06",
+   "2026-11-02",
+   "UNDER_10L_INR",
+   1,
+   379280,
+   "2026-11-02",
+   "2026-11-02",
+   [
+    [
+     290792,
+     "Tula Krushi Raj",
+     "SP",
+     "2026-11-30",
+     "2026-11-30",
+     "2026-12-03",
+     "",
+     1,
+     203850,
+     "ACHIEVED"
+    ]
+   ]
+  ],
+  "262639": [
+   "Ajita Thakur",
+   "SP",
+   "2026-09-22",
+   "2026-10-19",
+   "",
+   6,
+   571961,
+   "2026-10-19",
+   "2026-11-19",
+   [
+    [
+     291936,
+     "",
+     "",
+     "2026-12-03",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "167301": [
+   "Vanshika Kakkar",
+   "SP",
+   "2026-01-28",
+   "2026-03-17",
+   "",
+   3,
+   3296343,
+   "2026-03-17",
+   "2026-04-16",
+   [
+    [
+     291900,
+     "Mayank Kakkar",
+     "F",
+     "2026-12-03",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "291": [
+   "Aravind Sanal",
+   "C",
+   "2023-04-09",
+   "2023-06-01",
+   "",
+   67,
+   42985217,
+   "2023-06-01",
+   "2026-10-30",
+   [
+    [
+     291136,
+     "Prinu Sebin George",
+     "C",
+     "2026-12-01",
+     "2026-12-01",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "188781": [
+   "Dobariya Jay Girishbhai",
+   "F",
+   "2026-04-02",
+   null,
+   "0_10K_USD",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     289317,
+     "Godhani Shyam Chandubhai",
+     "F",
+     "2026-11-24",
+     "2026-11-24",
+     "2026-11-30",
+     "UNDER_10L_INR",
+     1,
+     192650,
+     "ACHIEVED"
+    ]
+   ]
+  ],
+  "263146": [
+   "Sumanta Chanda",
+   "F",
+   "2026-09-23",
+   "2026-09-29",
+   "UNDER_10L_INR",
+   3,
+   1062263,
+   "2026-09-29",
+   "2026-11-30",
+   [
+    [
+     286139,
+     "Anirban Das",
+     "F",
+     "2026-11-26",
+     "2026-11-13",
+     "2026-12-01",
+     "UNDER_10L_INR",
+     1,
+     210997,
+     "ACHIEVED"
+    ]
+   ]
+  ],
+  "210865": [
+   "Nitin Kumar Solanki",
+   "SP",
+   "2026-05-28",
+   "2026-06-04",
+   "",
+   7,
+   2476251,
+   "2026-06-04",
+   "2026-12-02",
+   [
+    [
+     290719,
+     "Subhashis Ray",
+     "SP",
+     "2026-11-30",
+     "2026-11-30",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "287905": [
+   "Aishvarj Gupta",
+   "SP",
+   "2026-11-19",
+   "2026-12-02",
+   "",
+   1,
+   246198,
+   "2026-12-02",
+   "2026-12-02",
+   [
+    [
+     291407,
+     "Utkarsh Jindal",
+     "F",
+     "2026-12-02",
+     "2026-12-02",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "219590": [
+   "Kushal Poddar",
+   "C",
+   "2026-07-13",
+   "2026-07-21",
+   "",
+   10,
+   3990478,
+   "2026-07-21",
+   "2026-11-19",
+   [
+    [
+     291614,
+     "Sanjay Kumar Poddar",
+     "SP",
+     "2026-12-02",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ],
+    [
+     291662,
+     "",
+     "",
+     "2026-12-02",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ],
+    [
+     291846,
+     "",
+     "",
+     "2026-12-03",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ],
+    [
+     291867,
+     "Rahul Kumar",
+     "F",
+     "2026-12-03",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ],
+    [
+     291906,
+     "Rishabh Jain",
+     "F",
+     "2026-12-03",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "206580": [
+   "Jessy Varghese",
+   "F",
+   "2026-05-19",
+   "2026-05-22",
+   "0_10K_USD",
+   8,
+   1666175,
+   "2026-05-22",
+   "2026-10-23",
+   [
+    [
+     290032,
+     "Cyril J",
+     "C",
+     "2026-11-27",
+     "2026-11-29",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "119852": [
+   "Makka Venu",
+   "SP",
+   "2025-09-02",
+   "2025-09-09",
+   "0_10K_USD",
+   16,
+   9414655,
+   "2025-09-09",
+   "2026-11-09",
+   [
+    [
+     289462,
+     "Makka Venu",
+     "C",
+     "2026-11-25",
+     "2026-11-25",
+     "2026-12-01",
+     "",
+     1,
+     923400,
+     "ACHIEVED"
+    ]
+   ]
+  ],
+  "78284": [
+   "Samir Hayat Khan",
+   "SP",
+   "2025-04-24",
+   "2025-09-29",
+   "10_20K_USD",
+   44,
+   664985,
+   "2025-09-29",
+   "2026-11-30",
+   [
+    [
+     289569,
+     "Arjit Jain",
+     "C",
+     "2026-11-25",
+     "2026-11-25",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "247807": [
+   "Prince Rai",
+   "F",
+   "2026-08-24",
+   "2026-09-10",
+   "0_10K_USD",
+   2,
+   150978,
+   "2026-09-10",
+   "2026-10-09",
+   [
+    [
+     290363,
+     "Kamal Kishor Shrivastava",
+     "F",
+     "2026-11-28",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ],
+    [
+     291145,
+     "Nihal Patidar",
+     "F",
+     "2026-12-01",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "77131": [
+   "Praveen Kumar Bharti",
+   "F",
+   "2025-04-02",
+   "2025-04-11",
+   "0_10K_USD",
+   9,
+   2465330,
+   "2025-04-11",
+   "2026-08-07",
+   [
+    [
+     291176,
+     "Patel Trushal Maheshbhai",
+     "F",
+     "2026-12-01",
+     "2026-12-01",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "78359": [
+   "Avinash Doba",
+   "C",
+   "2025-04-07",
+   "2025-05-13",
+   "",
+   42,
+   36893014,
+   "2025-05-13",
+   "2026-12-02",
+   [
+    [
+     291776,
+     "",
+     "",
+     "2026-12-03",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "191241": [
+   "Ponnuru Mani Dheeraj",
+   "F",
+   "2026-04-13",
+   null,
+   "0_10K_USD",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     291880,
+     "Madhuri Lakshmi Vanga",
+     "C",
+     "2026-12-03",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "252314": [
+   "Thomas Mathew",
+   "SP",
+   "2026-09-24",
+   "2026-10-23",
+   "",
+   2,
+   1139377,
+   "2026-10-23",
+   "2026-11-18",
+   [
+    [
+     291954,
+     "Chudasama Chirag Pravinbhai",
+     "F",
+     "2026-12-03",
+     "2026-12-04",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "46448": [
+   "Robin Dhanwani",
+   "C",
+   "2024-12-05",
+   "2024-12-19",
+   "",
+   102,
+   76211277,
+   "2024-12-19",
+   "2026-11-30",
+   [
+    [
+     291932,
+     "Amit Kumar Dubey",
+     "SP",
+     "2026-12-03",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "219355": [
+   "Yogesh",
+   "F",
+   "2026-06-16",
+   "2026-06-29",
+   "0_10K_USD",
+   9,
+   2035515,
+   "2026-06-29",
+   "2026-11-28",
+   [
+    [
+     290191,
+     "",
+     "",
+     "2026-11-27",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "36057": [
+   "Rajiv Gopal Iyengar",
+   "F",
+   "2024-11-05",
+   "2024-12-19",
+   "0_10K_USD",
+   2,
+   544652,
+   "2024-12-19",
+   "2024-12-31",
+   [
+    [
+     291258,
+     "Kavin Raj Iyengar",
+     "F",
+     "2026-12-01",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "177518": [
+   "Prahladsinh Chudasama",
+   "SP",
+   "2026-03-16",
+   "2026-04-02",
+   "",
+   3,
+   920808,
+   "2026-04-02",
+   "2026-10-15",
+   [
+    [
+     291911,
+     "Meruraj Chudasama",
+     "SP",
+     "2026-12-03",
+     "2026-12-04",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "224027": [
+   "Vaibhav Agarwal",
+   "F",
+   "2026-07-01",
+   "2026-08-03",
+   "10_20K_USD",
+   8,
+   5361697,
+   "2026-08-03",
+   "2026-12-02",
+   [
+    [
+     292011,
+     "",
+     "",
+     "2026-12-04",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "76464": [
+   "Bijoy M. B",
+   "SP",
+   "2025-03-31",
+   "2025-06-03",
+   "0_10K_USD",
+   14,
+   2449305,
+   "2025-06-03",
+   "2026-06-23",
+   [
+    [
+     290095,
+     "Mohamed Ibrahim Mohammed Rafeeq",
+     "C",
+     "2026-12-01",
+     "2026-11-27",
+     "2026-12-02",
+     "",
+     1,
+     147996,
+     "ACHIEVED"
+    ]
+   ]
+  ],
+  "267520": [
+   "Shilpa Popli",
+   "SP",
+   "2026-09-29",
+   "2026-10-05",
+   "",
+   1,
+   1212863,
+   "2026-10-05",
+   "2026-10-05",
+   [
+    [
+     291809,
+     "Sujit Rupert Baliga",
+     "SP",
+     "2026-12-03",
+     "2026-12-03",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "287095": [
+   "Vikram Vinay Jirgale",
+   "C",
+   "2026-11-17",
+   "2026-11-18",
+   "",
+   1,
+   261324,
+   "2026-11-18",
+   "2026-11-18",
+   [
+    [
+     290040,
+     "Vinay Ashok Jirgale",
+     "SP",
+     "2026-11-27",
+     "2026-12-03",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "238412": [
+   "Meghna Motwani",
+   "F",
+   "2026-08-05",
+   "2026-09-16",
+   "0_10K_USD",
+   3,
+   392330,
+   "2026-09-16",
+   "2026-11-13",
+   [
+    [
+     288998,
+     "Aluri Luke Leonard",
+     "F",
+     "2026-11-23",
+     "2026-11-23",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "244441": [
+   "Pratik Prakash Bhise",
+   "SP",
+   "2026-08-18",
+   "2026-09-30",
+   "",
+   3,
+   1255010,
+   "2026-09-30",
+   "2026-11-27",
+   [
+    [
+     291092,
+     "J Giriprasad",
+     "SP",
+     "2026-12-01",
+     "2026-12-01",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "268449": [
+   "Shricha Santosh",
+   "F",
+   "2026-10-08",
+   "2026-11-03",
+   "UNDER_10L_INR",
+   1,
+   199006,
+   "2026-11-03",
+   "2026-11-03",
+   [
+    [
+     289244,
+     "Kuttanda Somaiah Praveen",
+     "F",
+     "2026-11-24",
+     "2026-11-30",
+     null,
+     "OVER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "279401": [
+   "Trilok Dhaked",
+   "C",
+   "2026-10-26",
+   "2026-11-25",
+   "",
+   2,
+   491505,
+   "2026-11-25",
+   "2026-11-30",
+   [
+    [
+     289382,
+     "Shriram Dhaked",
+     "F",
+     "2026-11-25",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "239289": [
+   "Harry Monse",
+   "F",
+   "2026-08-06",
+   "2026-08-07",
+   "20_50K_USD",
+   8,
+   368570,
+   "2026-08-07",
+   "2026-10-26",
+   [
+    [
+     289597,
+     "Abhishek P S",
+     "F",
+     "2026-11-25",
+     "2026-11-26",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "192673": [
+   "Karri Jayanth",
+   "SP",
+   "2026-04-21",
+   "2026-05-06",
+   "",
+   7,
+   4201533,
+   "2026-05-06",
+   "2026-11-02",
+   [
+    [
+     292041,
+     "",
+     "F",
+     "2026-12-04",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "283734": [
+   "Rajini N",
+   "C",
+   "2026-11-24",
+   "2026-11-27",
+   "",
+   1,
+   185720,
+   "2026-11-27",
+   "2026-11-27",
+   [
+    [
+     289598,
+     "Duraipandiyan Arumugam",
+     "C",
+     "2026-11-25",
+     "2026-12-01",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ],
+    [
+     291252,
+     "Narayanappa C",
+     "C",
+     "2026-12-01",
+     "2026-12-01",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "230481": [
+   "Ashwini Kumar",
+   "F",
+   "2026-07-15",
+   "2026-07-29",
+   "0_10K_USD",
+   5,
+   964912,
+   "2026-07-29",
+   "2026-12-01",
+   [
+    [
+     290208,
+     "Naresh Kumar",
+     "F",
+     "2026-11-27",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "210505": [
+   "Prem Pal Papreja",
+   "C",
+   "2026-05-28",
+   "2026-06-01",
+   "",
+   5,
+   8167265,
+   "2026-06-01",
+   "2026-11-25",
+   [
+    [
+     178718,
+     "Porav Papreja",
+     "SP",
+     "2026-11-23",
+     "2026-11-23",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "288140": [
+   "Adithyan R",
+   "SP",
+   "2026-11-20",
+   "2026-11-23",
+   "",
+   2,
+   2749199,
+   "2026-11-23",
+   "2026-12-01",
+   [
+    [
+     289923,
+     "Sethuraman",
+     "F",
+     "2026-11-26",
+     "2026-11-26",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ],
+    [
+     290887,
+     "J Deepti",
+     "SP",
+     "2026-11-30",
+     "2026-11-30",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "228914": [
+   "Neeraj Khanna",
+   "C",
+   "2026-07-12",
+   "2026-08-21",
+   "",
+   7,
+   1088333,
+   "2026-08-21",
+   "2026-10-28",
+   [
+    [
+     289152,
+     "",
+     "",
+     "2026-11-24",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "210242": [
+   "Sumit Jain",
+   "SP",
+   "2026-06-11",
+   "2026-06-29",
+   "",
+   13,
+   4668780,
+   "2026-06-29",
+   "2026-12-03",
+   [
+    [
+     290955,
+     "Sumit Jain",
+     "LLP",
+     "2026-12-02",
+     "2026-12-02",
+     null,
+     "",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "196051": [
+   "Khushal Pawan Anand",
+   "F",
+   "2026-04-23",
+   null,
+   "0_10K_USD",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     290910,
+     "Pooja Dineshkumar Hiragar",
+     "F",
+     "2026-11-30",
+     "2026-12-02",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "29410": [
+   "Mandar Yashvant Nirantar",
+   "SP",
+   "2024-09-18",
+   "2025-03-24",
+   "0_10K_USD",
+   8,
+   1390354,
+   "2025-03-24",
+   "2026-05-19",
+   [
+    [
+     291465,
+     "Dhruv Kumar",
+     "F",
+     "2026-12-02",
+     "2026-12-02",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ],
+    [
+     291847,
+     "Dilip Shantaram Salvi",
+     "F",
+     "2026-12-03",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "103045": [
+   "Mandeep Jangra",
+   "F",
+   "2025-07-05",
+   "2025-07-17",
+   "0_10K_USD",
+   18,
+   5471372,
+   "2025-07-17",
+   "2026-11-11",
+   [
+    [
+     289924,
+     "Kuldeep",
+     "F",
+     "2026-11-26",
+     "2026-11-26",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "267621": [
+   "Yash Kimtani",
+   "SP",
+   "2026-10-17",
+   "2026-11-05",
+   "",
+   2,
+   745689,
+   "2026-11-05",
+   "2026-11-06",
+   [
+    [
+     289900,
+     "Nishant Kumar",
+     "F",
+     "2026-11-26",
+     "2026-11-27",
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "ONBOARDING_COMPLETE"
+    ]
+   ]
+  ],
+  "255696": [
+   "Mohit Jain",
+   "F",
+   "2026-09-08",
+   "2026-09-15",
+   "0_10K_USD",
+   3,
+   187663,
+   "2026-09-15",
+   "2026-12-02",
+   [
+    [
+     291627,
+     "",
+     "C",
+     "2026-12-02",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "290306": [
+   "Rahil Deepak Parikh",
+   "SP",
+   "2026-11-28",
+   null,
+   "",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     290652,
+     "",
+     "",
+     "2026-11-30",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "190738": [
+   "Satyam Pandey",
+   "F",
+   "2026-04-08",
+   "2026-06-03",
+   "0_10K_USD",
+   8,
+   933682,
+   "2026-06-03",
+   "2026-11-04",
+   [
+    [
+     289248,
+     "Samarth Upadhyay",
+     "F",
+     "2026-11-24",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "212025": [
+   "Jai Kumar Singh",
+   "SP",
+   "2026-05-30",
+   "2026-09-03",
+   "",
+   4,
+   1745394,
+   "2026-09-03",
+   "2026-12-01",
+   [
+    [
+     291815,
+     "",
+     "",
+     "2026-12-03",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "173581": [
+   "Hitesh Bhargava",
+   "SP",
+   "2026-02-18",
+   "2026-03-04",
+   "",
+   42,
+   7828260,
+   "2026-03-04",
+   "2026-11-25",
+   [
+    [
+     290944,
+     "",
+     "",
+     "2026-11-30",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "129831": [
+   "Alapati Kranthi Teja",
+   "C",
+   "2025-10-07",
+   "2025-10-16",
+   "",
+   327,
+   19346073,
+   "2025-10-16",
+   "2026-12-04",
+   [
+    [
+     289761,
+     "",
+     "",
+     "2026-11-26",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
   "93589": [
    "Siddharth S",
    "SP",
@@ -8731,31 +9544,6 @@
     ]
    ]
   ],
-  "191683": [
-   "Naman Malhotra",
-   "C",
-   "2026-04-11",
-   "2026-06-05",
-   "",
-   17,
-   6718350,
-   "2026-06-05",
-   "2026-12-03",
-   [
-    [
-     292014,
-     "Vedanshu Jain",
-     "SP",
-     "2026-12-04",
-     "2026-12-04",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "271814": [
    "Akash Jyoti Sahoo",
    "SP",
@@ -8797,56 +9585,6 @@
      "",
      "",
      "2026-12-03",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "15462": [
-   "Shah Smit Sanjaybhai",
-   "SP",
-   "2024-06-20",
-   "2024-06-27",
-   "",
-   19,
-   6066095,
-   "2024-06-27",
-   "2026-09-30",
-   [
-    [
-     288919,
-     "Gurpreet Singh",
-     "SP",
-     "2026-11-23",
-     "2026-11-23",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "210331": [
-   "Sudipta Patra",
-   "F",
-   "2026-06-19",
-   "2026-06-23",
-   "0_10K_USD",
-   6,
-   315005,
-   "2026-06-23",
-   "2026-11-05",
-   [
-    [
-     291020,
-     "Tonumay Dutta",
-     "F",
-     "2026-12-01",
      null,
      null,
      "",
@@ -9034,11 +9772,11 @@
      "F",
      "2026-12-03",
      "2026-11-24",
-     null,
+     "2026-12-04",
      "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
+     1,
+     5101,
+     "ACHIEVED"
     ],
     [
      291897,
@@ -9076,31 +9814,6 @@
      0,
      0,
      "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "181338": [
-   "Dilip Teckchand Merani",
-   "SP",
-   "2026-03-16",
-   "2026-03-20",
-   "",
-   13,
-   10098696,
-   "2026-03-20",
-   "2026-11-06",
-   [
-    [
-     291317,
-     "Maheshkumar Amrutlal Valu",
-     "F",
-     "2026-12-01",
-     "2026-12-01",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -9154,31 +9867,6 @@
     ]
    ]
   ],
-  "229898": [
-   "Nasir Iqbal",
-   "PT",
-   "2026-07-14",
-   "2026-10-23",
-   "",
-   3,
-   390838,
-   "2026-10-23",
-   "2026-12-02",
-   [
-    [
-     268358,
-     "Sheeri Maharukh",
-     "SP",
-     "2026-11-24",
-     "2026-10-01",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "144090": [
    "Vaishnav Jay",
    "F",
@@ -9201,106 +9889,6 @@
      0,
      0,
      "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "239848": [
-   "A Dwarika Nath Subudhi",
-   "F",
-   "2026-08-07",
-   "2026-11-25",
-   "0_10K_USD",
-   1,
-   289963,
-   "2026-11-25",
-   "2026-11-25",
-   [
-    [
-     289113,
-     "Benjamin Leo Raj D",
-     "C",
-     "2026-11-24",
-     "2026-11-24",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "253573": [
-   "Kamal Kukreja",
-   "SP",
-   "2026-09-03",
-   "2026-11-04",
-   "",
-   2,
-   2227776,
-   "2026-11-04",
-   "2026-11-27",
-   [
-    [
-     288952,
-     "Hariani Vinita Gobind",
-     "SP",
-     "2026-11-23",
-     "2026-11-23",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "256323": [
-   "Harshita Khetarpal",
-   "SP",
-   "2026-09-10",
-   "2026-09-25",
-   "0_10K_USD",
-   5,
-   2701654,
-   "2026-09-25",
-   "2026-12-03",
-   [
-    [
-     260277,
-     "",
-     "",
-     "2026-12-01",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "80309": [
-   "Meet Sodvadiya",
-   "SP",
-   "2025-04-15",
-   "2025-05-05",
-   "",
-   25,
-   3346649,
-   "2025-05-05",
-   "2026-11-23",
-   [
-    [
-     291456,
-     "",
-     "",
-     "2026-12-02",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
     ]
    ]
   ],
@@ -9354,56 +9942,6 @@
     ]
    ]
   ],
-  "235333": [
-   "Arun Venkatesh Murthy",
-   "SP",
-   "2026-07-29",
-   "2026-08-12",
-   "",
-   5,
-   4832763,
-   "2026-08-12",
-   "2026-11-19",
-   [
-    [
-     290791,
-     "Rashmi Arakalgud Satyanarayana",
-     "SP",
-     "2026-11-30",
-     "2026-12-03",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "77133": [
-   "Biswarup Adhikari",
-   "C",
-   "2026-06-02",
-   "2026-06-09",
-   "",
-   13,
-   4604575,
-   "2026-06-09",
-   "2026-12-02",
-   [
-    [
-     291450,
-     "Biswarup Adhikari",
-     "F",
-     "2026-12-02",
-     "2026-12-03",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "248297": [
    "Parveen Sharma",
    "F",
@@ -9423,81 +9961,6 @@
      "2026-11-24",
      null,
      "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "203434": [
-   "Ehatesham Shahenshah Huseni",
-   "C",
-   "2026-07-15",
-   "2026-07-20",
-   "",
-   5,
-   1668559,
-   "2026-07-20",
-   "2026-11-04",
-   [
-    [
-     288972,
-     "Lucas James Swamy",
-     "SP",
-     "2026-11-23",
-     "2026-11-23",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "119592": [
-   "Chirasha Wadhwa",
-   "F",
-   "2025-09-04",
-   "2025-09-17",
-   "0_10K_USD",
-   21,
-   1366380,
-   "2025-09-17",
-   "2026-11-06",
-   [
-    [
-     291221,
-     "Kshantu Syon",
-     "F",
-     "2026-12-01",
-     "2026-12-01",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "39713": [
-   "Tejbir Singh Bhatia",
-   "C",
-   "2024-11-08",
-   "2025-06-02",
-   "",
-   9,
-   210263,
-   "2025-06-02",
-   "2026-11-02",
-   [
-    [
-     288898,
-     "Puneet Chopra",
-     "SP",
-     "2026-11-23",
-     "2026-11-23",
-     null,
-     "",
      0,
      0,
      "ONBOARDING_COMPLETE"
@@ -9566,68 +10029,6 @@
     ]
    ]
   ],
-  "80925": [
-   "Rahul Agrawal",
-   "C",
-   "2025-04-18",
-   "2025-06-11",
-   "",
-   14,
-   13549255,
-   "2025-06-11",
-   "2026-10-12",
-   [
-    [
-     289877,
-     "Rahul Gupta",
-     "LLP",
-     "2026-11-26",
-     "2026-11-26",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "287510": [
-   "Anubhav Bansal",
-   "F",
-   "2026-11-18",
-   "2026-11-25",
-   "UNDER_10L_INR",
-   1,
-   93400,
-   "2026-11-25",
-   "2026-11-25",
-   [
-    [
-     289260,
-     "",
-     "",
-     "2026-11-24",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ],
-    [
-     289262,
-     "Anand Sinha",
-     "F",
-     "2026-11-24",
-     "2026-11-24",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "958": [
    "Shantanu Jain",
    "SP",
@@ -9650,31 +10051,6 @@
      0,
      0,
      "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "233897": [
-   "Surjith Shanmuga Rajan P",
-   "F",
-   "2026-07-24",
-   "2026-08-03",
-   "10_20K_USD",
-   3,
-   322262,
-   "2026-08-03",
-   "2026-11-05",
-   [
-    [
-     290119,
-     "Sandhya R",
-     "F",
-     "2026-11-27",
-     "2026-11-30",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -9799,31 +10175,6 @@
     ]
    ]
   ],
-  "203135": [
-   "Ritik Soni",
-   "SP",
-   "2026-05-20",
-   "2026-07-03",
-   "",
-   14,
-   3057323,
-   "2026-07-03",
-   "2026-11-30",
-   [
-    [
-     289682,
-     "Gautam Malhotra",
-     "SP",
-     "2026-11-25",
-     "2026-11-26",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "204124": [
    "Riazul Hasan",
    "C",
@@ -9866,31 +10217,6 @@
      "F",
      "2026-11-26",
      "2026-11-26",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "258529": [
-   "Raparthi Sreekar",
-   "F",
-   "2026-09-13",
-   "2026-10-09",
-   "UNDER_10L_INR",
-   2,
-   785840,
-   "2026-10-09",
-   "2026-11-04",
-   [
-    [
-     291750,
-     "Dwarapu Venkata Harsha Vardhan",
-     "F",
-     "2026-12-03",
-     "2026-12-03",
      null,
      "UNDER_10L_INR",
      0,
@@ -9946,31 +10272,6 @@
      0,
      0,
      "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "108624": [
-   "Annu Anna Itty",
-   "SP",
-   "2026-01-19",
-   null,
-   "",
-   0,
-   0,
-   null,
-   null,
-   [
-    [
-     290775,
-     "Karna Dileep Vardhan Reddy",
-     "SP",
-     "2026-11-30",
-     "2026-11-30",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -10086,106 +10387,6 @@
     ]
    ]
   ],
-  "233515": [
-   "Rahul Kumar Meena",
-   "SP",
-   "2026-07-23",
-   "2026-08-13",
-   "0_10K_USD",
-   14,
-   5575133,
-   "2026-08-13",
-   "2026-11-26",
-   [
-    [
-     289184,
-     "Priyanka Singh",
-     "SP",
-     "2026-11-24",
-     "2026-11-24",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "191109": [
-   "Pradeepkumar T",
-   "C",
-   "2026-04-13",
-   "2026-04-30",
-   "",
-   13,
-   19012840,
-   "2026-04-30",
-   "2026-11-12",
-   [
-    [
-     291907,
-     "Terykson T",
-     "F",
-     "2026-12-03",
-     null,
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "114540": [
-   "Saifuddin Kuresh Khambhati",
-   "SP",
-   "2025-08-14",
-   "2025-08-25",
-   "",
-   49,
-   1071191,
-   "2025-08-25",
-   "2026-11-27",
-   [
-    [
-     289325,
-     "",
-     "",
-     "2026-11-24",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "249832": [
-   "Bhavitha G J",
-   "F",
-   "2026-08-28",
-   "2026-09-16",
-   "0_10K_USD",
-   4,
-   914164,
-   "2026-09-16",
-   "2026-11-13",
-   [
-    [
-     289315,
-     "Pankaj Biyani",
-     "F",
-     "2026-11-24",
-     "2026-12-01",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "282462": [
    "Praful Digambar Dusane",
    "SP",
@@ -10266,31 +10467,6 @@
      "2026-11-25",
      null,
      "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "227707": [
-   "Sunny Jadwani",
-   "SP",
-   "2026-07-14",
-   "2026-09-10",
-   "",
-   5,
-   6518661,
-   "2026-09-10",
-   "2026-12-03",
-   [
-    [
-     237051,
-     "Sunny Jadwani",
-     "C",
-     "2026-11-24",
-     "2026-11-24",
-     null,
-     "",
      0,
      0,
      "ONBOARDING_COMPLETE"
@@ -10471,31 +10647,6 @@
     ]
    ]
   ],
-  "213500": [
-   "Apoorva Saxena",
-   "SP",
-   "2026-06-02",
-   "2026-08-10",
-   "",
-   5,
-   2713300,
-   "2026-08-10",
-   "2026-10-09",
-   [
-    [
-     290094,
-     "Antriksh Saxena",
-     "SP",
-     "2026-11-27",
-     "2026-11-27",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "221610": [
    "Rishabh Lakhwani",
    "F",
@@ -10538,11 +10689,11 @@
      "SP",
      "2026-12-01",
      "2026-12-01",
-     null,
+     "2026-12-04",
      "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
+     1,
+     914551,
+     "ACHIEVED"
     ]
    ]
   ],
@@ -10621,31 +10772,6 @@
     ]
    ]
   ],
-  "238138": [
-   "Anas Khan",
-   "SP",
-   "2026-08-07",
-   "2026-09-17",
-   "",
-   2,
-   185480,
-   "2026-09-17",
-   "2026-10-15",
-   [
-    [
-     289231,
-     "Zia Para",
-     "SP",
-     "2026-11-24",
-     "2026-11-24",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
   "285220": [
    "Krishnakumar V P",
    "F",
@@ -10665,106 +10791,6 @@
      "2026-12-02",
      null,
      "OVER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "259581": [
-   "Uppoji Adarsh",
-   "SP",
-   "2026-09-15",
-   "2026-09-30",
-   "",
-   3,
-   1586095,
-   "2026-09-30",
-   "2026-12-01",
-   [
-    [
-     289443,
-     "Anil Chidanand Nasi",
-     "F",
-     "2026-11-25",
-     "2026-11-26",
-     null,
-     "UNDER_10L_INR",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "156998": [
-   "Dheeshaan Noor",
-   "F",
-   "2026-01-05",
-   "2026-04-02",
-   "0_10K_USD",
-   3,
-   1087450,
-   "2026-04-02",
-   "2026-09-08",
-   [
-    [
-     290427,
-     "Dheeshaan Noor",
-     "C",
-     "2026-11-28",
-     "2026-11-28",
-     null,
-     "",
-     0,
-     0,
-     "ONBOARDING_COMPLETE"
-    ]
-   ]
-  ],
-  "175552": [
-   "Boda Mutya Sravan Satya Dinesh",
-   "SP",
-   "2026-02-24",
-   "2026-03-04",
-   "",
-   11,
-   4435477,
-   "2026-03-04",
-   "2026-12-01",
-   [
-    [
-     291641,
-     "",
-     "",
-     "2026-12-02",
-     null,
-     null,
-     "",
-     0,
-     0,
-     "SIGNUP_COMPLETE"
-    ]
-   ]
-  ],
-  "213776": [
-   "Kanishka Chowdhury",
-   "SP",
-   "2026-06-03",
-   "2026-06-15",
-   "",
-   10,
-   5556723,
-   "2026-06-15",
-   "2026-10-29",
-   [
-    [
-     291958,
-     "Kanishka Chowdhury",
-     "PT",
-     "2026-12-04",
-     "2026-12-04",
-     null,
-     "",
      0,
      0,
      "ONBOARDING_COMPLETE"
@@ -10920,6 +10946,31 @@
      "ONBOARDING_COMPLETE"
     ]
    ]
+  ],
+  "49110": [
+   "Aryan Sethi",
+   "C",
+   "2024-12-17",
+   "2025-01-03",
+   "",
+   439,
+   34703365,
+   "2025-01-03",
+   "2026-11-30",
+   [
+    [
+     289503,
+     "Aryan Sethi",
+     "PT",
+     "2026-11-25",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
   ]
  },
  "MONTH": {
@@ -10977,13 +11028,13 @@
     "dom": 4,
     "day": "4 Dec",
     "date": "2026-12-04",
-    "signups": 4,
-    "referrers": 4,
-    "onboardings": 5,
-    "activations": 0,
-    "coins": 1,
-    "goldSignups": 4,
-    "firstTimers": 2,
+    "signups": 5,
+    "referrers": 5,
+    "onboardings": 6,
+    "activations": 9,
+    "coins": 3,
+    "goldSignups": 5,
+    "firstTimers": 3,
     "partial": true
    }
   ],
@@ -12757,13 +12808,13 @@
     "day": "4 Dec",
     "date": "2026-12-04",
     "dow": "Fri",
-    "signups": 4,
-    "referrers": 4,
-    "onboardings": 5,
-    "activations": 0,
-    "coins": 1,
-    "goldSignups": 4,
-    "firstTimers": 2,
+    "signups": 5,
+    "referrers": 5,
+    "onboardings": 6,
+    "activations": 9,
+    "coins": 3,
+    "goldSignups": 5,
+    "firstTimers": 3,
     "partial": true
    }
   ],
@@ -13321,13 +13372,13 @@
    "signups": {
     "label": "Referral signups",
     "toDate": 102,
-    "todaySoFar": 4,
+    "todaySoFar": 5,
     "avg7": 34.0,
     "cum": [
      28,
      57,
      102,
-     106
+     107
     ],
     "straight": 1054,
     "run7": 1054,
@@ -13352,13 +13403,13 @@
    "firstTimers": {
     "label": "First-time referrers",
     "toDate": 40,
-    "todaySoFar": 2,
+    "todaySoFar": 3,
     "avg7": 13.33,
     "cum": [
      11,
      20,
      40,
-     42
+     43
     ],
     "straight": 413,
     "run7": 413,
@@ -13383,13 +13434,13 @@
    "onboardings": {
     "label": "Referral onboardings",
     "toDate": 69,
-    "todaySoFar": 5,
+    "todaySoFar": 6,
     "avg7": 23.0,
     "cum": [
      24,
      48,
      69,
-     74
+     75
     ],
     "straight": 713,
     "run7": 713,
@@ -13414,13 +13465,13 @@
    "activations": {
     "label": "Referral activations",
     "toDate": 58,
-    "todaySoFar": 0,
+    "todaySoFar": 9,
     "avg7": 19.33,
     "cum": [
      16,
      35,
      58,
-     58
+     67
     ],
     "straight": 599,
     "run7": 599,
@@ -13445,13 +13496,13 @@
    "coins": {
     "label": "First gifts claimed",
     "toDate": 27,
-    "todaySoFar": 1,
+    "todaySoFar": 3,
     "avg7": 9.0,
     "cum": [
      7,
      17,
      27,
-     28
+     30
     ],
     "straight": 279,
     "run7": 279,
@@ -13478,8 +13529,8 @@
    {
     "key": "pinned_first",
     "label": "Pinned never-referrers, first referral ever",
-    "referrers": 23,
-    "signups": 27,
+    "referrers": 24,
+    "signups": 28,
     "onboarded": 12,
     "achieved": 0,
     "coins": 0
@@ -13499,7 +13550,7 @@
     "referrers": 19,
     "signups": 20,
     "onboarded": 11,
-    "achieved": 2,
+    "achieved": 3,
     "coins": 1
    },
    {
@@ -13508,15 +13559,15 @@
     "referrers": 46,
     "signups": 56,
     "onboarded": 25,
-    "achieved": 3,
+    "achieved": 4,
     "coins": 3
    }
   ],
   "tags": [
    {
     "id": 37,
-    "signups": 105,
-    "referrers": 90,
+    "signups": 106,
+    "referrers": 91,
     "name": "moonshot_november_2026",
     "label": "Thailand ladder (suitcase / speaker / Thailand)"
    },
@@ -13529,14 +13580,14 @@
    }
   ],
   "pipeline": {
-   "referrersWaiting": 245,
-   "refereesWaiting": 315,
-   "referrersNoOnboard": 185,
-   "signupsNoOnboard": 201,
-   "coinsTotal": 118,
-   "referrersNoCoin": 438,
-   "signupsNoCoin": 547,
-   "eventualCoins": 381,
+   "referrersWaiting": 242,
+   "refereesWaiting": 311,
+   "referrersNoOnboard": 186,
+   "signupsNoOnboard": 202,
+   "coinsTotal": 120,
+   "referrersNoCoin": 437,
+   "signupsNoCoin": 546,
+   "eventualCoins": 382,
    "baseline": 0.52
   },
   "widgetDaily": {
@@ -13549,16 +13600,12 @@
    "2026-11-07": 1924,
    "2026-11-08": 1220,
    "2026-11-09": 2320,
-   "2026-10-31": 1018,
-   "2026-11-10": 2621,
-   "2026-11-11": 2782,
-   "2026-11-12": 2817,
-   "2026-11-13": 2622,
-   "2026-11-14": 1778,
-   "2026-11-15": 1247,
-   "2026-11-16": 2819,
-   "2026-11-17": 2759,
-   "2026-11-18": 2577,
+   "2026-11-28": 1747,
+   "2026-11-29": 1359,
+   "2026-11-30": 3625,
+   "2026-12-01": 4302,
+   "2026-12-02": 3904,
+   "2026-12-03": 3549,
    "2026-11-19": 2469,
    "2026-11-20": 2608,
    "2026-11-21": 1630,
@@ -13568,13 +13615,17 @@
    "2026-11-25": 2834,
    "2026-11-26": 2513,
    "2026-11-27": 2583,
-   "2026-12-04": 1699,
-   "2026-11-28": 1747,
-   "2026-11-29": 1359,
-   "2026-11-30": 3625,
-   "2026-12-01": 4302,
-   "2026-12-02": 3904,
-   "2026-12-03": 3549
+   "2026-12-04": 1845,
+   "2026-10-31": 1018,
+   "2026-11-10": 2621,
+   "2026-11-11": 2782,
+   "2026-11-12": 2817,
+   "2026-11-13": 2622,
+   "2026-11-14": 1778,
+   "2026-11-15": 1247,
+   "2026-11-16": 2819,
+   "2026-11-17": 2759,
+   "2026-11-18": 2577
   }
  },
  "EVENTS": [
@@ -15499,13 +15550,13 @@
     "day": "4 Dec",
     "dow": "Fri",
     "cSignups": 1,
-    "iSignups": 1,
+    "iSignups": 2,
     "uSignups": 2,
     "cOnboardings": 1,
-    "cActivations": 0,
+    "cActivations": 1,
     "cReferrers": 1,
-    "obReferrers": 5,
-    "obWithRef": 5,
+    "obReferrers": 6,
+    "obWithRef": 6,
     "partial": true
    }
   ],
@@ -15557,13 +15608,13 @@
     "date": "2026-12-04",
     "day": "4 Dec",
     "cSignups": 1,
-    "iSignups": 1,
+    "iSignups": 2,
     "uSignups": 2,
     "cOnboardings": 1,
-    "cActivations": 0,
+    "cActivations": 1,
     "cReferrers": 1,
-    "obReferrers": 5,
-    "obWithRef": 5,
+    "obReferrers": 6,
+    "obWithRef": 6,
     "partial": true
    }
   ],
@@ -15767,13 +15818,13 @@
     "pvt": 11,
     "llp": 1,
     "partnership": 1,
-    "refOnboardings": 74,
-    "cActivations": 9,
+    "refOnboardings": 75,
+    "cActivations": 10,
     "cSignups": 17,
     "firstN": 12,
-    "share": 17.6,
-    "allCompanyOnboardings": 77,
-    "refShareOfCompany": 16.9,
+    "share": 17.3,
+    "allCompanyOnboardings": 78,
+    "refShareOfCompany": 16.7,
     "partial": true
    }
   ],
@@ -15824,10 +15875,10 @@
     "label": "Individual referees",
     "signups": 1711,
     "onboarded": 1316,
-    "activated": 708,
+    "activated": 712,
     "obRate": 76.9,
-    "actRate": 53.8,
-    "signupToAct": 41.4
+    "actRate": 54.1,
+    "signupToAct": 41.6
    }
   ],
   "cohortWindow": "Sep 26 to Nov 26",
@@ -15835,17 +15886,17 @@
    {
     "bt": "Sole prop",
     "code": "SP",
-    "referrers": 527,
-    "signups": 950,
+    "referrers": 529,
+    "signups": 953,
     "cSignups": 87,
     "cReferrers": 79,
-    "cShare": 9.2
+    "cShare": 9.1
    },
    {
     "bt": "Freelancer",
     "code": "F",
-    "referrers": 565,
-    "signups": 1088,
+    "referrers": 564,
+    "signups": 1086,
     "cSignups": 79,
     "cReferrers": 61,
     "cShare": 7.3
@@ -15913,17 +15964,17 @@
    },
    "post": {
     "days": 4,
-    "signups": 105,
+    "signups": 106,
     "cSignups": 17,
-    "referrers": 90,
+    "referrers": 91,
     "cReferrers": 17,
     "onboarded": 50,
     "cOnboarded": 9,
-    "activated": 5,
+    "activated": 7,
     "cActivated": 1,
-    "cShare": 16.2,
+    "cShare": 16.0,
     "cPerDay": 4.25,
-    "perDay": 26.25
+    "perDay": 26.5
    }
   },
   "refPoints": {
@@ -16333,7 +16384,7 @@
     0,
     0,
     0,
-    null
+    "I"
    ],
    "103224": [
     0,
@@ -16861,7 +16912,7 @@
     0,
     0,
     0,
-    null
+    "I"
    ],
    "288518": [
     0,
@@ -16966,6 +17017,12 @@
     null
    ],
    "259581": [
+    0,
+    0,
+    0,
+    null
+   ],
+   "192673": [
     0,
     0,
     0,
@@ -24817,13 +24874,6 @@
    ],
    [
     "2026-10-22",
-    64169,
-    1,
-    1,
-    0
-   ],
-   [
-    "2026-10-22",
     100529,
     1,
     0,
@@ -30515,6 +30565,13 @@
    ],
    [
     "2026-12-04",
+    192673,
+    1,
+    0,
+    1
+   ],
+   [
+    "2026-12-04",
     213776,
     1,
     1,
@@ -32513,6 +32570,11 @@
     "Freelancer",
     "Vibhor Goyal",
     0
+   ],
+   "192673": [
+    "Sole prop",
+    "Karri Jayanth",
+    1
    ],
    "192679": [
     "Partnership",
@@ -35380,7 +35442,7 @@
     0
    ],
    "266326": [
-    "Freelancer",
+    "Sole prop",
     "Toshit Subhash Kale",
     0
    ],
@@ -37762,11 +37824,11 @@
     "landed1d": 26
    },
    "2026-12-04": {
-    "home": 750,
-    "refPage": 65,
-    "copy": 6,
-    "landed": 37,
-    "copiers1d": 6,
+    "home": 862,
+    "refPage": 75,
+    "copy": 12,
+    "landed": 41,
+    "copiers1d": 12,
     "landed1d": 2
    }
   },
@@ -37969,7 +38031,7 @@
    "2026-10",
    "2026-11"
   ],
-  "cutoff": "day 4, 11:00",
+  "cutoff": "day 4, 12:00",
   "labels": {
    "1": "Activated before month start",
    "1a": "never referred before",
@@ -38040,8 +38102,8 @@
     ],
     "2026-12": [
      26219,
-     84,
-     81
+     85,
+     82
     ]
    },
    "1a": {
@@ -38102,8 +38164,8 @@
     ],
     "2026-12": [
      21158,
-     37,
-     36
+     38,
+     37
     ]
    },
    "1b": {
@@ -38225,9 +38287,9 @@
      34
     ],
     "2026-12": [
-     3735,
-     22,
-     20
+     4009,
+     24,
+     22
     ]
    },
    "1.2": {
@@ -38287,9 +38349,9 @@
      9
     ],
     "2026-12": [
-     13144,
-     49,
-     48
+     12875,
+     48,
+     47
     ]
    },
    "1.3": {
@@ -38349,7 +38411,7 @@
      3
     ],
     "2026-12": [
-     9340,
+     9335,
      13,
      13
     ]
@@ -38411,7 +38473,7 @@
      5
     ],
     "2026-12": [
-     252,
+     285,
      1,
      1
     ]
@@ -38473,7 +38535,7 @@
      3
     ],
     "2026-12": [
-     2413,
+     2397,
      3,
      3
     ]
@@ -38535,7 +38597,7 @@
      8
     ],
     "2026-12": [
-     38172,
+     38161,
      4,
      4
     ]
