@@ -13,7 +13,7 @@ rd AS (
   ORDER BY referee_exporter_id, referral_date
 ),
 -- Onboardings: every audit row that set referral_state to ONBOARDING_COMPLETE, dated by updated_at as stored (the team's Metabase definition).
-org AS (SELECT a.updated_at AS ts FROM aud_referral_relation a, n WHERE a.referral_state = 'ONBOARDING_COMPLETE' AND a.updated_at >= n.m0 - INTERVAL '3 months')
+org AS (SELECT a.updated_at AS ts FROM aud_referral_relation a, n WHERE a.referral_state = 'ONBOARDING_COMPLETE' AND a.referee_exporter_id NOT IN ({{OB_EXCLUDED_REFEREES}}) AND a.updated_at >= n.m0 - INTERVAL '3 months')
 SELECT 'month' AS g, TO_CHAR(date_trunc('month', ts), 'YYYY-MM') AS k, COUNT(*) AS full_month,
        COUNT(*) FILTER (WHERE EXTRACT(day FROM ts) <= (SELECT full_days FROM n)) AS first_n
 FROM org, n WHERE ts < n.m0 GROUP BY 2

@@ -33,6 +33,7 @@ classified AS (
   FROM months m JOIN users u ON u.first_ob < m.mtd_cutoff
   LEFT JOIN txn_m tx ON tx.exporter_id = u.exporter_id AND tx.month_start = m.month_start
   LEFT JOIN sig_m sg ON sg.exporter_id = u.exporter_id AND sg.month_start = m.month_start
+  WHERE NOT (tx.first_act IS NULL AND u.exporter_id IN (SELECT unnest(ARRAY[{{BULK_ONBOARDED_IDS}}]::bigint[])))
 ),
 labelled AS (
   SELECT month_start, ref_mtd,

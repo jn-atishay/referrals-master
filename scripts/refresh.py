@@ -214,6 +214,17 @@ def pilot_ids(cfg):
     return ",".join(ids)
 
 
+def id_file(cfg, key):
+    """Exporter ids from the file named by config[key], comma separated; '0' if the key is not set."""
+    name = cfg.get(key)
+    if not name:
+        return "0"
+    ids = [l.strip() for l in (ROOT / name).read_text().splitlines() if l.strip() and not l.startswith("#")]
+    if not all(i.isdigit() for i in ids):
+        raise SystemExit(f"{name}: every line must be an exporter id")
+    return ",".join(ids) or "0"
+
+
 def fill(sql, cfg):
     coin_ids = cfg.get("coin_campaign_ids") or [cfg["gold_coin"]["campaign_id"]]
     always = ",".join(str(x) for x in cfg["always_excluded_referrers"])
@@ -224,6 +235,10 @@ def fill(sql, cfg):
         "{{GOLD_CAMPAIGN_ID}}": str(cfg["gold_coin"]["campaign_id"]), "{{GOLD_START}}": cfg["gold_coin"]["start"],
         "{{CAMPAIGN_HISTORY_IDS}}": ",".join(str(c["id"]) for c in cfg["campaign_history"] + cfg.get("partner_campaigns", [])),
         "{{GOLD_PILOT_IDS}}": pilot_ids(cfg),
+        # 9 Dec 2026 bulk move out of manual verification: referees left out of dated referral onboardings, and every swept
+        # exporter left out of all-Skydo onboardings and (until a first payment) the cohort bases.
+        "{{OB_EXCLUDED_REFEREES}}": id_file(cfg, "onboarding_excluded_referees_file"),
+        "{{BULK_ONBOARDED_IDS}}": id_file(cfg, "bulk_onboarded_exporters_file"),
         "{{PARTNER_IDS}}": ",".join(str(c["id"]) for c in cfg.get("partner_campaigns", [])) or "0",
         "{{COIN_CAMPAIGN_IDS}}": ",".join(str(x) for x in coin_ids),
         # A coin claim = any claim on the gold coin campaign, or the first rung of a later ladder that also gives the coin.

@@ -180,6 +180,12 @@
       "title": "Company referrals",
       "note": "Gift 1 becomes a Mokobara cabin suitcase, a set of 3 if the first referral is a company; every company referral (Pvt Ltd, LLP, Partnership) counts as 2 towards the speaker and the Thailand trip",
       "who": "All referrers"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Manual verification backlog cleared",
+      "note": "Late on 9 Dec, 5,568 sign-ups stuck in manual verification were moved to onboarded in one go, and new sign-ups no longer wait there. They are left out of onboarding counts here, including 215 old referees",
+      "who": "Everyone waiting in manual verification"
     }
   ],
   "milestone": {
@@ -286,5 +292,7 @@
         "end": "2026-02-08"
       }
     ]
-  }
+  },
+  "onboarding_excluded_referees_file": "onboarding_excluded_referees.txt",
+  "bulk_onboarded_exporters_file": "bulk_onboarded_exporters.txt"
 }

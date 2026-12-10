@@ -59,6 +59,7 @@ pop AS (
   LEFT JOIN ref_mtd  rbm ON rbm.exporter_id = o.exporter_id AND rbm.m = mo.m
   LEFT JOIN txn_m tt ON tt.exporter_id = o.exporter_id AND tt.tm = mo.m
   LEFT JOIN txn_prev3 tp ON tp.exporter_id = o.exporter_id AND tp.m = mo.m
+  WHERE NOT ((a.first_am IS NULL OR a.first_am > mo.m) AND o.exporter_id IN (SELECT unnest(ARRAY[{{BULK_ONBOARDED_IDS}}]::bigint[])))
 ),
 agg AS (
   SELECT m,

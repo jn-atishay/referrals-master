@@ -52,7 +52,7 @@ act AS (SELECT exporter_id, MIN(settlement_date AT TIME ZONE 'UTC' AT TIME ZONE 
         FROM public."transaction" WHERE transaction_state = 'EXPORTER_SUCCESS' GROUP BY 1),
 -- Onboardings: audit rows that set referral_state to ONBOARDING_COMPLETE, by updated_at date as stored (the team's Metabase definition).
 robs AS (SELECT CAST(a.updated_at AS date) d, COALESCE(e.grp, 'U') grp, COALESCE(e.code, '') code, a.referrer_exporter_id ref
-         FROM aud_referral_relation a LEFT JOIN ex e ON e.id = a.referee_exporter_id WHERE a.referral_state = 'ONBOARDING_COMPLETE'),
+         FROM aud_referral_relation a LEFT JOIN ex e ON e.id = a.referee_exporter_id WHERE a.referral_state = 'ONBOARDING_COMPLETE' AND a.referee_exporter_id NOT IN ({{OB_EXCLUDED_REFEREES}})),
 racts AS (SELECT act.fa d, e.grp FROM rd JOIN act ON act.exporter_id = rd.referee JOIN ex e ON e.id = rd.referee),
 days AS (SELECT g::date d FROM m, today, generate_series(LEAST(m.m3, today.d - 126), today.d, INTERVAL '1 day') g),
 months AS (SELECT (m.m0 - (i || ' month')::interval)::date ms FROM m, generate_series(0, 12) i),
@@ -86,7 +86,8 @@ FROM months
 UNION ALL
 SELECT 'allco', to_char(date_trunc('month', ob.fo), 'YYYY-MM'), COUNT(*)::text, NULL, NULL, NULL, NULL, NULL, NULL, NULL
 FROM ob JOIN ex e ON e.id = ob.exporter_id, m
-WHERE e.grp = 'C' AND ob.fo >= m.m12 AND ob.exporter_id NOT IN ({{ALWAYS_EXCLUDED}}) GROUP BY 2
+WHERE e.grp = 'C' AND ob.fo >= m.m12 AND ob.exporter_id NOT IN ({{ALWAYS_EXCLUDED}})
+  AND ob.exporter_id NOT IN (SELECT unnest(ARRAY[{{BULK_ONBOARDED_IDS}}]::bigint[])) GROUP BY 2
 UNION ALL
 SELECT 'cohort', rr.grp, COUNT(*)::text, COUNT(*) FILTER (WHERE st IN ('ONBOARDING_COMPLETE','ACHIEVED'))::text,
   COUNT(*) FILTER (WHERE st = 'ACHIEVED')::text, NULL, NULL, NULL, NULL, NULL

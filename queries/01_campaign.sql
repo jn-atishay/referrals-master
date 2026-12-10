@@ -4,7 +4,7 @@
 -- 'top24h' rows list referrers with 5+ campaign signups in the last 24 hours (for the flag rule).
 WITH today AS (SELECT (now() AT TIME ZONE 'Asia/Kolkata')::date AS d),
 rel AS (
-  SELECT rr.id, rr.referrer_exporter_id, rr.referral_state, rr.referral_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata' AS sat
+  SELECT rr.id, rr.referrer_exporter_id, rr.referee_exporter_id, rr.referral_state, rr.referral_date AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata' AS sat
   FROM referral_relation rr
   WHERE rr.campaign_id = {{CAMPAIGN_ID}} AND rr.is_deleted = false
     AND rr.referrer_exporter_id IS NOT NULL AND rr.referrer_exporter_id NOT IN ({{EXCLUDED}})
@@ -20,7 +20,7 @@ days AS (SELECT g::date AS d FROM today, generate_series(DATE '{{CAMPAIGN_START}
 SELECT 'daily' AS g, days.d::text AS k, TO_CHAR(days.d, 'Dy') AS k2,
   (SELECT COUNT(*) FROM j WHERE j.sat::date = days.d)::text AS v1,
   (SELECT COUNT(DISTINCT referrer_exporter_id) FROM j WHERE j.sat::date = days.d)::text AS v2,
-  (SELECT COUNT(*) FROM j WHERE j.ob::date = days.d)::text AS v3,
+  (SELECT COUNT(*) FROM j WHERE j.ob::date = days.d AND j.referee_exporter_id NOT IN ({{OB_EXCLUDED_REFEREES}}))::text AS v3,
   (SELECT COUNT(*) FROM j WHERE j.act::date = days.d)::text AS v4,
   (SELECT COUNT(*) FROM referral_milestone_claim c WHERE c.campaign_id = {{CAMPAIGN_ID}} AND c.is_deleted = false AND c.status = 'CLAIMED'
      AND c.referrer_exporter_id NOT IN ({{EXCLUDED}})
