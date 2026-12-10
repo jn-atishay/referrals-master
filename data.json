@@ -1,7 +1,7 @@
 {
  "SNAPSHOT": {
-  "asOf": "10 Dec 2026, 19:47 IST",
-  "asOfIso": "2026-12-10T19:47+05:30",
+  "asOf": "10 Dec 2026, 20:00 IST",
+  "asOfIso": "2026-12-10T20:00+05:30",
   "campaignStart": "2026-11-23",
   "campaignEnd": "2026-12-31",
   "campaignDay": 18,
@@ -4054,9 +4054,9 @@
  "notes": {
   "pace": [
    "567 onboardings projected: short of the 700 target, range 538 to 588.",
-   "169 so far in 9 days, plus 13 more today.",
+   "169 onboardings so far in 9 days, plus 13 more today.",
    "531 still needed: 24 a day across 22 remaining days.",
-   "213 referees from the 9 Dec manual verification clear-out are left out."
+   "17.3 a day last week, well below the 24 required."
   ],
   "daily": [
    "177 signups the week of 30 Nov, the peak so far.",
@@ -4138,12 +4138,12 @@
   ],
   "dailyRead": [
    "16 signups on 9 Dec: below iPhone ladder (37) and single gifts (24), above no gifts (12).",
-   "10 onboardings on 9 Dec, below last Wednesday's 24; 68 backlog referees left out.",
+   "16 signups and 10 onboardings versus 29 and 24 last Wednesday, a clear dip.",
    "Funnel soft: 169 referral-page visitors and 33 copies, both below the four-week average.",
-   "171 signups and 121 onboardings last seven days, up from 135 and 106."
+   "171 signups last seven days beat 135; 3 signups and 3 onboardings were companies."
   ],
   "cohortGrid": [
-   "Month-to-date share rates near the last three months: activated base 0.56%, down 0.05 points.",
+   "Month-to-date share rates near the last three months: activated base 0.56%, down 0.06 points.",
    "Never-referrers (1a) flat at 0.34%, down 0.02 points, barely moving.",
    "November full month softer: activated base 1.16% versus 1.77%, never-referrers 0.73% versus 1.20%."
   ],
@@ -4346,7 +4346,7 @@
    "firstTimers": 101,
    "refOnboardings": 182,
    "refActivations": 176,
-   "allOnboardings": 953,
+   "allOnboardings": 954,
    "transactors": 8117,
    "sharers": 79,
    "shareRate": 0.97,
@@ -17756,18 +17756,14 @@
    "baseline": 0.52
   },
   "widgetDaily": {
-   "2026-11-28": 1747,
-   "2026-11-29": 1359,
-   "2026-11-30": 3625,
-   "2026-12-01": 4302,
-   "2026-12-02": 3903,
-   "2026-12-03": 3549,
-   "2026-12-04": 3321,
-   "2026-12-05": 2183,
-   "2026-12-06": 1560,
    "2026-12-07": 3431,
    "2026-12-08": 3210,
    "2026-12-09": 2978,
+   "2026-12-10": 2848,
+   "2026-11-06": 2912,
+   "2026-11-07": 1924,
+   "2026-11-08": 1220,
+   "2026-11-09": 2320,
    "2026-11-19": 2469,
    "2026-11-20": 2608,
    "2026-11-21": 1631,
@@ -17777,6 +17773,15 @@
    "2026-11-25": 2834,
    "2026-11-26": 2513,
    "2026-11-27": 2583,
+   "2026-11-28": 1747,
+   "2026-11-29": 1359,
+   "2026-11-30": 3625,
+   "2026-12-01": 4302,
+   "2026-12-02": 3903,
+   "2026-12-03": 3549,
+   "2026-12-04": 3321,
+   "2026-12-05": 2183,
+   "2026-12-06": 1560,
    "2026-11-10": 2621,
    "2026-11-11": 2782,
    "2026-11-12": 2817,
@@ -17785,12 +17790,7 @@
    "2026-11-15": 1247,
    "2026-11-16": 2819,
    "2026-11-17": 2759,
-   "2026-11-18": 2576,
-   "2026-11-06": 2912,
-   "2026-11-07": 1924,
-   "2026-11-08": 1220,
-   "2026-11-09": 2320,
-   "2026-12-10": 2828
+   "2026-11-18": 2576
   }
  },
  "EVENTS": [
@@ -42940,10 +42940,10 @@
     "landed1d": 19
    },
    "2026-12-10": {
-    "home": 1820,
-    "refPage": 178,
+    "home": 1839,
+    "refPage": 179,
     "copy": 30,
-    "landed": 113,
+    "landed": 116,
     "copiers1d": 32,
     "landed1d": 10
    }
@@ -43147,7 +43147,7 @@
    "2026-10",
    "2026-11"
   ],
-  "cutoff": "day 10, 19:47",
+  "cutoff": "day 10, 20:00",
   "labels": {
    "1": "Activated before month start",
    "1a": "never referred before",
@@ -43169,7 +43169,7 @@
     "2026-02": [
      12984,
      199,
-     76
+     77
     ],
     "2026-03": [
      13777,
@@ -43231,7 +43231,7 @@
     "2026-02": [
      10592,
      114,
-     46
+     47
     ],
     "2026-03": [
      11215,
@@ -43417,7 +43417,7 @@
     "2026-02": [
      3221,
      49,
-     15
+     16
     ],
     "2026-03": [
      2982,
@@ -43651,7 +43651,7 @@
      9
     ],
     "2026-12": [
-     2823,
+     2824,
      12,
      12
     ]
