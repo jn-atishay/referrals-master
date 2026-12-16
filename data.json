@@ -1,15 +1,15 @@
 {
  "SNAPSHOT": {
-  "asOf": "15 Dec 2026, 22:00 IST",
-  "asOfIso": "2026-12-15T22:00+05:30",
+  "asOf": "16 Dec 2026, 10:00 IST",
+  "asOfIso": "2026-12-16T10:00+05:30",
   "campaignStart": "2026-11-23",
   "campaignEnd": "2026-12-31",
-  "campaignDay": 23,
+  "campaignDay": 24,
   "campaignDays": 39,
-  "daysLeft": 16,
+  "daysLeft": 15,
   "campaignEnded": false,
-  "fullDays": 14,
-  "campaignFullDays": 22
+  "fullDays": 15,
+  "campaignFullDays": 23
  },
  "PACE": {
   "ym": "2026-12",
@@ -18,17 +18,17 @@
   "months": [
    {
     "month": "Sep",
-    "firstN": 255,
+    "firstN": 272,
     "full": 621
    },
    {
     "month": "Oct",
-    "firstN": 276,
+    "firstN": 302,
     "full": 713
    },
    {
     "month": "Nov",
-    "firstN": 184,
+    "firstN": 190,
     "full": 416
    }
   ],
@@ -46,10 +46,11 @@
    9,
    6,
    6,
-   15
+   15,
+   27
   ],
-  "sepToDate": 222,
-  "todaySoFar": 25,
+  "sepToDate": 249,
+  "todaySoFar": 0,
   "monthName": "December",
   "monthShort": "Dec",
   "daysInMonth": 31
@@ -252,14 +253,23 @@
    "onboardings": 15,
    "activations": 7,
    "claims": 2
+  },
+  {
+   "day": "15 Dec",
+   "dow": "Tue",
+   "signups": 59,
+   "referrers": 51,
+   "onboardings": 25,
+   "activations": 6,
+   "claims": 2
   }
  ],
  "POPUP": {
-  "widgetUniqueUsers": 15716,
-  "claimCta": 62,
-  "claimConfirm": 56,
+  "widgetUniqueUsers": 16133,
+  "claimCta": 66,
+  "claimConfirm": 59,
   "keepReferring": 2,
-  "window": "23 Nov to 14 Dec",
+  "window": "23 Nov to 15 Dec",
   "stale": false
  },
  "CLAIMS": [
@@ -341,17 +351,17 @@
   },
   {
    "week": "16 Nov",
-   "period": "pre",
-   "signups": 135,
-   "referrers": 108,
-   "perRef": 1.25
-  },
-  {
-   "week": "16 Nov",
    "period": "campaign",
    "signups": 7,
    "referrers": 7,
    "perRef": 1.0
+  },
+  {
+   "week": "16 Nov",
+   "period": "pre",
+   "signups": 135,
+   "referrers": 108,
+   "perRef": 1.25
   },
   {
    "week": "23 Nov",
@@ -377,8 +387,8 @@
   {
    "week": "14 Dec",
    "period": "campaign",
-   "signups": 80,
-   "referrers": 69,
+   "signups": 85,
+   "referrers": 73,
    "perRef": 1.16
   }
  ],
@@ -388,99 +398,99 @@
    "label": "Activated before month start",
    "indent": 0,
    "base": 23672,
-   "refNow": 166,
-   "rateNow": 0.7,
-   "refPrev": 133,
-   "ratePrev": 0.59,
-   "delta": 18.6
+   "refNow": 191,
+   "rateNow": 0.81,
+   "refPrev": 136,
+   "ratePrev": 0.6,
+   "delta": 35.0
   },
   {
    "id": "1a",
    "label": "never referred before",
    "indent": 1,
    "base": 18824,
-   "refNow": 84,
-   "rateNow": 0.45,
+   "refNow": 101,
+   "rateNow": 0.54,
    "refPrev": 67,
    "ratePrev": 0.37,
-   "delta": 21.6
+   "delta": 45.9
   },
   {
    "id": "1b",
    "label": "referred in the past",
    "indent": 1,
    "base": 4848,
-   "refNow": 82,
-   "rateNow": 1.69,
-   "refPrev": 66,
-   "ratePrev": 1.43,
-   "delta": 18.2
+   "refNow": 90,
+   "rateNow": 1.86,
+   "refPrev": 69,
+   "ratePrev": 1.49,
+   "delta": 24.8
   },
   {
    "id": "1.1",
    "label": "transacted this month",
    "indent": 1,
-   "base": 7249,
-   "refNow": 86,
-   "rateNow": 1.19,
-   "refPrev": 76,
-   "ratePrev": 1.1,
-   "delta": 8.2
+   "base": 7640,
+   "refNow": 104,
+   "rateNow": 1.36,
+   "refPrev": 77,
+   "ratePrev": 1.12,
+   "delta": 21.4
   },
   {
    "id": "1.2",
    "label": "recently dormant (txn in prev 3 mo)",
    "indent": 1,
-   "base": 7813,
-   "refNow": 59,
-   "rateNow": 0.76,
-   "refPrev": 45,
-   "ratePrev": 0.59,
-   "delta": 28.8
+   "base": 7439,
+   "refNow": 64,
+   "rateNow": 0.86,
+   "refPrev": 47,
+   "ratePrev": 0.62,
+   "delta": 38.7
   },
   {
    "id": "1.3",
    "label": "dormant (no txn 3+ mo)",
    "indent": 1,
-   "base": 8610,
-   "refNow": 21,
-   "rateNow": 0.24,
+   "base": 8593,
+   "refNow": 23,
+   "rateNow": 0.27,
    "refPrev": 12,
    "ratePrev": 0.15,
-   "delta": 60.0
+   "delta": 80.0
   },
   {
    "id": "2",
    "label": "New activations this month (M0)",
    "indent": 0,
    "base": 660,
-   "refNow": 8,
-   "rateNow": 1.21,
-   "refPrev": 20,
-   "ratePrev": 1.43,
-   "delta": -15.4
+   "refNow": 10,
+   "rateNow": 1.52,
+   "refPrev": 21,
+   "ratePrev": 1.49,
+   "delta": 2.0
   },
   {
    "id": "3",
    "label": "Not activated, onboarded this month",
    "indent": 0,
-   "base": 1091,
-   "refNow": 13,
-   "rateNow": 1.19,
+   "base": 1188,
+   "refNow": 14,
+   "rateNow": 1.18,
    "refPrev": 8,
-   "ratePrev": 1.02,
-   "delta": 16.7
+   "ratePrev": 0.99,
+   "delta": 19.2
   },
   {
    "id": "4",
    "label": "Not activated, old onboarder",
    "indent": 0,
    "base": 38303,
-   "refNow": 19,
-   "rateNow": 0.05,
-   "refPrev": 24,
+   "refNow": 30,
+   "rateNow": 0.08,
+   "refPrev": 25,
    "ratePrev": 0.07,
-   "delta": -28.6
+   "delta": 14.3
   }
  ],
  "COHORT_LABELS": {
@@ -517,11 +527,11 @@
   },
   {
    "week": "14 Dec",
-   "signups": 80,
-   "ob1d": 40.0,
-   "ob7d": 40.0,
-   "obSoFar": 40.0,
-   "actOfOb": 9.4,
+   "signups": 85,
+   "ob1d": 38.8,
+   "ob7d": 38.8,
+   "obSoFar": 38.8,
+   "actOfOb": 9.1,
    "medianDays": 0.7
   }
  ],
@@ -534,53 +544,53 @@
    "ob7d": 59.3,
    "matureN": 350,
    "act10": 18.6,
-   "medianFirstInr": 187050
+   "medianFirstInr": 166752
   },
   {
    "src": "Dec, single-signup referrers",
-   "n": 189,
-   "ob1d": 48.7,
-   "ob7d": 62.4,
-   "matureN": 63,
-   "act10": 33.3,
-   "medianFirstInr": 203214
+   "n": 229,
+   "ob1d": 47.6,
+   "ob7d": 59.0,
+   "matureN": 64,
+   "act10": 32.8,
+   "medianFirstInr": 184920
   },
   {
    "src": "Dec, 2+ signup referrers",
-   "n": 137,
-   "ob1d": 38.7,
-   "ob7d": 54.0,
+   "n": 155,
+   "ob1d": 37.4,
+   "ob7d": 51.6,
    "matureN": 17,
    "act10": 35.3,
-   "medianFirstInr": 504447
+   "medianFirstInr": 248402
   }
  ],
  "Q_BT": [
   {
    "bt": "Freelancer",
-   "preN": 208,
-   "preShare": 55.9,
+   "preN": 209,
+   "preShare": 56.0,
    "preAct": 20.0,
-   "cN": 101,
-   "cShare": 52.1,
+   "cN": 110,
+   "cShare": 50.5,
    "cAct": 40.5
   },
   {
    "bt": "Sole prop",
    "preN": 103,
-   "preShare": 27.7,
+   "preShare": 27.6,
    "preAct": 16.1,
-   "cN": 44,
-   "cShare": 22.7,
-   "cAct": 21.1
+   "cN": 52,
+   "cShare": 23.9,
+   "cAct": 20.0
   },
   {
    "bt": "Company",
    "preN": 40,
-   "preShare": 10.8,
+   "preShare": 10.7,
    "preAct": 21.1,
-   "cN": 31,
-   "cShare": 16.0,
+   "cN": 37,
+   "cShare": 17.0,
    "cAct": 33.3
   },
   {
@@ -589,7 +599,7 @@
    "preShare": 3.2,
    "preAct": 0.0,
    "cN": 10,
-   "cShare": 5.2,
+   "cShare": 4.6,
    "cAct": 25.0
   },
   {
@@ -597,8 +607,8 @@
    "preN": 9,
    "preShare": 2.4,
    "preAct": 28.6,
-   "cN": 7,
-   "cShare": 3.6,
+   "cN": 8,
+   "cShare": 3.7,
    "cAct": 0.0
   },
   {
@@ -615,19 +625,19 @@
   {
    "vol": "Not stated",
    "preN": 146,
-   "preShare": 39.2,
+   "preShare": 39.1,
    "preAct": 16.1,
-   "cN": 88,
-   "cShare": 45.4,
+   "cN": 102,
+   "cShare": 46.8,
    "cAct": 28.6
   },
   {
    "vol": "Under $10K a month",
-   "preN": 214,
-   "preShare": 57.5,
+   "preN": 215,
+   "preShare": 57.6,
    "preAct": 20.3,
-   "cN": 97,
-   "cShare": 50.0,
+   "cN": 106,
+   "cShare": 48.6,
    "cAct": 32.5
   },
   {
@@ -653,9 +663,9 @@
    "preN": 12,
    "preShare": 3.2,
    "preAct": 16.7,
-   "cN": 9,
+   "cN": 10,
    "cShare": 4.6,
-   "cAct": 80.0
+   "cAct": 66.7
   }
  ],
  "REFERRERS_RAW": [
@@ -1596,6 +1606,18 @@
    "R3"
   ],
   [
+   292299,
+   "Pogula Mohith",
+   "F",
+   "2026-12-07",
+   null,
+   4,
+   2,
+   0,
+   "",
+   "FT"
+  ],
+  [
    36770,
    "Vempati Venkata Sai Anudeep",
    "F",
@@ -1624,18 +1646,6 @@
    "Kershaw Rusi Rustomji",
    "F",
    "2026-11-24",
-   null,
-   3,
-   2,
-   0,
-   "",
-   "FT"
-  ],
-  [
-   292299,
-   "Pogula Mohith",
-   "F",
-   "2026-12-07",
    null,
    3,
    2,
@@ -3252,6 +3262,18 @@
    "FT"
   ],
   [
+   242493,
+   "Swapnil Hari Patil",
+   "SP",
+   "2026-08-13",
+   "2026-10-05",
+   1,
+   1,
+   0,
+   "",
+   "FT"
+  ],
+  [
    243022,
    "Yogeshkumar Jeswani",
    "F",
@@ -4272,6 +4294,18 @@
    "FT"
   ],
   [
+   166722,
+   "Rakhi Kamal Arora",
+   "SP",
+   "2026-07-13",
+   null,
+   1,
+   0,
+   0,
+   "",
+   "FT"
+  ],
+  [
    167301,
    "Vanshika Kakkar",
    "SP",
@@ -4457,6 +4491,18 @@
    "SP",
    "2026-05-15",
    "2026-05-29",
+   1,
+   0,
+   0,
+   "",
+   "FT"
+  ],
+  [
+   210112,
+   "Ambuluri Sreehari",
+   "SP",
+   "2026-05-26",
+   "2026-06-05",
    1,
    0,
    0,
@@ -4740,6 +4786,18 @@
    "FT"
   ],
   [
+   238733,
+   "Preeti Devi",
+   "F",
+   "2026-08-10",
+   null,
+   1,
+   0,
+   0,
+   "",
+   "FT"
+  ],
+  [
    239695,
    "Prakash Sureshbhai Dudhat",
    "LLP",
@@ -4769,18 +4827,6 @@
    "F",
    "2026-08-19",
    "2026-09-02",
-   1,
-   0,
-   0,
-   "",
-   "FT"
-  ],
-  [
-   242493,
-   "Swapnil Hari Patil",
-   "SP",
-   "2026-08-13",
-   "2026-10-05",
    1,
    0,
    0,
@@ -4889,6 +4935,18 @@
    "C",
    "2026-09-24",
    "2026-10-08",
+   1,
+   0,
+   0,
+   "",
+   "FT"
+  ],
+  [
+   265319,
+   "Ganesh Chandra Saren",
+   "F",
+   "2026-09-25",
+   null,
    1,
    0,
    0,
@@ -5196,108 +5254,107 @@
    "FT"
   ]
  ],
- "qualityRefreshedOn": "2026-12-15",
+ "qualityRefreshedOn": "2026-12-16",
  "notes": {
   "pace": [
-   "537 onboardings projected (502 to 574): below the 700 target.",
-   "492 straight-line from 222 onboardings in 14 days.",
-   "28.1 a day needed for 17 days; last 7 ran 10.7.",
-   "Weekly onboardings fell from 147 to 75."
+   "249 onboardings in 15 days: projecting 567, straight line 515, short of 700.",
+   "451 still needed over 16 days means 28.2 daily, far above 12.9 run rate.",
+   "Even the high projection reaches 588, leaving the 700 target out of reach."
   ],
   "daily": [
-   "80 signups week of 14 Dec: down from 153 (7 Dec) and 177 (30 Nov).",
-   "22 signups on 14 Dec from 20 referrers, near the weekday norm.",
-   "No referrer sent more than 25 signups in 24 hours."
+   "133, 177, 153 then 85 campaign signups by week since 23 Nov.",
+   "59 signups on 15 Dec: best day, well above the mid-teens daily run.",
+   "No referrer sent more than 25 signups in the last 24 hours."
   ],
   "ladder": [
-   "70 referrers reached rung 1 (suitcase); 308 are one activation away.",
-   "1 referrer reached rung 4 (Marshall speaker); none at Thailand (10).",
-   "238 in pipeline waiting for a first referee to activate.",
-   "14 referrers have a company as their first activation, counting double."
+   "70 referrers reached the suitcase rung; 312 are one activation away.",
+   "1 referrer reached the Marshall speaker; none near the Thailand trip yet.",
+   "239 referrers have signups waiting to activate; 14 have a company first referral.",
+   "33 referrers have claimed a first gift so far."
   ],
   "cohorts": [
-   "Activated base lifted 18.6%: 0.70% share versus 0.59% last month.",
-   "Never-referrers (1a) up 21.6%: 0.45% from 0.37%, still moving.",
-   "Dormant (1.3) rose 60% and recently dormant (1.2) 28.8%."
+   "Pre-month activated referrers lift to 0.81% from 0.60%, up 35%.",
+   "Never-referrers (1a) rise to 0.54% from 0.37%, up 46%: clearly moving.",
+   "Dormant 1.3 up 80% and repeat 1b up 25% carry the lift."
   ],
   "mix": [
-   "248 first-time referrers brought 311 signups, 1.25 each.",
-   "33 heavy referrers (3+) brought 95 signups, 2.88 each.",
-   "Onboarding rate ranged 54% to 77% across segments."
+   "252 first-time referrers sent 316 signups, 1.25 each, 59% onboarded.",
+   "33 three-plus referrers sent 95 signups, 2.88 each, but 54% onboarded.",
+   "71 one-time repeat referrers onboard best at 77%."
   ],
   "weeklyQuality": [
-   "23 Nov week onboarded 75% so far; 30 Nov 70%.",
-   "7 Dec slipped to 55%; 14 Dec 40% and still immature.",
-   "Median days to onboard shortened to 0.7 for the newest week."
+   "23 Nov week reached 75% onboarded; 30 Nov 70%, 7 Dec 55%.",
+   "14 Dec week at 39% and still immature.",
+   "Onboarding is fast: median 0.7 days to onboard for the newest week."
   ],
   "claims": [
-   "26 Mokobara bags claimed at rung 1, through 15 Dec.",
-   "7 three-piece suitcase sets claimed by company referrers."
+   "33 first gifts claimed: 26 Mokobara bags, 7 three-piece sets.",
+   "Bags claimed since 1 Dec, three-piece sets since 2 Dec."
   ],
-  "popupHeader": "15,716 saw the widget; 56 confirmed a claim.",
+  "popupHeader": "16,133 saw the widget; 59 confirmed a claim this window.",
   "popup": [
-   "62 clicked claim and 56 confirmed, over 23 Nov to 14 Dec.",
-   "15,716 unique viewers saw the widget this window."
+   "16,133 unique widget users from 23 Nov to 15 Dec.",
+   "66 clicked claim, 59 confirmed, 2 kept referring."
   ],
   "referrers": [
-   "378 referrers brought 534 signups, 333 onboarded (62%).",
-   "318 single-signup referrers onboarded at 65%.",
-   "60 multi-referrers brought 216 signups, 59% onboarded.",
-   "Top referrer (202727) sent 20 signups, 14 onboarded.",
-   "120 referrers have no onboarding yet from 139 signups.",
-   "63 referrers never activated themselves, sent 108 signups."
+   "382 referrers sent 539 signups, 334 onboarded, 79 activated.",
+   "322 single referrers onboard at 64%; 60 multi referrers at 59%.",
+   "Exporter 202727 leads with 20 signups, 14 onboarded, none activated.",
+   "123 referrers have no onboarding yet from 142 signups.",
+   "66 referrers never activated themselves, sent 112 signups.",
+   "60 multi-referrers sent 217 of the 539 signups."
   ],
   "refereeQuality": [
-   "Nov referees: 59% onboarded by day 7, 18.6% activated.",
-   "Dec single-signup referees onboarded 62%, activated 33%.",
-   "Dec 2-plus referrers' referees: 54% onboarded, 35% activated.",
-   "Median first payment $5,424 for 2-plus referrers versus $2,185 single.",
-   "FX rate used this run: 93 INR per USD."
+   "Nov referees onboard 59% within 7 days, activate 19% by day 10.",
+   "Dec single-signup referees: 59% onboarded, 33% activated by day 10.",
+   "Dec multi-signup referees onboard slower at 52%, activate 35%.",
+   "Median first payment rises from $1,793 (Nov) to $2,671 (Dec multi).",
+   "93 rupees per dollar used for these conversions."
   ],
-  "qualityHeader": "Onboarding quality refreshed 15 Dec across campaign referees.",
-  "qualityWindow": "Covers Nov referrals and December referrer cohorts.",
+  "qualityHeader": "Onboarding and activation quality refreshed 16 December.",
+  "qualityWindow": "Referee quality covers November and December referral cohorts.",
   "excluded": [
    "Exporter 85276 excluded: 2,218 campaign signups, none activated.",
    "Exporter 272788 excluded: 1,067 signups; onboardings still count toward the target."
   ],
   "overview": [
-   "December partial: 383 signups and 247 onboardings so far.",
-   "Share rate 1.36% this month, down from 2.09% in November.",
-   "Referral share of onboardings 17.5%, up from 16.2%."
+   "388 Dec signups so far versus 566 Nov and 984 Oct full: partial month.",
+   "249 referral onboardings trail Nov's 416; share rate slips to 1.36% from 2.09%.",
+   "Referral share of onboardings steady near 17.5%: watch the falling share rate."
   ],
   "gold": [
-   "264 first-ever referrers acted; 496 signups, 318 onboarded.",
-   "Pinned group weekly share rate rose from 0.43% before the pin.",
-   "177 coins earned, 155 claimed; small numbers, first referrals mostly 5 to 11 days."
+   "496 signups and 264 first-ever referrers; 177 achieved, 155 claimed.",
+   "Pinned group weekly share rate rose from 0.43% to around 1.5%.",
+   "First referrals came 5 to 13 days after the pin; numbers stay small."
   ],
   "campaigns": [
-   "Thailand ladder runs 23 signups a day, above gold coin (13) and Tommy bag (17).",
-   "Its 62% onboarding trails past gift campaigns (71% to 77%); 42% claimed so far, still maturing."
+   "Live ladder: 22.5 signups daily, 62% onboarded, 24% activated, 42% claimed, still early.",
+   "Past gift campaigns ran higher: Moonshot 29.5 daily, Gold 56% activation, Tommy 92% claims."
   ],
   "month": [
-   "770 signups and 537 onboardings projected on 14 full days; 192 coins.",
-   "Pinned pilot drove 72 referrers; open first-timers 107, open repeats 93.",
-   "Thailand ladder tagged 381 signups; pipeline estimates 510 eventual coins (0.52 baseline)."
+   "384 signups and 249 onboardings beat Nov's 264 and 190; projecting 845 and 567.",
+   "97 first gifts far above Nov's 38; campaign 37 tagged 386 signups.",
+   "Pinned pilot 73 referrers versus 203 others; 513 coins expected over 15 days."
   ],
   "dailyRead": [
-   "22 signups, 20 referrers, 12 first-timers on 14 Dec; 2 company signups.",
-   "Below weekday baselines: iPhone ladder 37, single gifts 24.",
-   "Funnel weak: 35 copied versus about 50 prior-4; onboardings 68% of signups.",
-   "Last 7 days 133 signups versus 192 before; the number to watch."
+   "15 Dec: 59 signups, 51 referrers, 27 onboardings, above every weekday baseline.",
+   "Versus 8 Dec: signups 59 vs 20, first-timers 37 vs 4, onboardings 27 vs 12.",
+   "Funnel strong: 284 referral-page visits and 110 copies beat prior Tuesdays; 6 company signups.",
+   "Last 7 days 172 signups but 90 onboardings, down from 135: watch onboardings."
   ],
   "cohortGrid": [
-   "Month to date: activated base 0.79% share, 0.05pts below the last three months' same point.",
-   "Never-referrers (1a) barely moving: 0.53% versus 0.51%, 112 referrers.",
-   "Latest full month (Nov) ran below prior three: base down 0.61pts, 1a down 0.47pts."
+   "Month-to-date cohort 1 at 0.81%, roughly flat versus prior three months' 0.87%.",
+   "Never-referrers (1a) at 0.54%, barely moving (+0.01 points); full November down 0.47 points.",
+   "Recent onboarders (3) up 0.23 points; most cohorts soften on full-month view."
   ],
   "company": [
-   "50 company onboardings of 100, plus 7 today; projecting 138, need 2.7 a day (Nov 69).",
-   "Since 1 Dec: 4.2 company onboardings a day versus 2.88 before, but last 7 (20) trail prior 7 (30).",
-   "Pvt Ltd (30%) and Partnership (35%) refer companies most; company referees onboard 94% versus 80%."
+   "57 company onboardings of 100; projecting 145, above Nov 22, Oct 46, Sep 39.",
+   "Since 1 Dec: company signups 3.94 daily versus 2.88 before, 16% share, early.",
+   "Partnerships and Pvt Ltds refer most companies; company referees onboard 94% versus 80%."
   ],
   "guardrail": [
-   "Onboarding holding: 62% of 534 campaign signups onboarded; mature weeks 70% to 75%, newest 40% immature.",
-   "Activation early: 53% of company and 58% of individual referees activate; weekly actOfOb slipping but too young to read."
+   "62% of live-campaign signups onboarded; weekly 75% down to 55%, newest immature: holding.",
+   "Activations: company referees 53%, individuals 58%; actOfOb falling 30% to 9%, too early."
   ]
  },
  "TRENDS": [
@@ -5484,12 +5541,12 @@
   {
    "ym": "2026-12",
    "month": "Dec 26",
-   "signups": 383,
-   "referrers": 272,
-   "firstTimers": 171,
-   "refOnboardings": 247,
+   "signups": 388,
+   "referrers": 276,
+   "firstTimers": 175,
+   "refOnboardings": 249,
    "refActivations": 221,
-   "allOnboardings": 1409,
+   "allOnboardings": 1424,
    "transactors": 9573,
    "sharers": 130,
    "shareRate": 1.36,
@@ -5503,8 +5560,8 @@
   "reward": "24K gold coin",
   "start": "2026-10-16",
   "startLabel": "16 Oct",
-  "dayN": 61,
-  "window": "16 Oct to 14 Dec",
+  "dayN": 62,
+  "window": "16 Oct to 15 Dec",
   "openToAll": "2026-11-01",
   "openToAllLabel": "1 Nov",
   "end": "2026-11-23",
@@ -5512,7 +5569,7 @@
   "pinned": {
    "n": 10060,
    "date": "16 Oct",
-   "active90d": 9494,
+   "active90d": 9471,
    "referredBefore": 90
   },
   "funnel": {
@@ -6071,6 +6128,15 @@
     "referrers": 0,
     "onboarded": 0,
     "achieved": 0,
+    "partial": false
+   },
+   {
+    "day": "16 Dec",
+    "date": "2026-12-16",
+    "signups": 0,
+    "referrers": 0,
+    "onboarded": 0,
+    "achieved": 0,
     "partial": true
    }
   ],
@@ -6284,12 +6350,12 @@
     "ws": "2026-12-11",
     "post": true,
     "partial": true,
-    "referrers": 21,
-    "signups": 21,
+    "referrers": 22,
+    "signups": 22,
     "onboarded": 9,
     "achieved": 2,
     "transactors": 1464,
-    "shareRate": 1.43
+    "shareRate": 1.5
    }
   ],
   "claims": [
@@ -6529,13 +6595,13 @@
    },
    {
     "date": "11 Nov",
-    "id": 223995,
+    "id": 178528,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "11 Nov",
-    "id": 178528,
+    "id": 223995,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -6685,13 +6751,19 @@
    },
    {
     "date": "23 Nov",
-    "id": 238451,
+    "id": 276467,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "23 Nov",
     "id": 278573,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "23 Nov",
+    "id": 238451,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -6708,14 +6780,8 @@
     "source": "AUTO"
    },
    {
-    "date": "23 Nov",
-    "id": 276467,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
     "date": "25 Nov",
-    "id": 266860,
+    "id": 161956,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -6733,7 +6799,7 @@
    },
    {
     "date": "25 Nov",
-    "id": 161956,
+    "id": 266860,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -6793,12 +6859,6 @@
    },
    {
     "date": "26 Nov",
-    "id": 205427,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "26 Nov",
     "id": 278042,
     "status": "CLAIMED",
     "source": "AUTO"
@@ -6806,6 +6866,24 @@
    {
     "date": "26 Nov",
     "id": 168421,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "26 Nov",
+    "id": 205427,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "27 Nov",
+    "id": 133487,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "27 Nov",
+    "id": 230319,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -6824,18 +6902,6 @@
    {
     "date": "27 Nov",
     "id": 194009,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "27 Nov",
-    "id": 133487,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "27 Nov",
-    "id": 230319,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -6943,7 +7009,19 @@
    },
    {
     "date": "3 Dec",
+    "id": 30119,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "3 Dec",
     "id": 267744,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "3 Dec",
+    "id": 19825,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -6961,31 +7039,19 @@
    },
    {
     "date": "3 Dec",
-    "id": 30119,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "3 Dec",
-    "id": 19825,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "3 Dec",
     "id": 139175,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "4 Dec",
-    "id": 168659,
+    "id": 157094,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "4 Dec",
-    "id": 157094,
+    "id": 168659,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -7147,12 +7213,6 @@
    },
    {
     "date": "11 Dec",
-    "id": 270429,
-    "status": "CLAIMED",
-    "source": "AUTO"
-   },
-   {
-    "date": "11 Dec",
     "id": 274721,
     "status": "CLAIMED",
     "source": "AUTO"
@@ -7160,6 +7220,12 @@
    {
     "date": "11 Dec",
     "id": 245765,
+    "status": "CLAIMED",
+    "source": "AUTO"
+   },
+   {
+    "date": "11 Dec",
+    "id": 270429,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -7201,13 +7267,13 @@
    },
    {
     "date": "15 Dec",
-    "id": 240799,
+    "id": 127830,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "15 Dec",
-    "id": 127830,
+    "id": 240799,
     "status": "CLAIMED",
     "source": "AUTO"
    },
@@ -7219,13 +7285,13 @@
    },
    {
     "date": "15 Dec",
-    "id": 97405,
+    "id": 80647,
     "status": "CLAIMED",
     "source": "AUTO"
    },
    {
     "date": "15 Dec",
-    "id": 80647,
+    "id": 97405,
     "status": "CLAIMED",
     "source": "AUTO"
    }
@@ -7711,18 +7777,18 @@
    "start": "2026-11-17",
    "startLabel": "17 Nov 26",
    "partner": true,
-   "end": null,
-   "endLabel": "live",
-   "live": true,
-   "days": 29,
+   "end": "2026-12-12",
+   "endLabel": "12 Dec 26",
+   "live": false,
+   "days": 26,
    "signups": 7,
    "referrers": 0,
-   "onboarded": 3,
+   "onboarded": 4,
    "achieved": 1,
    "claimed": 0,
-   "perDay": 0.24,
-   "obRate": 42.9,
-   "actRate": 33.3,
+   "perDay": 0.27,
+   "obRate": 57.1,
+   "actRate": 25.0,
    "claimRate": 0.0
   },
   {
@@ -7780,14 +7846,14 @@
    "end": null,
    "endLabel": "live",
    "live": true,
-   "days": 23,
-   "signups": 534,
-   "referrers": 378,
-   "onboarded": 333,
+   "days": 24,
+   "signups": 539,
+   "referrers": 382,
+   "onboarded": 334,
    "achieved": 79,
    "claimed": 33,
-   "perDay": 23.22,
-   "obRate": 62.4,
+   "perDay": 22.46,
+   "obRate": 62.0,
    "actRate": 23.7,
    "claimRate": 41.8
   }
@@ -13033,12 +13099,12 @@
     ],
     [
      292370,
-     "",
-     "",
+     "Makvana Rachanaba Kanusinh",
+     "F",
      "2026-12-05",
      null,
      null,
-     "",
+     "UNDER_10L_INR",
      0,
      0,
      "SIGNUP_COMPLETE"
@@ -14560,6 +14626,56 @@
     ]
    ]
   ],
+  "166722": [
+   "Rakhi Kamal Arora",
+   "SP",
+   "2026-07-13",
+   null,
+   "",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     295107,
+     "",
+     "",
+     "2026-12-16",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
+  "238733": [
+   "Preeti Devi",
+   "F",
+   "2026-08-10",
+   null,
+   "0_10K_USD",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     295154,
+     "",
+     "",
+     "2026-12-16",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
   "284825": [
    "R Samuvel",
    "F",
@@ -15165,6 +15281,31 @@
      1,
      55108,
      "ACHIEVED"
+    ]
+   ]
+  ],
+  "210112": [
+   "Ambuluri Sreehari",
+   "SP",
+   "2026-05-26",
+   "2026-06-05",
+   "",
+   12,
+   3738842,
+   "2026-06-05",
+   "2026-11-05",
+   [
+    [
+     295150,
+     "Prerana Singh",
+     "F",
+     "2026-12-16",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
     ]
    ]
   ],
@@ -16646,6 +16787,31 @@
     ]
    ]
   ],
+  "265319": [
+   "Ganesh Chandra Saren",
+   "F",
+   "2026-09-25",
+   null,
+   "UNDER_10L_INR",
+   0,
+   0,
+   null,
+   null,
+   [
+    [
+     295136,
+     "Urmila Saren",
+     "F",
+     "2026-12-16",
+     null,
+     null,
+     "UNDER_10L_INR",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
+    ]
+   ]
+  ],
   "77131": [
    "Praveen Kumar Bharti",
    "F",
@@ -17650,6 +17816,18 @@
      0,
      0,
      "SIGNUP_COMPLETE"
+    ],
+    [
+     295106,
+     "",
+     "",
+     "2026-12-15",
+     null,
+     null,
+     "",
+     0,
+     0,
+     "SIGNUP_COMPLETE"
     ]
    ]
   ],
@@ -17914,15 +18092,15 @@
    [
     [
      294789,
-     "",
-     "",
+     "Piyush Mathur",
+     "F",
      "2026-12-14",
+     "2026-12-15",
      null,
-     null,
-     "",
+     "UNDER_10L_INR",
      0,
      0,
-     "SIGNUP_COMPLETE"
+     "ONBOARDING_COMPLETE"
     ]
    ]
   ],
@@ -19121,8 +19299,8 @@
   "monthName": "December",
   "monthShort": "Dec",
   "daysInMonth": 31,
-  "fullDays": 14,
-  "daysLeft": 17,
+  "fullDays": 15,
+  "daysLeft": 16,
   "openToAll": "2026-11-01",
   "openToAllLabel": "1 Nov",
   "unitCostInr": null,
@@ -19314,31 +19492,30 @@
     "dom": 15,
     "day": "15 Dec",
     "date": "2026-12-15",
-    "signups": 58,
+    "signups": 59,
     "referrers": 51,
-    "onboardings": 25,
+    "onboardings": 27,
     "activations": 16,
     "coins": 7,
-    "goldSignups": 58,
+    "goldSignups": 59,
     "firstTimers": 37,
+    "partial": false
+   },
+   {
+    "dom": 16,
+    "day": "16 Dec",
+    "date": "2026-12-16",
+    "signups": 4,
+    "referrers": 4,
+    "onboardings": 0,
+    "activations": 0,
+    "coins": 0,
+    "goldSignups": 4,
+    "firstTimers": 4,
     "partial": true
    }
   ],
   "recent": [
-   {
-    "dom": 11,
-    "day": "11 Aug",
-    "date": "2026-08-11",
-    "dow": "Tue",
-    "signups": 15,
-    "referrers": 15,
-    "onboardings": 11,
-    "activations": 0,
-    "coins": 0,
-    "goldSignups": 0,
-    "firstTimers": 11,
-    "partial": false
-   },
    {
     "dom": 12,
     "day": "12 Aug",
@@ -21094,13 +21271,27 @@
     "day": "15 Dec",
     "date": "2026-12-15",
     "dow": "Tue",
-    "signups": 58,
+    "signups": 59,
     "referrers": 51,
-    "onboardings": 25,
+    "onboardings": 27,
     "activations": 16,
     "coins": 7,
-    "goldSignups": 58,
+    "goldSignups": 59,
     "firstTimers": 37,
+    "partial": false
+   },
+   {
+    "dom": 16,
+    "day": "16 Dec",
+    "date": "2026-12-16",
+    "dow": "Wed",
+    "signups": 4,
+    "referrers": 4,
+    "onboardings": 0,
+    "activations": 0,
+    "coins": 0,
+    "goldSignups": 4,
+    "firstTimers": 4,
     "partial": true
    }
   ],
@@ -21117,10 +21308,10 @@
      "coins": 0
     },
     "firstN": {
-     "signups": 407,
-     "firstTimers": 166,
-     "onboardings": 255,
-     "activations": 182,
+     "signups": 455,
+     "firstTimers": 187,
+     "onboardings": 272,
+     "activations": 202,
      "coins": 0
     },
     "cum": {
@@ -21298,10 +21489,10 @@
      "coins": 9
     },
     "firstN": {
-     "signups": 378,
-     "firstTimers": 144,
-     "onboardings": 276,
-     "activations": 209,
+     "signups": 412,
+     "firstTimers": 159,
+     "onboardings": 302,
+     "activations": 223,
      "coins": 0
     },
     "cum": {
@@ -21484,9 +21675,9 @@
      "coins": 81
     },
     "firstN": {
-     "signups": 257,
-     "firstTimers": 113,
-     "onboardings": 184,
+     "signups": 264,
+     "firstTimers": 115,
+     "onboardings": 190,
      "activations": 250,
      "coins": 38
     },
@@ -21657,9 +21848,9 @@
   "proj": {
    "signups": {
     "label": "Referral signups",
-    "toDate": 325,
-    "todaySoFar": 58,
-    "avg7": 19.0,
+    "toDate": 384,
+    "todaySoFar": 4,
+    "avg7": 24.57,
     "cum": [
      28,
      57,
@@ -21675,16 +21866,17 @@
      288,
      303,
      325,
-     383
+     384,
+     388
     ],
-    "straight": 720,
-    "run7": 648,
+    "straight": 794,
+    "run7": 777,
     "dayShare": {
-     "mid": 770,
-     "low": 716,
-     "high": 846
+     "mid": 845,
+     "low": 802,
+     "high": 917
     },
-    "projected": 770,
+    "projected": 845,
     "method": "dayShare",
     "prev": {
      "Sep": 950,
@@ -21692,16 +21884,16 @@
      "Nov": 566
     },
     "prevFirstN": {
-     "Sep": 407,
-     "Oct": 378,
-     "Nov": 257
+     "Sep": 455,
+     "Oct": 412,
+     "Nov": 264
     }
    },
    "firstTimers": {
     "label": "First-time referrers",
-    "toDate": 134,
-    "todaySoFar": 37,
-    "avg7": 7.43,
+    "toDate": 171,
+    "todaySoFar": 4,
+    "avg7": 12.14,
     "cum": [
      11,
      20,
@@ -21717,16 +21909,17 @@
      118,
      122,
      134,
-     171
+     171,
+     175
     ],
-    "straight": 297,
-    "run7": 260,
+    "straight": 353,
+    "run7": 365,
     "dayShare": {
-     "mid": 310,
-     "low": 300,
-     "high": 331
+     "mid": 366,
+     "low": 341,
+     "high": 383
     },
-    "projected": 310,
+    "projected": 366,
     "method": "dayShare",
     "prev": {
      "Sep": 373,
@@ -21734,16 +21927,16 @@
      "Nov": 253
     },
     "prevFirstN": {
-     "Sep": 166,
-     "Oct": 144,
-     "Nov": 113
+     "Sep": 187,
+     "Oct": 159,
+     "Nov": 115
     }
    },
    "onboardings": {
     "label": "Referral onboardings",
-    "toDate": 222,
-    "todaySoFar": 25,
-    "avg7": 10.71,
+    "toDate": 249,
+    "todaySoFar": 0,
+    "avg7": 12.86,
     "cum": [
      24,
      48,
@@ -21759,16 +21952,17 @@
      201,
      207,
      222,
-     247
+     249,
+     249
     ],
-    "straight": 492,
-    "run7": 404,
+    "straight": 515,
+    "run7": 455,
     "dayShare": {
-     "mid": 537,
-     "low": 502,
-     "high": 574
+     "mid": 567,
+     "low": 545,
+     "high": 588
     },
-    "projected": 537,
+    "projected": 567,
     "method": "dayShare",
     "prev": {
      "Sep": 621,
@@ -21776,16 +21970,16 @@
      "Nov": 416
     },
     "prevFirstN": {
-     "Sep": 255,
-     "Oct": 276,
-     "Nov": 184
+     "Sep": 272,
+     "Oct": 302,
+     "Nov": 190
     }
    },
    "activations": {
     "label": "Referral activations",
-    "toDate": 205,
-    "todaySoFar": 16,
-    "avg7": 13.14,
+    "toDate": 221,
+    "todaySoFar": 0,
+    "avg7": 11.71,
     "cum": [
      16,
      35,
@@ -21801,16 +21995,17 @@
      191,
      191,
      205,
+     221,
      221
     ],
-    "straight": 454,
-    "run7": 428,
+    "straight": 457,
+    "run7": 408,
     "dayShare": {
-     "mid": 369,
-     "low": 309,
-     "high": 415
+     "mid": 378,
+     "low": 333,
+     "high": 419
     },
-    "projected": 369,
+    "projected": 378,
     "method": "dayShare",
     "prev": {
      "Sep": 357,
@@ -21818,16 +22013,16 @@
      "Nov": 377
     },
     "prevFirstN": {
-     "Sep": 182,
-     "Oct": 209,
+     "Sep": 202,
+     "Oct": 223,
      "Nov": 250
     }
    },
    "coins": {
     "label": "First gifts claimed",
-    "toDate": 90,
-    "todaySoFar": 7,
-    "avg7": 5.57,
+    "toDate": 97,
+    "todaySoFar": 0,
+    "avg7": 5.71,
     "cum": [
      7,
      17,
@@ -21843,16 +22038,17 @@
      82,
      82,
      90,
+     97,
      97
     ],
-    "straight": 199,
-    "run7": 185,
+    "straight": 200,
+    "run7": 188,
     "dayShare": {
-     "mid": 192,
-     "low": 192,
-     "high": 192
+     "mid": 207,
+     "low": 207,
+     "high": 207
     },
-    "projected": 192,
+    "projected": 207,
     "method": "dayShare",
     "prev": {
      "Sep": 0,
@@ -21870,8 +22066,8 @@
    {
     "key": "pinned_first",
     "label": "Pinned never-referrers, first referral ever",
-    "referrers": 64,
-    "signups": 80,
+    "referrers": 65,
+    "signups": 81,
     "onboarded": 44,
     "achieved": 12,
     "coins": 6
@@ -21888,9 +22084,9 @@
    {
     "key": "open_first",
     "label": "Everyone else, first referral ever",
-    "referrers": 107,
-    "signups": 140,
-    "onboarded": 71,
+    "referrers": 110,
+    "signups": 144,
+    "onboarded": 72,
     "achieved": 18,
     "coins": 7
    },
@@ -21907,8 +22103,8 @@
   "tags": [
    {
     "id": 37,
-    "signups": 381,
-    "referrers": 270,
+    "signups": 386,
+    "referrers": 274,
     "name": "moonshot_november_2026",
     "label": "Thailand ladder (suitcase / speaker / Thailand)"
    },
@@ -21921,17 +22117,33 @@
    }
   ],
   "pipeline": {
-   "referrersWaiting": 288,
-   "refereesWaiting": 395,
-   "referrersNoOnboard": 227,
-   "signupsNoOnboard": 255,
+   "referrersWaiting": 289,
+   "refereesWaiting": 396,
+   "referrersNoOnboard": 230,
+   "signupsNoOnboard": 258,
    "coinsTotal": 187,
-   "referrersNoCoin": 540,
-   "signupsNoCoin": 672,
-   "eventualCoins": 510,
+   "referrersNoCoin": 544,
+   "signupsNoCoin": 677,
+   "eventualCoins": 513,
    "baseline": 0.52
   },
   "widgetDaily": {
+   "2026-11-12": 2817,
+   "2026-11-13": 2622,
+   "2026-11-14": 1778,
+   "2026-11-15": 1247,
+   "2026-11-16": 2819,
+   "2026-11-17": 2759,
+   "2026-11-18": 2576,
+   "2026-11-19": 2469,
+   "2026-11-20": 2608,
+   "2026-11-21": 1631,
+   "2026-11-22": 1131,
+   "2026-11-23": 2597,
+   "2026-11-24": 2594,
+   "2026-11-25": 2834,
+   "2026-11-26": 2513,
+   "2026-11-27": 2583,
    "2026-11-28": 1747,
    "2026-11-29": 1359,
    "2026-11-30": 3625,
@@ -21949,24 +22161,8 @@
    "2026-12-12": 1799,
    "2026-12-13": 1330,
    "2026-12-14": 2863,
-   "2026-12-15": 3023,
-   "2026-11-11": 2782,
-   "2026-11-12": 2817,
-   "2026-11-13": 2622,
-   "2026-11-14": 1778,
-   "2026-11-15": 1247,
-   "2026-11-16": 2819,
-   "2026-11-17": 2759,
-   "2026-11-18": 2576,
-   "2026-11-19": 2469,
-   "2026-11-20": 2608,
-   "2026-11-21": 1631,
-   "2026-11-22": 1131,
-   "2026-11-23": 2597,
-   "2026-11-24": 2594,
-   "2026-11-25": 2834,
-   "2026-11-26": 2513,
-   "2026-11-27": 2583
+   "2026-12-15": 3140,
+   "2026-12-16": 1106
   }
  },
  "EVENTS": [
@@ -22123,27 +22319,13 @@
  "COMPANY": {
   "launch": "2026-12-01",
   "launchLabel": "1 Dec",
-  "dayN": 15,
+  "dayN": 16,
   "points": 2,
   "types": "Pvt Ltd, LLP or Partnership",
   "firstGift": "Mokobara set of 3 suitcases",
   "monthName": "December",
   "monthShort": "Dec",
   "recent": [
-   {
-    "date": "2026-08-11",
-    "day": "11 Aug",
-    "dow": "Tue",
-    "cSignups": 1,
-    "iSignups": 12,
-    "uSignups": 2,
-    "cOnboardings": 0,
-    "cActivations": 5,
-    "cReferrers": 1,
-    "obReferrers": 11,
-    "obWithRef": 11,
-    "partial": false
-   },
    {
     "date": "2026-08-12",
     "day": "12 Aug",
@@ -23759,8 +23941,8 @@
     "day": "5 Dec",
     "dow": "Sat",
     "cSignups": 0,
-    "iSignups": 14,
-    "uSignups": 3,
+    "iSignups": 15,
+    "uSignups": 2,
     "cOnboardings": 0,
     "cActivations": 1,
     "cReferrers": 0,
@@ -23885,8 +24067,8 @@
     "day": "14 Dec",
     "dow": "Mon",
     "cSignups": 2,
-    "iSignups": 15,
-    "uSignups": 5,
+    "iSignups": 16,
+    "uSignups": 4,
     "cOnboardings": 4,
     "cActivations": 0,
     "cReferrers": 1,
@@ -23900,12 +24082,26 @@
     "dow": "Tue",
     "cSignups": 6,
     "iSignups": 25,
-    "uSignups": 27,
+    "uSignups": 28,
     "cOnboardings": 7,
     "cActivations": 3,
     "cReferrers": 6,
-    "obReferrers": 24,
-    "obWithRef": 25,
+    "obReferrers": 25,
+    "obWithRef": 26,
+    "partial": false
+   },
+   {
+    "date": "2026-12-16",
+    "day": "16 Dec",
+    "dow": "Wed",
+    "cSignups": 0,
+    "iSignups": 2,
+    "uSignups": 2,
+    "cOnboardings": 0,
+    "cActivations": 0,
+    "cReferrers": 0,
+    "obReferrers": 0,
+    "obWithRef": 0,
     "partial": true
    }
   ],
@@ -23971,8 +24167,8 @@
     "date": "2026-12-05",
     "day": "5 Dec",
     "cSignups": 0,
-    "iSignups": 14,
-    "uSignups": 3,
+    "iSignups": 15,
+    "uSignups": 2,
     "cOnboardings": 0,
     "cActivations": 1,
     "cReferrers": 0,
@@ -24097,8 +24293,8 @@
     "date": "2026-12-14",
     "day": "14 Dec",
     "cSignups": 2,
-    "iSignups": 15,
-    "uSignups": 5,
+    "iSignups": 16,
+    "uSignups": 4,
     "cOnboardings": 4,
     "cActivations": 0,
     "cReferrers": 1,
@@ -24112,12 +24308,26 @@
     "day": "15 Dec",
     "cSignups": 6,
     "iSignups": 25,
-    "uSignups": 27,
+    "uSignups": 28,
     "cOnboardings": 7,
     "cActivations": 3,
     "cReferrers": 6,
-    "obReferrers": 24,
-    "obWithRef": 25,
+    "obReferrers": 25,
+    "obWithRef": 26,
+    "partial": false
+   },
+   {
+    "dom": 16,
+    "date": "2026-12-16",
+    "day": "16 Dec",
+    "cSignups": 0,
+    "iSignups": 2,
+    "uSignups": 2,
+    "cOnboardings": 0,
+    "cActivations": 0,
+    "cReferrers": 0,
+    "obReferrers": 0,
+    "obWithRef": 0,
     "partial": true
    }
   ],
@@ -24132,7 +24342,7 @@
     "refOnboardings": 223,
     "cActivations": 42,
     "cSignups": 39,
-    "firstN": 18,
+    "firstN": 19,
     "share": 17.5,
     "allCompanyOnboardings": 502,
     "refShareOfCompany": 7.8,
@@ -24148,7 +24358,7 @@
     "refOnboardings": 228,
     "cActivations": 26,
     "cSignups": 39,
-    "firstN": 14,
+    "firstN": 15,
     "share": 14.9,
     "allCompanyOnboardings": 595,
     "refShareOfCompany": 5.7,
@@ -24196,7 +24406,7 @@
     "refOnboardings": 320,
     "cActivations": 52,
     "cSignups": 64,
-    "firstN": 24,
+    "firstN": 28,
     "share": 20.0,
     "allCompanyOnboardings": 745,
     "refShareOfCompany": 8.6,
@@ -24212,7 +24422,7 @@
     "refOnboardings": 450,
     "cActivations": 42,
     "cSignups": 86,
-    "firstN": 37,
+    "firstN": 39,
     "share": 20.9,
     "allCompanyOnboardings": 864,
     "refShareOfCompany": 10.9,
@@ -24244,7 +24454,7 @@
     "refOnboardings": 416,
     "cActivations": 58,
     "cSignups": 81,
-    "firstN": 28,
+    "firstN": 34,
     "share": 19.2,
     "allCompanyOnboardings": 943,
     "refShareOfCompany": 8.5,
@@ -24260,7 +24470,7 @@
     "refOnboardings": 496,
     "cActivations": 61,
     "cSignups": 90,
-    "firstN": 49,
+    "firstN": 51,
     "share": 18.8,
     "allCompanyOnboardings": 904,
     "refShareOfCompany": 10.3,
@@ -24276,7 +24486,7 @@
     "refOnboardings": 621,
     "cActivations": 51,
     "cSignups": 92,
-    "firstN": 36,
+    "firstN": 39,
     "share": 13.7,
     "allCompanyOnboardings": 861,
     "refShareOfCompany": 9.9,
@@ -24292,7 +24502,7 @@
     "refOnboardings": 713,
     "cActivations": 72,
     "cSignups": 114,
-    "firstN": 41,
+    "firstN": 46,
     "share": 16.1,
     "allCompanyOnboardings": 780,
     "refShareOfCompany": 14.7,
@@ -24308,7 +24518,7 @@
     "refOnboardings": 416,
     "cActivations": 60,
     "cSignups": 65,
-    "firstN": 21,
+    "firstN": 22,
     "share": 16.6,
     "allCompanyOnboardings": 615,
     "refShareOfCompany": 11.2,
@@ -24321,44 +24531,44 @@
     "pvt": 38,
     "llp": 11,
     "partnership": 8,
-    "refOnboardings": 247,
+    "refOnboardings": 249,
     "cActivations": 35,
     "cSignups": 63,
-    "firstN": 50,
-    "share": 23.1,
-    "allCompanyOnboardings": 369,
-    "refShareOfCompany": 15.4,
+    "firstN": 57,
+    "share": 22.9,
+    "allCompanyOnboardings": 373,
+    "refShareOfCompany": 15.3,
     "partial": true
    }
   ],
   "proj": {
-   "toDate": 50,
-   "todaySoFar": 7,
-   "fullDays": 14,
+   "toDate": 57,
+   "todaySoFar": 0,
+   "fullDays": 15,
    "daysInMonth": 31,
-   "daysLeft": 17,
+   "daysLeft": 16,
    "target": 100,
-   "projected": 138,
-   "low": 118,
-   "high": 164,
-   "straight": 111,
-   "avg7": 2.86,
-   "neededPerDay": 2.7,
+   "projected": 145,
+   "low": 124,
+   "high": 179,
+   "straight": 118,
+   "avg7": 3.57,
+   "neededPerDay": 2.9,
    "prev": [
     {
      "month": "Sep 26",
      "full": 85,
-     "firstN": 36
+     "firstN": 39
     },
     {
      "month": "Oct 26",
      "full": 115,
-     "firstN": 41
+     "firstN": 46
     },
     {
      "month": "Nov 26",
      "full": 69,
-     "firstN": 21
+     "firstN": 22
     }
    ]
   },
@@ -24389,38 +24599,38 @@
    {
     "bt": "Freelancer",
     "code": "F",
-    "referrers": 553,
-    "signups": 1080,
+    "referrers": 543,
+    "signups": 1061,
     "cSignups": 86,
     "cReferrers": 66,
-    "cShare": 8.0
+    "cShare": 8.1
    },
    {
     "bt": "Sole prop",
     "code": "SP",
     "referrers": 530,
-    "signups": 924,
-    "cSignups": 86,
-    "cReferrers": 78,
-    "cShare": 9.3
+    "signups": 915,
+    "cSignups": 84,
+    "cReferrers": 77,
+    "cShare": 9.2
    },
    {
     "bt": "Pvt Ltd",
     "code": "C",
-    "referrers": 197,
-    "signups": 272,
+    "referrers": 194,
+    "signups": 269,
     "cSignups": 82,
     "cReferrers": 70,
-    "cShare": 30.1
+    "cShare": 30.5
    },
    {
     "bt": "LLP",
     "code": "LLP",
-    "referrers": 58,
-    "signups": 88,
-    "cSignups": 21,
-    "cReferrers": 20,
-    "cShare": 23.9
+    "referrers": 57,
+    "signups": 86,
+    "cSignups": 20,
+    "cReferrers": 19,
+    "cShare": 23.3
    },
    {
     "bt": "Partnership",
@@ -24466,18 +24676,18 @@
     "perDay": 19.12
    },
    "post": {
-    "days": 15,
-    "signups": 381,
+    "days": 16,
+    "signups": 386,
     "cSignups": 63,
-    "referrers": 270,
+    "referrers": 274,
     "cReferrers": 58,
-    "onboarded": 217,
+    "onboarded": 218,
     "cOnboarded": 55,
     "activated": 48,
     "cActivated": 11,
-    "cShare": 16.5,
-    "cPerDay": 4.2,
-    "perDay": 25.4
+    "cShare": 16.3,
+    "cPerDay": 3.94,
+    "perDay": 24.12
    }
   },
   "refPoints": {
@@ -24992,6 +25202,12 @@
     "I"
    ],
    "201362": [
+    0,
+    0,
+    0,
+    null
+   ],
+   "265319": [
     0,
     0,
     0,
@@ -25513,6 +25729,12 @@
     0,
     null
    ],
+   "166722": [
+    0,
+    0,
+    0,
+    null
+   ],
    "289372": [
     0,
     0,
@@ -25524,6 +25746,12 @@
     0,
     0,
     "I"
+   ],
+   "238733": [
+    0,
+    0,
+    0,
+    null
    ],
    "184047": [
     1,
@@ -25832,6 +26060,12 @@
     null
    ],
    "280718": [
+    0,
+    0,
+    0,
+    null
+   ],
+   "210112": [
     0,
     0,
     0,
@@ -27700,27 +27934,90 @@
   ]
  },
  "YESTERDAY": {
-  "date": "2026-12-14",
-  "day": "14 Dec",
-  "dow": "Mon",
+  "date": "2026-12-15",
+  "day": "15 Dec",
+  "dow": "Tue",
   "referrers": [
    {
-    "id": 384,
-    "signups": 2,
-    "company": 2,
-    "first": false,
-    "bt": "LLP",
-    "name": "Eisha Bansal",
-    "campaignSignups": 2
+    "id": 239237,
+    "signups": 3,
+    "company": 0,
+    "first": true,
+    "bt": "Freelancer",
+    "name": "Anurag Pandey",
+    "campaignSignups": 3
    },
    {
-    "id": 281481,
+    "id": 23667,
     "signups": 2,
     "company": 0,
     "first": true,
     "bt": "Sole prop",
-    "name": "Shruthi K",
+    "name": "Shabarish Balaji",
     "campaignSignups": 2
+   },
+   {
+    "id": 209660,
+    "signups": 2,
+    "company": 0,
+    "first": false,
+    "bt": "Freelancer",
+    "name": "Abdul Arshath Barveash",
+    "campaignSignups": 2
+   },
+   {
+    "id": 262757,
+    "signups": 2,
+    "company": 0,
+    "first": true,
+    "bt": "Freelancer",
+    "name": "Sreelekshmi S",
+    "campaignSignups": 2
+   },
+   {
+    "id": 292299,
+    "signups": 2,
+    "company": 0,
+    "first": false,
+    "bt": "Freelancer",
+    "name": "Pogula Mohith",
+    "campaignSignups": 4
+   },
+   {
+    "id": 2879,
+    "signups": 1,
+    "company": 0,
+    "first": true,
+    "bt": "Partnership",
+    "name": "Harshit Luthra",
+    "campaignSignups": 1
+   },
+   {
+    "id": 5561,
+    "signups": 1,
+    "company": 1,
+    "first": false,
+    "bt": "Freelancer",
+    "name": "Rajeev Ranjan Sharma",
+    "campaignSignups": 12
+   },
+   {
+    "id": 14425,
+    "signups": 1,
+    "company": 0,
+    "first": false,
+    "bt": "Partnership",
+    "name": "Pravallika Vemula",
+    "campaignSignups": 1
+   },
+   {
+    "id": 15421,
+    "signups": 1,
+    "company": 0,
+    "first": true,
+    "bt": "Pvt Ltd",
+    "name": "Deepak Wadhwa",
+    "campaignSignups": 1
    },
    {
     "id": 18787,
@@ -27732,276 +28029,52 @@
     "campaignSignups": 3
    },
    {
-    "id": 46416,
+    "id": 26091,
     "signups": 1,
     "company": 0,
     "first": true,
-    "bt": "Sole prop",
-    "name": "Chauhan Shivani Love",
+    "bt": "LLP",
+    "name": "Ankit",
     "campaignSignups": 1
    },
    {
-    "id": 125213,
+    "id": 49828,
+    "signups": 1,
+    "company": 0,
+    "first": false,
+    "bt": "LLP",
+    "name": "Saurav Garg",
+    "campaignSignups": 1
+   },
+   {
+    "id": 74670,
+    "signups": 1,
+    "company": 1,
+    "first": false,
+    "bt": "Pvt Ltd",
+    "name": "Kashiparekh Harsh",
+    "campaignSignups": 1
+   },
+   {
+    "id": 119287,
     "signups": 1,
     "company": 0,
     "first": true,
     "bt": "Freelancer",
-    "name": "Mohammad Anas",
+    "name": "Hitesh Prakashbhai Nirman",
     "campaignSignups": 1
    },
    {
-    "id": 141258,
-    "signups": 1,
-    "company": 0,
-    "first": false,
-    "bt": "Sole prop",
-    "name": "Sachin Kumar Yadav",
-    "campaignSignups": 10
-   },
-   {
-    "id": 157199,
-    "signups": 1,
-    "company": 0,
-    "first": true,
-    "bt": "Freelancer",
-    "name": "Khurram Kamal Khan",
-    "campaignSignups": 1
-   },
-   {
-    "id": 183324,
+    "id": 122498,
     "signups": 1,
     "company": 0,
     "first": true,
     "bt": "Sole prop",
-    "name": "Kalsariya Vijaybhai Dilipbhai",
-    "campaignSignups": 1
-   },
-   {
-    "id": 197657,
-    "signups": 1,
-    "company": 0,
-    "first": true,
-    "bt": "Sole prop",
-    "name": "Takshak Tiwari",
-    "campaignSignups": 1
-   },
-   {
-    "id": 235448,
-    "signups": 1,
-    "company": 0,
-    "first": false,
-    "bt": "Sole prop",
-    "name": "Chirayu Nikunjbhai Patel",
-    "campaignSignups": 1
-   },
-   {
-    "id": 240448,
-    "signups": 1,
-    "company": 0,
-    "first": false,
-    "bt": "Freelancer",
-    "name": "Samarth Madan",
-    "campaignSignups": 2
-   },
-   {
-    "id": 242493,
-    "signups": 1,
-    "company": 0,
-    "first": true,
-    "bt": "Sole prop",
-    "name": "Swapnil Hari Patil",
-    "campaignSignups": 1
-   },
-   {
-    "id": 247807,
-    "signups": 1,
-    "company": 0,
-    "first": false,
-    "bt": "Freelancer",
-    "name": "Prince Rai",
-    "campaignSignups": 8
-   },
-   {
-    "id": 251085,
-    "signups": 1,
-    "company": 0,
-    "first": true,
-    "bt": "Sole prop",
-    "name": "Mohd Aslam",
-    "campaignSignups": 1
-   },
-   {
-    "id": 270718,
-    "signups": 1,
-    "company": 0,
-    "first": true,
-    "bt": "Sole prop",
-    "name": "G. S. Bhanu Krishna Rao",
+    "name": "Sadiq Ali Ansari",
     "campaignSignups": 1
    }
   ],
   "byDay": [
-   [
-    "2026-09-17",
-    618,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    5771,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    6365,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    15125,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    27181,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    45603,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    49114,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    157094,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    171251,
-    1,
-    1,
-    1
-   ],
-   [
-    "2026-09-17",
-    188260,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    192378,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    193556,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    194258,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    196380,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    196403,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    198542,
-    1,
-    1,
-    1
-   ],
-   [
-    "2026-09-17",
-    219320,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    230230,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    244860,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    245281,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    247807,
-    1,
-    0,
-    0
-   ],
-   [
-    "2026-09-17",
-    256195,
-    1,
-    0,
-    1
-   ],
-   [
-    "2026-09-17",
-    259711,
-    1,
-    0,
-    1
-   ],
    [
     "2026-09-18",
     32973,
@@ -28274,6 +28347,13 @@
     1,
     0,
     0
+   ],
+   [
+    "2026-09-20",
+    76539,
+    1,
+    0,
+    1
    ],
    [
     "2026-09-20",
@@ -29635,6 +29715,13 @@
    ],
    [
     "2026-09-28",
+    74847,
+    1,
+    0,
+    0
+   ],
+   [
+    "2026-09-28",
     109865,
     1,
     0,
@@ -30553,6 +30640,13 @@
    [
     "2026-10-03",
     59126,
+    1,
+    0,
+    0
+   ],
+   [
+    "2026-10-03",
+    75611,
     1,
     0,
     0
@@ -31630,6 +31724,13 @@
    ],
    [
     "2026-10-09",
+    76616,
+    1,
+    0,
+    1
+   ],
+   [
+    "2026-10-09",
     115452,
     1,
     0,
@@ -31897,6 +31998,13 @@
    [
     "2026-10-12",
     64312,
+    1,
+    1,
+    1
+   ],
+   [
+    "2026-10-12",
+    74670,
     1,
     1,
     1
@@ -32193,6 +32301,13 @@
     64169,
     1,
     1,
+    0
+   ],
+   [
+    "2026-10-14",
+    76616,
+    1,
+    0,
     0
    ],
    [
@@ -33527,6 +33642,13 @@
    ],
    [
     "2026-10-23",
+    7286,
+    1,
+    1,
+    0
+   ],
+   [
+    "2026-10-23",
     50667,
     1,
     0,
@@ -33537,6 +33659,13 @@
     56929,
     1,
     1,
+    1
+   ],
+   [
+    "2026-10-23",
+    73425,
+    1,
+    0,
     1
    ],
    [
@@ -33671,6 +33800,13 @@
     1,
     0,
     1
+   ],
+   [
+    "2026-10-24",
+    770,
+    2,
+    0,
+    0
    ],
    [
     "2026-10-24",
@@ -34538,6 +34674,13 @@
     275264,
     2,
     0,
+    0
+   ],
+   [
+    "2026-10-28",
+    770,
+    1,
+    1,
     0
    ],
    [
@@ -35900,6 +36043,13 @@
    ],
    [
     "2026-11-05",
+    76461,
+    1,
+    0,
+    1
+   ],
+   [
+    "2026-11-05",
     112640,
     1,
     1,
@@ -36184,6 +36334,13 @@
     2,
     0,
     0
+   ],
+   [
+    "2026-11-09",
+    764,
+    1,
+    0,
+    1
    ],
    [
     "2026-11-09",
@@ -38203,6 +38360,13 @@
    ],
    [
     "2026-11-27",
+    752,
+    1,
+    0,
+    0
+   ],
+   [
+    "2026-11-27",
     25602,
     1,
     0,
@@ -38518,6 +38682,13 @@
    ],
    [
     "2026-12-01",
+    770,
+    1,
+    1,
+    0
+   ],
+   [
+    "2026-12-01",
     2120,
     1,
     0,
@@ -38528,6 +38699,20 @@
     36057,
     1,
     0,
+    0
+   ],
+   [
+    "2026-12-01",
+    75242,
+    1,
+    1,
+    1
+   ],
+   [
+    "2026-12-01",
+    76464,
+    1,
+    1,
     0
    ],
    [
@@ -39568,6 +39753,13 @@
    ],
    [
     "2026-12-08",
+    75790,
+    1,
+    0,
+    1
+   ],
+   [
+    "2026-12-08",
     145966,
     1,
     1,
@@ -40212,6 +40404,13 @@
    ],
    [
     "2026-12-14",
+    75401,
+    1,
+    0,
+    1
+   ],
+   [
+    "2026-12-14",
     125213,
     1,
     0,
@@ -40345,6 +40544,13 @@
    ],
    [
     "2026-12-15",
+    292299,
+    2,
+    0,
+    0
+   ],
+   [
+    "2026-12-15",
     2879,
     1,
     0,
@@ -40390,6 +40596,13 @@
     49828,
     1,
     0,
+    0
+   ],
+   [
+    "2026-12-15",
+    74670,
+    1,
+    1,
     0
    ],
    [
@@ -40625,14 +40838,35 @@
    ],
    [
     "2026-12-15",
-    292299,
+    292733,
     1,
     0,
-    0
+    1
    ],
    [
-    "2026-12-15",
-    292733,
+    "2026-12-16",
+    166722,
+    1,
+    0,
+    1
+   ],
+   [
+    "2026-12-16",
+    210112,
+    1,
+    0,
+    1
+   ],
+   [
+    "2026-12-16",
+    238733,
+    1,
+    0,
+    1
+   ],
+   [
+    "2026-12-16",
+    265319,
     1,
     0,
     1
@@ -41534,11 +41768,6 @@
     "Subhranil Jana",
     0
    ],
-   "15125": [
-    "Partnership",
-    "Parth Jasrapuria",
-    0
-   ],
    "151687": [
     "Freelancer",
     "Mehta Nidhi Ravi",
@@ -41764,6 +41993,11 @@
     "Yash Bhardwaj",
     0
    ],
+   "166722": [
+    "Sole prop",
+    "Rakhi Kamal Arora",
+    1
+   ],
    "166759": [
     "Pvt Ltd",
     "Bharat Meena",
@@ -41917,11 +42151,6 @@
    "170913": [
     "Sole prop",
     "Devanathan M",
-    0
-   ],
-   "171251": [
-    "Sole prop",
-    "Pathan Ramizkhan Yusufkhan",
     0
    ],
    "171260": [
@@ -42334,11 +42563,6 @@
     "Atul Kumar",
     1
    ],
-   "188260": [
-    "Sole prop",
-    "Sagar Murlidhar Gund Patil",
-    0
-   ],
    "188273": [
     "Freelancer",
     "Sakshi Gusain",
@@ -42489,11 +42713,6 @@
     "Abhishek Agrawal",
     0
    ],
-   "192378": [
-    "Freelancer",
-    "Archit Kumar Nigam",
-    0
-   ],
    "192634": [
     "Freelancer",
     "Vibhor Goyal",
@@ -42523,11 +42742,6 @@
     "Freelancer",
     "Korat Vivek Rameshbhai",
     1
-   ],
-   "193556": [
-    "Sole prop",
-    "Rushikesh Mohan Rasal",
-    0
    ],
    "193829": [
     "Freelancer",
@@ -42603,11 +42817,6 @@
     "Freelancer",
     "Anantharaman G",
     1
-   ],
-   "196380": [
-    "Pvt Ltd",
-    "Sagar Kumar Pani",
-    0
    ],
    "196403": [
     "Sole prop",
@@ -42688,11 +42897,6 @@
     "Sole prop",
     "Lakshmanan K",
     1
-   ],
-   "198542": [
-    "Pvt Ltd",
-    "Rajesh",
-    0
    ],
    "198623": [
     "Sole prop",
@@ -43119,6 +43323,11 @@
     "Meer Mohammed Shuaib",
     0
    ],
+   "210112": [
+    "Sole prop",
+    "Ambuluri Sreehari",
+    1
+   ],
    "210199": [
     "Pvt Ltd",
     "Girish Kumar",
@@ -43412,11 +43621,6 @@
    "219314": [
     "Sole prop",
     "Sharad Shukla",
-    0
-   ],
-   "219320": [
-    "HUF",
-    "Sanjay Kumar Modi",
     0
    ],
    "219327": [
@@ -43818,11 +44022,6 @@
     "Pvt Ltd",
     "Mathiarasan Sankaramoorthy",
     1
-   ],
-   "230230": [
-    "Freelancer",
-    "Karwa Chetan",
-    0
    ],
    "230251": [
     "Sole prop",
@@ -44229,6 +44428,11 @@
     "Siddharth Shekhar",
     1
    ],
+   "238733": [
+    "Freelancer",
+    "Preeti Devi",
+    1
+   ],
    "238933": [
     "Sole prop",
     "Sudeshna Bhattacharya",
@@ -44442,11 +44646,6 @@
    "244730": [
     "Pvt Ltd",
     "Dinesh Das",
-    0
-   ],
-   "244860": [
-    "Freelancer",
-    "Kiran Ravendar Kyatam",
     0
    ],
    "244885": [
@@ -44879,11 +45078,6 @@
     "Vasav Shrotria",
     0
    ],
-   "256195": [
-    "Freelancer",
-    "Gundeep Singh Grover",
-    0
-   ],
    "256323": [
     "Sole prop",
     "Harshita Khetarpal",
@@ -44972,11 +45166,6 @@
    "259632": [
     "Sole prop",
     "Mabbu Saivardhan Reddy",
-    0
-   ],
-   "259711": [
-    "Pvt Ltd",
-    "Sahil Sachdeva",
     0
    ],
    "259950": [
@@ -45233,6 +45422,11 @@
     "Freelancer",
     "Shreya Agarwal",
     0
+   ],
+   "265319": [
+    "Freelancer",
+    "Ganesh Chandra Saren",
+    1
    ],
    "265570": [
     "Freelancer",
@@ -45558,11 +45752,6 @@
     "Freelancer",
     "Shivam Raj",
     1
-   ],
-   "27181": [
-    "Pvt Ltd",
-    "Amit Naresh Pardeshi",
-    0
    ],
    "271814": [
     "Sole prop",
@@ -46257,7 +46446,7 @@
    "292299": [
     "Freelancer",
     "Pogula Mohith",
-    3
+    4
    ],
    "292337": [
     "Freelancer",
@@ -46564,11 +46753,6 @@
     "Bhavsar Shantamkumar Kalpeshkumar",
     0
    ],
-   "45603": [
-    "Sole prop",
-    "Abhinav Singh Jamwal",
-    0
-   ],
    "459": [
     "LLP",
     "Mejo Kuriachan",
@@ -46729,11 +46913,6 @@
     "Pratyush Nema",
     0
    ],
-   "5771": [
-    "Sole prop",
-    "Priyam Raj",
-    0
-   ],
    "57807": [
     "Sole prop",
     "Siddharth Naithani",
@@ -46799,11 +46978,6 @@
     "Priyan Jagdish Shah",
     0
    ],
-   "618": [
-    "Sole prop",
-    "Yogeshwar Tanwar",
-    0
-   ],
    "61842": [
     "Freelancer",
     "Vaibhav Sharma",
@@ -46822,11 +46996,6 @@
    "63031": [
     "Freelancer",
     "Gaurav Mishra",
-    0
-   ],
-   "6365": [
-    "Freelancer",
-    "Ashwani Raj",
     0
    ],
    "64169": [
@@ -46913,19 +47082,86 @@
     "Freelancer",
     "Yash Jain",
     0
+   ],
+   "7286": [
+    "LLP",
+    "Piyush Agarwal",
+    0
+   ],
+   "73425": [
+    "Sole prop",
+    "Sudhakar R",
+    0
+   ],
+   "74670": [
+    "Pvt Ltd",
+    "Kashiparekh Harsh",
+    1
+   ],
+   "74847": [
+    "Freelancer",
+    "Kovur Vignesh",
+    0
+   ],
+   "752": [
+    "Sole prop",
+    "Gaurav Kumar Pandey",
+    1
+   ],
+   "75242": [
+    "Freelancer",
+    "Venkata Subbramanyam Aditya Khambampati",
+    1
+   ],
+   "75401": [
+    "Pvt Ltd",
+    "Gagan Prasanna Reddy",
+    1
+   ],
+   "75611": [
+    "Freelancer",
+    "Aayush Agarwal",
+    0
+   ],
+   "75790": [
+    "Partnership",
+    "Khyatt Desai",
+    1
+   ],
+   "764": [
+    "Sole prop",
+    "Pankaj Batra",
+    0
+   ],
+   "76461": [
+    "Partnership",
+    "Meera Divyakumar Bhalodia",
+    0
+   ],
+   "76464": [
+    "Sole prop",
+    "Bijoy M. B",
+    1
+   ],
+   "76539": [
+    "Freelancer",
+    "Himanshu Gautam",
+    0
+   ],
+   "76616": [
+    "Sole prop",
+    "Rajeev Sarathe",
+    0
+   ],
+   "770": [
+    "Pvt Ltd",
+    "Pankaj Batra",
+    1
    ]
   }
  },
  "FUNNEL": {
   "days": {
-   "2026-08-11": {
-    "home": 2173,
-    "refPage": 225,
-    "copy": 38,
-    "landed": 86,
-    "copiers1d": 39,
-    "landed1d": 25
-   },
    "2026-08-12": {
     "home": 1924,
     "refPage": 214,
@@ -47927,12 +48163,20 @@
     "landed1d": 13
    },
    "2026-12-15": {
-    "home": 2061,
-    "refPage": 272,
-    "copy": 107,
-    "landed": 649,
-    "copiers1d": 109,
-    "landed1d": 29
+    "home": 2163,
+    "refPage": 284,
+    "copy": 110,
+    "landed": 675,
+    "copiers1d": 112,
+    "landed1d": 30
+   },
+   "2026-12-16": {
+    "home": 397,
+    "refPage": 42,
+    "copy": 7,
+    "landed": 39,
+    "copiers1d": 7,
+    "landed1d": 1
    }
   },
   "stale": false,
@@ -48134,7 +48378,7 @@
    "2026-10",
    "2026-11"
   ],
-  "cutoff": "day 15, 22:00",
+  "cutoff": "day 16, 10:00",
   "labels": {
    "1": "Activated before month start",
    "1a": "never referred before",
@@ -48151,37 +48395,37 @@
     "2026-01": [
      12214,
      160,
-     82
+     83
     ],
     "2026-02": [
      12984,
      199,
-     103
+     106
     ],
     "2026-03": [
      13777,
      226,
-     116
+     117
     ],
     "2026-04": [
      14821,
      222,
-     121
+     128
     ],
     "2026-05": [
      16087,
      305,
-     141
+     151
     ],
     "2026-06": [
      17307,
      358,
-     194
+     200
     ],
     "2026-07": [
      18724,
      316,
-     159
+     162
     ],
     "2026-08": [
      20267,
@@ -48191,22 +48435,22 @@
     "2026-09": [
      21705,
      415,
-     225
+     235
     ],
     "2026-10": [
      23340,
      404,
-     212
+     219
     ],
     "2026-11": [
      24913,
      289,
-     143
+     146
     ],
     "2026-12": [
      26219,
-     212,
-     207
+     213,
+     212
     ]
    },
    "1a": {
@@ -48218,32 +48462,32 @@
     "2026-02": [
      10592,
      114,
-     59
+     61
     ],
     "2026-03": [
      11215,
      146,
-     82
+     83
     ],
     "2026-04": [
      12038,
      131,
-     69
+     72
     ],
     "2026-05": [
      13091,
      199,
-     94
+     100
     ],
     "2026-06": [
      14005,
      214,
-     107
+     113
     ],
     "2026-07": [
      15109,
      179,
-     86
+     89
     ],
     "2026-08": [
      16377,
@@ -48253,34 +48497,34 @@
     "2026-09": [
      17509,
      215,
-     116
+     123
     ],
     "2026-10": [
      18815,
      203,
-     98
+     101
     ],
     "2026-11": [
      20083,
      147,
-     69
+     71
     ],
     "2026-12": [
      21158,
-     114,
-     112
+     115,
+     114
     ]
    },
    "1b": {
     "2026-01": [
      2250,
      71,
-     38
+     39
     ],
     "2026-02": [
      2392,
      85,
-     44
+     45
     ],
     "2026-03": [
      2562,
@@ -48290,12 +48534,12 @@
     "2026-04": [
      2783,
      91,
-     52
+     56
     ],
     "2026-05": [
      2996,
      106,
-     47
+     51
     ],
     "2026-06": [
      3302,
@@ -48315,22 +48559,22 @@
     "2026-09": [
      4196,
      200,
-     109
+     112
     ],
     "2026-10": [
      4525,
      201,
-     114
+     118
     ],
     "2026-11": [
      4830,
      142,
-     74
+     75
     ],
     "2026-12": [
      5061,
      98,
-     95
+     98
     ]
    },
    "1.1": {
@@ -48342,32 +48586,32 @@
     "2026-02": [
      5787,
      138,
-     73
+     75
     ],
     "2026-03": [
      6382,
      169,
-     85
+     86
     ],
     "2026-04": [
      7164,
      169,
-     92
+     98
     ],
     "2026-05": [
      7272,
      226,
-     107
+     115
     ],
     "2026-06": [
      8099,
      264,
-     142
+     146
     ],
     "2026-07": [
      9021,
      247,
-     126
+     128
     ],
     "2026-08": [
      9155,
@@ -48377,29 +48621,29 @@
     "2026-09": [
      10129,
      306,
-     163
+     172
     ],
     "2026-10": [
      10650,
      277,
-     132
+     139
     ],
     "2026-11": [
      10841,
      209,
-     103
+     104
     ],
     "2026-12": [
      8521,
      118,
-     115
+     118
     ]
    },
    "1.2": {
     "2026-01": [
      3142,
      37,
-     21
+     22
     ],
     "2026-02": [
      3221,
@@ -48419,12 +48663,12 @@
     "2026-05": [
      3587,
      55,
-     21
+     22
     ],
     "2026-06": [
      3653,
      62,
-     33
+     35
     ],
     "2026-07": [
      3705,
@@ -48449,12 +48693,12 @@
     "2026-11": [
      5694,
      64,
-     28
+     29
     ],
     "2026-12": [
      8488,
-     70,
-     68
+     71,
+     70
     ]
    },
    "1.3": {
@@ -48466,7 +48710,7 @@
     "2026-02": [
      3976,
      12,
-     8
+     9
     ],
     "2026-03": [
      4413,
@@ -48476,12 +48720,12 @@
     "2026-04": [
      4868,
      14,
-     5
+     6
     ],
     "2026-05": [
      5228,
      24,
-     13
+     14
     ],
     "2026-06": [
      5555,
@@ -48491,7 +48735,7 @@
     "2026-07": [
      5998,
      22,
-     6
+     7
     ],
     "2026-08": [
      6600,
@@ -48501,7 +48745,7 @@
     "2026-09": [
      7089,
      28,
-     17
+     18
     ],
     "2026-10": [
      7699,
@@ -48511,7 +48755,7 @@
     "2026-11": [
      8378,
      16,
-     12
+     13
     ],
     "2026-12": [
      9210,
@@ -48523,12 +48767,12 @@
     "2026-01": [
      770,
      30,
-     11
+     12
     ],
     "2026-02": [
      793,
      48,
-     24
+     25
     ],
     "2026-03": [
      1044,
@@ -48548,12 +48792,12 @@
     "2026-06": [
      1417,
      63,
-     27
+     29
     ],
     "2026-07": [
      1543,
      67,
-     29
+     31
     ],
     "2026-08": [
      1438,
@@ -48563,22 +48807,22 @@
     "2026-09": [
      1635,
      75,
-     35
+     37
     ],
     "2026-10": [
      1573,
      73,
-     30
+     31
     ],
     "2026-11": [
      1304,
      50,
-     17
+     18
     ],
     "2026-12": [
      788,
      12,
-     11
+     12
     ]
    },
    "3": {
@@ -48635,12 +48879,12 @@
     "2026-11": [
      4662,
      33,
-     16
+     17
     ],
     "2026-12": [
-     3180,
+     3195,
      19,
-     18
+     19
     ]
    },
    "4": {
@@ -48652,12 +48896,12 @@
     "2026-02": [
      19593,
      9,
-     3
+     4
     ],
     "2026-03": [
      20995,
      20,
-     8
+     10
     ],
     "2026-04": [
      22274,
@@ -48677,7 +48921,7 @@
     "2026-07": [
      27525,
      33,
-     9
+     10
     ],
     "2026-08": [
      29444,
@@ -48687,22 +48931,22 @@
     "2026-09": [
      31461,
      48,
-     23
+     24
     ],
     "2026-10": [
      33518,
      39,
-     15
+     16
     ],
     "2026-11": [
      35846,
      37,
-     21
+     22
     ],
     "2026-12": [
      37951,
-     25,
-     22
+     28,
+     26
     ]
    }
   }
@@ -48711,11 +48955,11 @@
   "yield": {
    "gifts": {
     "first_n": {
-     "referrers": 325,
-     "signups": 372,
-     "obReferrers": 252,
-     "onboardings": 281,
-     "days": 22
+     "referrers": 350,
+     "signups": 404,
+     "obReferrers": 268,
+     "onboardings": 301,
+     "days": 23
     },
     "full": {
      "referrers": 971,
@@ -48727,27 +48971,27 @@
    },
    "live": {
     "first_n": {
-     "referrers": 336,
-     "signups": 485,
-     "obReferrers": 260,
-     "onboardings": 333,
-     "days": 22
+     "referrers": 382,
+     "signups": 544,
+     "obReferrers": 282,
+     "onboardings": 359,
+     "days": 23
     },
     "full": {
-     "referrers": 336,
-     "signups": 485,
-     "obReferrers": 260,
-     "onboardings": 333,
-     "days": 22
+     "referrers": 382,
+     "signups": 544,
+     "obReferrers": 282,
+     "onboardings": 359,
+     "days": 23
     }
    },
    "milestone": {
     "first_n": {
-     "referrers": 449,
-     "signups": 671,
-     "obReferrers": 325,
-     "onboardings": 404,
-     "days": 22
+     "referrers": 474,
+     "signups": 707,
+     "obReferrers": 348,
+     "onboardings": 431,
+     "days": 23
     },
     "full": {
      "referrers": 1081,
@@ -48759,11 +49003,11 @@
    },
    "none": {
     "first_n": {
-     "referrers": 171,
-     "signups": 197,
-     "obReferrers": 143,
-     "onboardings": 153,
-     "days": 22
+     "referrers": 180,
+     "signups": 206,
+     "obReferrers": 152,
+     "onboardings": 162,
+     "days": 23
     },
     "full": {
      "referrers": 297,
@@ -48793,17 +49037,17 @@
    },
    "live": {
     "onboardings": [
-     8,
-     5,
-     16,
      9,
+     5,
+     15,
+     11,
      0
     ],
     "signups": [
-     14,
+     19,
      10,
-     16,
-     18,
+     14,
+     20,
      0
     ]
    },
@@ -48840,6 +49084,6 @@
     ]
    }
   },
-  "n": 22
+  "n": 23
  }
 }
